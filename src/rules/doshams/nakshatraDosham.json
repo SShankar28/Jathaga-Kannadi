@@ -1,0 +1,12 @@
+{
+  "_about": "Moolam / Ayilyam / Kettai birth-star dosham, judged from the Moon's star and pada. Star index: 8 Ayilyam, 17 Kettai, 18 Moolam.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3 (traditional in-law concerns).",
+  "stars": {
+    "8": { "concern": "motherInLaw", "padas": [1, 2, 3, 4] },
+    "17": { "concern": "elderBrotherInLaw", "padas": [1, 2, 3, 4] },
+    "18": { "concern": "fatherInLaw", "padas": [1, 2, 3, 4] }
+  },
+  "appliesTo": "female",
+  "note": "Traditions exempt certain padas (they differ); all four padas apply until the owner supplies the pada list. For a man the result is shown as partial with a note, since the concern is traditionally about the bride."
+}

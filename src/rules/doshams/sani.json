@@ -1,0 +1,7 @@
+{
+  "_about": "Sani dosham (natal, not transit): Saturn in the lagna or 7th house, or with the Moon → present; Saturn aspecting the lagna, 7th house or Moon → partial.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "targets": ["lagna", "seventhHouse", "moon"],
+  "countAspects": true
+}

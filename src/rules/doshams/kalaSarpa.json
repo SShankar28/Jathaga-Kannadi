@@ -1,0 +1,21 @@
+{
+  "_about": "Kala Sarpa: all seven planets (Sun … Saturn) on one side of the Rahu–Ketu axis (full), or exactly one outside (partial). Informational. Type named by Rahu's house from lagna.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "typesByRahuHouse": [
+    "anantha",
+    "kulika",
+    "vasuki",
+    "shankhapala",
+    "padma",
+    "mahapadma",
+    "takshaka",
+    "karkotaka",
+    "shankachuda",
+    "ghataka",
+    "vishdhara",
+    "sheshanaga"
+  ],
+  "allowOneOutside": true,
+  "informational": true
+}

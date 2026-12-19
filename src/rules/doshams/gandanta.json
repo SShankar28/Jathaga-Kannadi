@@ -1,0 +1,12 @@
+{
+  "_about": "Gandanta / Gandamoola: Moon (present) or lagna (partial) within `zoneDegrees` of a water–fire sign junction.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "junctions": [
+    { "id": "kadagamSimmam", "longitude": 120 },
+    { "id": "viruchigamDhanusu", "longitude": 240 },
+    { "id": "meenamMesham", "longitude": 0 }
+  ],
+  "zoneDegrees": 3.3333333333,
+  "note": "Default zone: one pada (3°20′) either side of the junction. Some use a much narrower zone."
+}

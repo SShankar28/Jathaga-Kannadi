@@ -1,0 +1,8 @@
+{
+  "_about": "Pitru dosham: the Sun, the 9th house or the 9th lord afflicted by Rahu, Ketu or Saturn. Joined in the same rasi → present; aspect only → partial.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "afflicters": ["Rahu", "Ketu", "Saturn"],
+  "targets": ["sun", "ninthHouse", "ninthLord"],
+  "countAspects": true
+}

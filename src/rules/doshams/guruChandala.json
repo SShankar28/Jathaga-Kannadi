@@ -1,0 +1,6 @@
+{
+  "_about": "Guru Chandala: Jupiter in the same rasi as Rahu (and Ketu if includeKetu).",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "includeKetu": false
+}

@@ -1,0 +1,7 @@
+{
+  "_about": "Grahana dosham: Sun or Moon in the same rasi as Rahu or Ketu. The degree distance is reported.",
+  "reviewStatus": "pending",
+  "source": "Build spec §7.3.",
+  "luminaries": ["Sun", "Moon"],
+  "nodes": ["Rahu", "Ketu"]
+}
