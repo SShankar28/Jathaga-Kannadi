@@ -1,0 +1,544 @@
+/*
+ * app.css – all styles. Mobile-first: base rules target phones, media queries widen the layout.
+ * Colours: warm off-white paper, deep maroon accent, saffron highlight. Contrast meets WCAG AA.
+ */
+:root {
+  --paper: #fbf7f0;
+  --card: #ffffff;
+  --ink: #2a211c;
+  --muted: #6b5d54;
+  --line: #ded3c6;
+  --accent: #7a1f2b;
+  --accent-ink: #ffffff;
+  --highlight: #f3e2bf;
+  --warn-bg: #fff4e0;
+  --warn-line: #d08a1e;
+  --error: #b3261e;
+  --radius: 10px;
+  font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+:lang(en),
+.brand-en {
+  font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  margin: 0 0 0.6rem;
+}
+h2 {
+  font-size: 1.25rem;
+}
+h3 {
+  font-size: 1.05rem;
+  margin-top: 1rem;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--warn-line);
+  outline-offset: 2px;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.brand {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.brand-ta {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+.brand-en {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.lang-switch {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lang-switch button {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  min-height: 40px;
+}
+.lang-switch button.active {
+  background: var(--accent-ink);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.app-footer {
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.app-footer nav {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+a {
+  color: var(--accent);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.home {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+.tagline {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+button.primary,
+button.secondary {
+  border-radius: var(--radius);
+  padding: 0.6rem 1.2rem;
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+}
+button.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+button.secondary {
+  background: var(--card);
+  color: var(--accent);
+}
+button.big {
+  min-width: 16rem;
+  font-size: 1.05rem;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.link {
+  background: none;
+  border: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.field {
+  display: block;
+  margin: 0 0 1rem;
+  border: 0;
+  padding: 0;
+}
+fieldset.field legend {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+label.field {
+  font-weight: 600;
+}
+label.field input,
+label.field select {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  font-weight: 400;
+}
+input[type='text'],
+input[type='number'],
+select {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem 0.6rem;
+  min-height: 44px;
+  background: #fff;
+  max-width: 100%;
+}
+.select-row,
+.coord-row,
+.radio-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.select-row select {
+  flex: 1 1 6rem;
+}
+.coord-row > * {
+  flex: 1 1 12rem;
+}
+.radio {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 44px;
+  padding-right: 1rem;
+}
+.help,
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0.3rem 0;
+}
+.error {
+  color: var(--error);
+  font-size: 0.9rem;
+  margin: 0.3rem 0;
+}
+.warning {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-line);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+.warning.soft {
+  font-size: 0.92rem;
+}
+
+.place-search {
+  position: relative;
+}
+.place-search input {
+  width: 100%;
+}
+.place-results {
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  max-height: 18rem;
+  overflow-y: auto;
+  background: #fff;
+}
+.place-results li {
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+  border-bottom: 1px solid #f0ebe4;
+}
+.place-results li.active,
+.place-results li:hover {
+  background: var(--highlight);
+}
+.tamil-name {
+  color: var(--muted);
+}
+.place-chosen {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.5rem 0.7rem;
+  background: var(--highlight);
+  border-radius: 8px;
+}
+
+details.advanced summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+}
+.settings-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+.settings-grid select {
+  font-weight: 400;
+}
+
+.dialog {
+  border: 2px solid var(--warn-line);
+  background: var(--warn-bg);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.confirm-summary {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.confirm-name {
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.summary dl {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem;
+  margin: 0;
+}
+.summary dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  margin-bottom: -1px;
+}
+.tabs button {
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: #f4eee6;
+  padding: 0.5rem 0.9rem;
+  min-height: 44px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tabs button.active {
+  background: var(--card);
+  font-weight: 600;
+  color: var(--accent);
+}
+.tab-panel {
+  border-top-left-radius: 0;
+}
+.toggles {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.toggles label {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-height: 44px;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+.si-chart {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto;
+  display: block;
+  font-family: inherit;
+}
+.si-frame,
+.si-cell {
+  fill: #fffdf8;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.si-centre {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.si-title {
+  font-size: 18px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+.si-rasi {
+  font-size: 9px;
+  fill: var(--muted);
+}
+.si-planets {
+  font-size: 13px;
+  fill: var(--ink);
+  font-weight: 600;
+}
+.si-lagna {
+  font-size: 12px;
+  fill: var(--accent);
+  font-weight: 700;
+}
+.si-lagna-line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+table.data {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+table.data th,
+table.data td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+table.data thead th {
+  background: #f4eee6;
+  white-space: nowrap;
+}
+table.data td.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+table.kv th {
+  width: 40%;
+  font-weight: 600;
+}
+.lagna-row {
+  background: #fbf3e4;
+}
+table.dasa tr.maha th {
+  font-weight: 700;
+}
+table.dasa tr.bhukti th {
+  padding-left: 1.5rem;
+  font-weight: 500;
+}
+table.dasa tr.antharam th {
+  padding-left: 3rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+table.dasa tr.running {
+  background: var(--highlight);
+}
+.badge {
+  margin-left: 0.4rem;
+  font-size: 0.72rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  vertical-align: middle;
+}
+
+.settings-used {
+  margin-top: 1rem;
+}
+.disclaimer {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #f4eee6;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+}
+.about ul {
+  padding-left: 1.2rem;
+}
+
+@media (min-width: 700px) {
+  .charts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .summary dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .settings-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-actions {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .app-header,
+  .app-footer,
+  .tabs,
+  .toggles,
+  .actions,
+  details.advanced {
+    display: none;
+  }
+  .card {
+    border: 0;
+  }
+}
