@@ -9,8 +9,10 @@ import { runningPeriods } from '../../engine/dasa/vimshottari';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, PlanetId, Settings } from '../../engine/types';
 import { computeDoshams } from '../../rules/doshams/detect';
+import { computeYogams } from '../../rules/yogams/detect';
 import { DasaTable } from '../components/DasaTable';
 import { DoshamList } from '../components/DoshamList';
+import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
 import { PlanetTable } from '../components/PlanetTable';
@@ -173,7 +175,9 @@ export function JathagamReport({
           <>
             <p className="note">{t('dosham.intro')}</p>
             <DoshamList results={computeDoshams(chart)} idPrefix="native" />
-            <p className="note">{t('dosham.yogamsSoon')}</p>
+            <h3>{t('yogam.title')}</h3>
+            <p className="note">{t('yogam.intro')}</p>
+            <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
         {TABS.find((x) => x.id === tab)?.phase && (

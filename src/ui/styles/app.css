@@ -687,3 +687,24 @@ details.dosham > summary {
   background: #f0ebe4;
   color: var(--muted);
 }
+
+/* ---------- yogams ---------- */
+.status-yogam {
+  background: #e3f1e6;
+  color: #1f6b35;
+}
+.yogam-instance h4 {
+  margin-bottom: 0.25rem;
+}
+.strength {
+  font-weight: 500;
+}
+.strength-strong {
+  color: #1f6b35;
+}
+.strength-medium {
+  color: #7a5a00;
+}
+.strength-weak {
+  color: #8a8a8a;
+}

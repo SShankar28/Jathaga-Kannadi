@@ -56,3 +56,13 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] `gandanta.json` – zone width (S5)
 - [ ] `pitru.json` – narrow the definition (currently broad) (S6)
 - [ ] `grahana.json`, `guruChandala.json`, `brahmahathi.json`, `sani.json` (S7–S10)
+
+## Yogams (Phase 2) – astrologer
+
+- [ ] Strength rule (strong / medium / weak) (Y intro)
+- [ ] `gajakesari.json`, `panchaMahapurusha.json` – also count from the Moon? (Y1, Y2)
+- [ ] `budhaAditya.json`, `chandraMangala.json` – conditions; include mutual aspect? (Y3, Y4)
+- [ ] `raja.json`, `dhana.json` – houses, link types, yogakaraka, lagna lord in Dhana (Y5, Y6)
+- [ ] `neechaBhanga.json` – which conditions count (Y7)
+- [ ] `viparita.json`, `kemadruma.json` – cancellations (Y8, Y9)
+- [ ] Tamil wording of every "traditional meaning" line (`yogam.*.effect`)

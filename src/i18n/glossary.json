@@ -301,7 +301,25 @@
     "kalaSarpa.sheshanaga",
     "gandanta.kadagamSimmam",
     "gandanta.viruchigamDhanusu",
-    "gandanta.meenamMesham"
+    "gandanta.meenamMesham",
+    "yogam.gajakesari",
+    "yogam.panchaMahapurusha",
+    "yogam.budhaAditya",
+    "yogam.chandraMangala",
+    "yogam.raja",
+    "yogam.dhana",
+    "yogam.neechaBhanga",
+    "yogam.viparita",
+    "yogam.kemadruma",
+    "yogam.pm.ruchaka",
+    "yogam.pm.bhadra",
+    "yogam.pm.hamsa",
+    "yogam.pm.malavya",
+    "yogam.pm.sasa",
+    "yogam.yogakaraka",
+    "yogam.vr.harsha",
+    "yogam.vr.sarala",
+    "yogam.vr.vimala"
   ],
   "terms": {
     "planet.Sun": {
@@ -1808,6 +1826,96 @@
       "en": "Meenam–Mesham",
       "ta": "மீனம்–மேஷம்",
       "tanglish": "Meenam–Mesham"
+    },
+    "yogam.gajakesari": {
+      "en": "Gajakesari yogam",
+      "ta": "கஜகேசரி யோகம்",
+      "tanglish": "Gajakesari yogam"
+    },
+    "yogam.panchaMahapurusha": {
+      "en": "Pancha Mahapurusha yogam",
+      "ta": "பஞ்ச மகாபுருஷ யோகம்",
+      "tanglish": "Pancha Magaapurusha yogam"
+    },
+    "yogam.budhaAditya": {
+      "en": "Budha-Aditya yogam",
+      "ta": "புத ஆதித்ய யோகம்",
+      "tanglish": "Budha Aadhithya yogam"
+    },
+    "yogam.chandraMangala": {
+      "en": "Chandra-Mangala yogam",
+      "ta": "சந்திர மங்கள யோகம்",
+      "tanglish": "Chandhira Mangala yogam"
+    },
+    "yogam.raja": {
+      "en": "Raja yogam",
+      "ta": "ராஜ யோகம்",
+      "tanglish": "Raaja yogam"
+    },
+    "yogam.dhana": {
+      "en": "Dhana yogam",
+      "ta": "தன யோகம்",
+      "tanglish": "Dhana yogam"
+    },
+    "yogam.neechaBhanga": {
+      "en": "Neecha Bhanga Raja yogam",
+      "ta": "நீச பங்க ராஜ யோகம்",
+      "tanglish": "Neecha Banga Raaja yogam"
+    },
+    "yogam.viparita": {
+      "en": "Viparita Raja yogam",
+      "ta": "விபரீத ராஜ யோகம்",
+      "tanglish": "Vipareedha Raaja yogam"
+    },
+    "yogam.kemadruma": {
+      "en": "Kemadruma yogam",
+      "ta": "கேமத்ரும யோகம்",
+      "tanglish": "Kemadhruma yogam"
+    },
+    "yogam.pm.ruchaka": {
+      "en": "Ruchaka (Mars)",
+      "ta": "ருசக யோகம் (செவ்வாய்)",
+      "tanglish": "Ruchaga yogam (Sevvaai)"
+    },
+    "yogam.pm.bhadra": {
+      "en": "Bhadra (Mercury)",
+      "ta": "பத்ர யோகம் (புதன்)",
+      "tanglish": "Badhra yogam (Budhan)"
+    },
+    "yogam.pm.hamsa": {
+      "en": "Hamsa (Jupiter)",
+      "ta": "ஹம்ச யோகம் (குரு)",
+      "tanglish": "Hamsa yogam (Guru)"
+    },
+    "yogam.pm.malavya": {
+      "en": "Malavya (Venus)",
+      "ta": "மாளவ்ய யோகம் (சுக்கிரன்)",
+      "tanglish": "Maalavya yogam (Sukkiran)"
+    },
+    "yogam.pm.sasa": {
+      "en": "Sasa (Saturn)",
+      "ta": "சச யோகம் (சனி)",
+      "tanglish": "Sasa yogam (Sani)"
+    },
+    "yogam.yogakaraka": {
+      "en": "Yogakaraka planet",
+      "ta": "யோககாரக கிரகம்",
+      "tanglish": "Yogakaaraga kiragam"
+    },
+    "yogam.vr.harsha": {
+      "en": "Harsha (6th lord)",
+      "ta": "ஹர்ஷ யோகம் (6-ஆம் அதிபதி)",
+      "tanglish": "Harsha yogam (6-aam adhibadhi)"
+    },
+    "yogam.vr.sarala": {
+      "en": "Sarala (8th lord)",
+      "ta": "சரள யோகம் (8-ஆம் அதிபதி)",
+      "tanglish": "Sarala yogam (8-aam adhibadhi)"
+    },
+    "yogam.vr.vimala": {
+      "en": "Vimala (12th lord)",
+      "ta": "விமல யோகம் (12-ஆம் அதிபதி)",
+      "tanglish": "Vimala yogam (12-aam adhibadhi)"
     }
   }
 }
