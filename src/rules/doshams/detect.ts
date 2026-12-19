@@ -13,6 +13,8 @@ import type { PlanetId } from '../../engine/types';
 import { ChartView, planetTerm, rasiTerm, round1, type Finding, type RuleChart } from '../chartView';
 import brahmahathiRules from './brahmahathi.json';
 import gandantaRules from './gandanta.json';
+import kalathraRules from './kalathra.json';
+import punarphooRules from './punarphoo.json';
 import grahanaRules from './grahana.json';
 import guruChandalaRules from './guruChandala.json';
 import kalaSarpaRules from './kalaSarpa.json';
@@ -36,7 +38,9 @@ export type DoshamId =
   | 'grahana'
   | 'guruChandala'
   | 'brahmahathi'
-  | 'sani';
+  | 'sani'
+  | 'kalathra'
+  | 'punarphoo';
 
 export interface CancellationCheck {
   id: string;
@@ -411,6 +415,90 @@ function sani(v: ChartView): DoshamResult {
   return fromAfflictions('sani', list, 'dosham.sani.none');
 }
 
+// ---------- Kalathra (Phase 3) ----------
+
+function kalathra(v: ChartView): DoshamResult {
+  const malefics = kalathraRules.malefics as PlanetId[];
+  const seventh = nthRasiFrom(v.lagnaRasi, 7);
+  const seventhLord = rasiLord(seventh);
+  const karakas = [...(kalathraRules.karaka[v.gender] as PlanetId[])];
+  if (v.gender === 'female' && kalathraRules.marsForFemale) karakas.push('Mars');
+
+  const list = kalathraRules.targets.flatMap((t) => {
+    if (t === 'seventhHouse') {
+      // The 7th lord in or aspecting its own house protects it.
+      const by = kalathraRules.ownLordNotAffliction ? malefics.filter((m) => m !== seventhLord) : malefics;
+      return [
+        afflictions(v, { term: 'dosham.target.seventhHouse', rasi: seventh }, by, kalathraRules.countAspects),
+      ];
+    }
+    if (t === 'seventhLord') {
+      return [
+        afflictions(
+          v,
+          { term: 'dosham.target.seventhLord', rasi: v.p(seventhLord).rasi },
+          malefics.filter((m) => m !== seventhLord),
+          kalathraRules.countAspects,
+        ),
+      ];
+    }
+    // A planet does not afflict itself (e.g. Mars as karaka).
+    return karakas.map((k) =>
+      afflictions(
+        v,
+        { term: `dosham.target.karaka.${k}`, rasi: v.p(k).rasi },
+        malefics.filter((m) => m !== k),
+        kalathraRules.countAspects,
+      ),
+    );
+  });
+  return fromAfflictions('kalathra', list, 'dosham.kalathra.none');
+}
+
+// ---------- Punarphoo (Phase 3) ----------
+
+function punarphoo(v: ChartView): DoshamResult {
+  const sat = v.p('Saturn');
+  const moon = v.p('Moon');
+  const on = (id: string) => punarphooRules.conditions.some((c) => c.id === id && c.enabled);
+  const findings: Finding[] = [];
+  if (on('conjunction') && sat.rasi === moon.rasi)
+    findings.push({
+      key: 'dosham.together',
+      nums: { degrees: round1(angularDistance(sat.longitude, moon.longitude)) },
+      terms: { a: planetTerm('Saturn'), b: planetTerm('Moon'), rasi: rasiTerm(sat.rasi) },
+    });
+  if (
+    on('mutualAspect') &&
+    sat.rasi !== moon.rasi &&
+    v.aspects('Saturn', moon.rasi) &&
+    v.aspects('Moon', sat.rasi)
+  )
+    findings.push({
+      key: 'dosham.punarphoo.mutualAspect',
+      terms: { satRasi: rasiTerm(sat.rasi), moonRasi: rasiTerm(moon.rasi) },
+    });
+  if (on('exchange') && rasiLord(moon.rasi) === 'Saturn' && rasiLord(sat.rasi) === 'Moon')
+    findings.push({
+      key: 'dosham.punarphoo.exchange',
+      terms: { satRasi: rasiTerm(sat.rasi), moonRasi: rasiTerm(moon.rasi) },
+    });
+  if (findings.length === 0)
+    return result(
+      'punarphoo',
+      'absent',
+      [
+        {
+          key: 'dosham.punarphoo.none',
+          terms: { satRasi: rasiTerm(sat.rasi), moonRasi: rasiTerm(moon.rasi) },
+        },
+      ],
+      [],
+      { noCancellationTable: true },
+    );
+  return result('punarphoo', 'present', findings, [], { noCancellationTable: true });
+}
+
 // ---------- All ----------
 
 export const DOSHAM_IDS: DoshamId[] = [
@@ -424,6 +512,8 @@ export const DOSHAM_IDS: DoshamId[] = [
   'guruChandala',
   'brahmahathi',
   'sani',
+  'kalathra',
+  'punarphoo',
 ];
 
 export function computeDoshams(chart: DoshamChart): DoshamResult[] {
@@ -439,6 +529,8 @@ export function computeDoshams(chart: DoshamChart): DoshamResult[] {
     guruChandala,
     brahmahathi,
     sani,
+    kalathra,
+    punarphoo,
   ].map((f) => f(v));
 }
 

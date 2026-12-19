@@ -138,7 +138,7 @@ describe('other doshams', () => {
   it('Pitru: Saturn joining the Sun → present', () => {
     expect(get(chart(5, { Sun: 100, Saturn: 110, Rahu: 200 }), 'pitru').status).toBe('present');
   });
-  it('runs on a real computed chart and returns all ten', async () => {
+  it('runs on a real computed chart and returns all twelve', async () => {
     const eph = await getEphemeris();
     const c = computeChart(
       {
@@ -150,8 +150,79 @@ describe('other doshams', () => {
       eph,
     );
     const all = computeDoshams(c);
-    expect(all.map((d) => d.id)).toHaveLength(10);
+    expect(all.map((d) => d.id)).toHaveLength(12);
     // Mars exalted in Magaram, 11th from Meenam lagna, 5th from Kanni Moon, with Venus: no Sevvai.
     expect(all.find((d) => d.id === 'sevvai')!.status).toBe('absent');
+  });
+});
+
+/**
+ * Mesham lagna: the 7th is Thulam, its lord Venus (in Rishabam). Hand-checked so that no malefic
+ * (Saturn, Mars, Rahu, Ketu, Sun) is in or aspects Thulam, Rishabam (Venus, and Jupiter as karaka),
+ * and Saturn and the Moon are unrelated.
+ */
+const CLEAN = { Sun: 75, Moon: 165, Mars: 135, Mercury: 20, Jupiter: 50, Venus: 45, Saturn: 80, Rahu: 105 };
+
+describe('Kalathra dosham (Phase 3)', () => {
+  it('clean chart → absent for both genders', () => {
+    expect(get(chart(5, CLEAN, 'male'), 'kalathra').status).toBe('absent');
+    expect(get(chart(5, CLEAN, 'female'), 'kalathra').status).toBe('absent');
+  });
+
+  it('Saturn in the 7th house → present', () => {
+    const d = get(chart(5, { ...CLEAN, Saturn: 190 }, 'male'), 'kalathra');
+    expect(d.status).toBe('present');
+    expect(d.findings[0]).toMatchObject({
+      key: 'dosham.affliction.joined',
+      terms: { target: 'dosham.target.seventhHouse', planet: 'planet.Saturn' },
+    });
+  });
+
+  it('Mars only aspecting the 7th (from Mesham, its 7th aspect) → partial', () => {
+    const d = get(chart(5, { ...CLEAN, Mars: 10 }, 'male'), 'kalathra');
+    expect(d.status).toBe('partial');
+    expect(d.findings.map((f) => f.key)).toEqual(['dosham.affliction.aspect']);
+  });
+
+  it('the karaka follows gender: Saturn with Jupiter counts only for a female chart', () => {
+    // Saturn and Jupiter in Magaram; Saturn's 10th aspect also falls on Thulam (the 7th).
+    const pos = { ...CLEAN, Saturn: 285, Jupiter: 290 };
+    expect(get(chart(5, pos, 'male'), 'kalathra').status).toBe('partial');
+    const f = get(chart(5, pos, 'female'), 'kalathra');
+    expect(f.status).toBe('present');
+    expect(f.findings.some((x) => x.terms?.target === 'dosham.target.karaka.Jupiter')).toBe(true);
+  });
+
+  it('the 7th lord does not afflict its own house (Kadagam lagna, Saturn in Magaram)', () => {
+    const d = get(chart(95, { Saturn: 280 }, 'male'), 'kalathra');
+    expect(
+      d.findings.some(
+        (x) => x.terms?.target === 'dosham.target.seventhHouse' && x.terms?.planet === 'planet.Saturn',
+      ),
+    ).toBe(false);
+  });
+});
+
+describe('Punarphoo dosham (Phase 3)', () => {
+  it('Saturn and Moon unrelated → absent', () => {
+    expect(get(chart(5, CLEAN), 'punarphoo').status).toBe('absent');
+  });
+
+  it('joined in one rasi → present, with the degree gap', () => {
+    const d = get(chart(5, { ...CLEAN, Moon: 85 }), 'punarphoo');
+    expect(d.status).toBe('present');
+    expect(d.findings[0]).toMatchObject({ key: 'dosham.together', nums: { degrees: 5 } });
+  });
+
+  it('7th from each other (mutual aspect) → present; Saturn’s one-way 3rd aspect → absent', () => {
+    expect(get(chart(5, { ...CLEAN, Moon: 245 }), 'punarphoo').findings[0].key).toBe(
+      'dosham.punarphoo.mutualAspect',
+    );
+    expect(get(chart(5, { ...CLEAN, Moon: 125 }), 'punarphoo').status).toBe('absent');
+  });
+
+  it('exchange: Saturn in Kadagam, Moon in Kumbam → present', () => {
+    const d = get(chart(5, { ...CLEAN, Saturn: 100, Moon: 310 }), 'punarphoo');
+    expect(d.findings.map((f) => f.key)).toEqual(['dosham.punarphoo.exchange']);
   });
 });
