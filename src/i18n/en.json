@@ -470,5 +470,19 @@
   "kp.col.antharams": "Antharams",
   "kp.col.age": "Age",
   "kp.ageRange": "{from}–{to}",
-  "kp.error.placidus": "KP needs Placidus house cusps, which cannot be calculated this close to the poles (inside the polar circle)."
+  "kp.error.placidus": "KP needs Placidus house cusps, which cannot be calculated this close to the poles (inside the polar circle).",
+  "report.tab.strength": "Strength",
+  "strength.av.title": "Ashtakavarga",
+  "strength.av.note": "Bindus (benefic points, 0–8) each planet receives in every rasi from the seven planets and the lagna, by the BAV tables in BPHS. The underlined rasi is the lagna. Tables are awaiting astrologer review.",
+  "strength.av.total": "Total",
+  "strength.av.sav": "Sarva (total)",
+  "strength.av.savNote": "Sarvashtakavarga always totals 337. Rasis with 28 or more bindus (shaded) are traditionally considered favourable; fewer suggest weaker results for that house.",
+  "strength.bhava.title": "Bhava chart (Sripati)",
+  "strength.bhava.note": "Houses measured from the exact lagna degree: the lagna is the middle of house 1 and the meridian (MC) the middle of house 10, each quarter split into three. A planet near a house start can fall in a different bhava than its rasi house.",
+  "strength.bhava.start": "Start (sandhi)",
+  "strength.bhava.middle": "Middle (madhya)",
+  "strength.bhava.planets": "Planets",
+  "strength.bhava.moved": "Planets in a different bhava from their rasi house: {list}.",
+  "strength.bhava.movedItem": "{planet} ({from} → {to})",
+  "strength.bhava.none": "Every planet is in the same bhava as its rasi house."
 }

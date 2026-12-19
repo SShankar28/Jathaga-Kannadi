@@ -91,3 +91,10 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Rahu/Ketu as agents – add? (K4)
 - [ ] `src/rules/kp/marriage.json`: which significator levels count – all four, or A and B only? (K5, K6)
 - [ ] Age range 18–45, and must all three of dasa/bhukti/antharam signify 2/7/11? (K6)
+
+## Strength (Phase 3)
+
+- [ ] Check every row of `src/data/ashtakavarga.json` against BPHS / JHora; compare one chart's BAV and SAV with JHora (B1)
+- [ ] Should Trikona/Ekadhipatya reductions (shodhana) be shown? (B1)
+- [ ] SAV threshold 28 (B2)
+- [ ] Bhava chart: Sripati, or another method (e.g. KP Placidus / equal from lagna)? Compare with JHora's bhava chalit (B3)

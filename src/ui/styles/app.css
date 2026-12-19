@@ -726,3 +726,22 @@ details.dosham > summary {
 .kp-verdict-obstacles {
   color: #7a5a00;
 }
+
+/* ---------- Strength ---------- */
+.av-table th,
+.av-table td {
+  text-align: center;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+.av-table th.av-lagna {
+  text-decoration: underline;
+}
+.av-sav th,
+.av-sav td {
+  font-weight: 600;
+  border-top: 2px solid #b9a98f;
+}
+.av-sav td.av-good {
+  background: #e6f2e3;
+}

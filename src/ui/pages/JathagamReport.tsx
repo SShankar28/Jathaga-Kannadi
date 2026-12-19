@@ -23,15 +23,18 @@ import { PlanetTable } from '../components/PlanetTable';
 import { SettingsPanel } from '../components/SettingsPanel';
 import { SettingsUsed } from '../components/SettingsUsed';
 import { SouthIndianChart } from '../components/SouthIndianChart';
+import { StrengthView } from '../components/StrengthView';
 import { formatLocalInput } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
-type Tab = 'charts' | 'panchangam' | 'planets' | 'dasa' | 'doshams' | 'predictions' | 'kp' | 'gochara';
+type Tab =
+  'charts' | 'panchangam' | 'planets' | 'strength' | 'dasa' | 'doshams' | 'predictions' | 'kp' | 'gochara';
 const TABS: { id: Tab; phase?: number }[] = [
   { id: 'charts' },
   { id: 'panchangam' },
   { id: 'planets' },
+  { id: 'strength' },
   { id: 'dasa' },
   { id: 'doshams' },
   { id: 'predictions', phase: 3 },
@@ -175,6 +178,7 @@ export function JathagamReport({
             <PlanetTable chart={chart} showOuter={showOuter} />
           </>
         )}
+        {tab === 'strength' && <StrengthView chart={chart} eph={eph} />}
         {tab === 'dasa' && <DasaTable chart={chart} nowJd={nowJd} />}
         {tab === 'doshams' && (
           <>
@@ -221,6 +225,7 @@ export function JathagamReport({
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
           kp={<KpView chart={chart} eph={eph} />}
+          strength={<StrengthView chart={chart} eph={eph} />}
         />
       )}
     </div>
