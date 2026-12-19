@@ -71,3 +71,10 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 
 - [ ] Save a jathagam and a porutham PDF in Chrome, Safari and Firefox, each in Tamil, English and Tanglish; check Tamil letters, page breaks, footer and page numbers (R4)
 - [ ] File name uses the birth date – keep, or use today's date? (R2)
+
+## Rule engine (Phase 3) – astrologer
+
+- [ ] Strength factors and combustion penalty (E1)
+- [ ] Grade thresholds and the "mixed" rule (E2)
+- [ ] Should conjunction need a degree orb? (E4)
+- [ ] Which afflictions should reduce a rule's weight, and by how much? (E5)

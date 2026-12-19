@@ -102,3 +102,13 @@ moolatrikona or in its own sign; **weak** if any is debilitated or combust; othe
 | R3  | Order: cover → Rasi + Navamsa charts with the planet table → panchangam → dasa (all mahadasas with bhuktis; antharams left out) → doshams and yogams (only those found, plus one line naming the rest) → settings used → full disclaimer. Predictions/KP join in Phase 3.                              |
 | R4  | Footer on every page: short disclaimer + this site's address. Page numbers "n / total" where the browser supports `@page` margin boxes (Chrome, Edge; Firefox and Safari may omit them).                                                                                                               |
 | R5  | The print view exists only while printing; nothing is stored, and no birth data goes into the URL.                                                                                                                                                                                                     |
+
+## Phase 3 – rule engine (defaults, PENDING review)
+
+| #   | Decision                                                                                                                                                             |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1  | Strength factors (`src/rules/engine/config.json`): exalted ×1.5, moolatrikona ×1.3, own ×1.25, friend ×1.1, neutral ×1, enemy ×0.85, debilitated ×0.6; combust ×0.7. |
+| E2  | Grades: net ≥ 6 strong, ≥ 3 moderate, otherwise mild; **mixed** when the opposite value reaches 60% of the leading one.                                              |
+| E3  | Shadbala modifier = Shadbala ratio, limited to ×0.5–×1.5 (wired in when Shadbala is built).                                                                          |
+| E4  | `conjunct` = same rasi (no degree orb); `lordOf:N` always counts from the lagna; `ownSign` includes moolatrikona.                                                    |
+| E5  | "Affliction" penalties named in §6.2 are not applied yet – to be defined with the astrologer and the Kalathra dosham.                                                |
