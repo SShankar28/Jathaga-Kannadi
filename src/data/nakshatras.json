@@ -1,7 +1,7 @@
 {
-  "_about": "The 27 nakshatras, index 0 = Aswini … 26 = Revathi, each 13°20′. Names live in src/i18n/glossary.json (nakshatra.N). Ganam, yoni, rajju and vedhai data are added in Phase 2 (porutham).",
+  "_about": "The 27 nakshatras, index 0 = Aswini … 26 = Revathi, each 13°20′. Names live in src/i18n/glossary.json (nakshatra.N). Ganam, yoni, rajju and vedhai are used by porutham.",
   "reviewStatus": "pending",
-  "source": "Vimshottari lord sequence starting from Ketu at Aswini (BPHS ch. 46).",
+  "source": "Vimshottari lord sequence starting from Ketu at Aswini (BPHS ch. 46). Ganam, yoni, rajju and vedhai: standard Tamil porutham tables as commonly published in Tamil almanacs – to be checked against the owner's reference.",
   "vimshottariOrder": ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"],
   "vimshottariYears": {
     "Ketu": 7,
@@ -13,5 +13,188 @@
     "Jupiter": 16,
     "Saturn": 19,
     "Mercury": 17
-  }
+  },
+  "ganam": [
+    "deva",
+    "manushya",
+    "rakshasa",
+    "manushya",
+    "deva",
+    "manushya",
+    "deva",
+    "deva",
+    "rakshasa",
+    "rakshasa",
+    "manushya",
+    "manushya",
+    "deva",
+    "rakshasa",
+    "deva",
+    "rakshasa",
+    "deva",
+    "rakshasa",
+    "rakshasa",
+    "manushya",
+    "manushya",
+    "deva",
+    "rakshasa",
+    "rakshasa",
+    "manushya",
+    "manushya",
+    "deva"
+  ],
+  "yoni": [
+    {
+      "animal": "horse",
+      "sex": "m"
+    },
+    {
+      "animal": "elephant",
+      "sex": "m"
+    },
+    {
+      "animal": "goat",
+      "sex": "f"
+    },
+    {
+      "animal": "serpent",
+      "sex": "m"
+    },
+    {
+      "animal": "serpent",
+      "sex": "f"
+    },
+    {
+      "animal": "dog",
+      "sex": "f"
+    },
+    {
+      "animal": "cat",
+      "sex": "f"
+    },
+    {
+      "animal": "goat",
+      "sex": "m"
+    },
+    {
+      "animal": "cat",
+      "sex": "m"
+    },
+    {
+      "animal": "rat",
+      "sex": "m"
+    },
+    {
+      "animal": "rat",
+      "sex": "f"
+    },
+    {
+      "animal": "cow",
+      "sex": "m"
+    },
+    {
+      "animal": "buffalo",
+      "sex": "f"
+    },
+    {
+      "animal": "tiger",
+      "sex": "f"
+    },
+    {
+      "animal": "buffalo",
+      "sex": "m"
+    },
+    {
+      "animal": "tiger",
+      "sex": "m"
+    },
+    {
+      "animal": "deer",
+      "sex": "f"
+    },
+    {
+      "animal": "deer",
+      "sex": "m"
+    },
+    {
+      "animal": "dog",
+      "sex": "m"
+    },
+    {
+      "animal": "monkey",
+      "sex": "m"
+    },
+    {
+      "animal": "mongoose",
+      "sex": "m"
+    },
+    {
+      "animal": "monkey",
+      "sex": "f"
+    },
+    {
+      "animal": "lion",
+      "sex": "f"
+    },
+    {
+      "animal": "horse",
+      "sex": "f"
+    },
+    {
+      "animal": "lion",
+      "sex": "m"
+    },
+    {
+      "animal": "cow",
+      "sex": "f"
+    },
+    {
+      "animal": "elephant",
+      "sex": "f"
+    }
+  ],
+  "rajju": [
+    "paada",
+    "kati",
+    "nabhi",
+    "kanta",
+    "siro",
+    "kanta",
+    "nabhi",
+    "kati",
+    "paada",
+    "paada",
+    "kati",
+    "nabhi",
+    "kanta",
+    "siro",
+    "kanta",
+    "nabhi",
+    "kati",
+    "paada",
+    "paada",
+    "kati",
+    "nabhi",
+    "kanta",
+    "siro",
+    "kanta",
+    "nabhi",
+    "kati",
+    "paada"
+  ],
+  "vedhaiGroups": [
+    [0, 17],
+    [1, 16],
+    [2, 15],
+    [3, 14],
+    [5, 21],
+    [6, 20],
+    [7, 19],
+    [8, 18],
+    [9, 26],
+    [10, 25],
+    [11, 24],
+    [12, 23],
+    [4, 13, 22]
+  ]
 }
