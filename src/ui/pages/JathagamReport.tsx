@@ -8,9 +8,10 @@ import { computeChart } from '../../engine/chart';
 import { runningPeriods } from '../../engine/dasa/vimshottari';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, PlanetId, Settings } from '../../engine/types';
-import { jathagamFileName } from '../../report/fileName';
+import { jathagamFileName, reviewFileName } from '../../report/fileName';
 import { JathagamPrint } from '../../report/PrintView';
 import { usePrint } from '../../report/usePrint';
+import { ValidationSheet } from '../../report/ValidationSheet';
 import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
 import { DasaTable } from '../components/DasaTable';
@@ -68,6 +69,8 @@ export function JathagamReport({
   const [showDegrees, setShowDegrees] = useState(false);
   const [showOuter, setShowOuter] = useState(false);
   const { printing, print } = usePrint();
+  /** Which printout: the full jathagam, or the astrologer review sheet. */
+  const [printSheet, setPrintSheet] = useState(false);
 
   const result = useMemo((): { chart: Chart } | { error: string } => {
     try {
@@ -209,10 +212,24 @@ export function JathagamReport({
         <button
           type="button"
           className="secondary"
-          onClick={() => print(jathagamFileName(input.name, input.local))}
+          onClick={() => {
+            setPrintSheet(false);
+            print(jathagamFileName(input.name, input.local));
+          }}
           aria-describedby="pdf-hint"
         >
           {t('report.downloadPdf')}
+        </button>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => {
+            setPrintSheet(true);
+            print(reviewFileName(input.local));
+          }}
+          aria-describedby="sheet-hint"
+        >
+          {t('sheet.button')}
         </button>
         <button type="button" className="primary" onClick={onStartAgain}>
           {t('report.startAgain')}
@@ -221,7 +238,11 @@ export function JathagamReport({
       <p className="note" id="pdf-hint">
         {t('print.hint')}
       </p>
-      {printing && (
+      <p className="note" id="sheet-hint">
+        {t('sheet.hint')}
+      </p>
+      {printing && printSheet && <ValidationSheet chart={chart} eph={eph} />}
+      {printing && !printSheet && (
         <JathagamPrint
           chart={chart}
           nowJd={nowJd}

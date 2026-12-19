@@ -28,3 +28,8 @@ export function jathagamFileName(name: string | undefined, birth: LocalDateTime)
 export function poruthamFileName(bride: string | undefined, groom: string | undefined): string {
   return ['Jathaga-Kannadi-Porutham', fileSafe(bride), fileSafe(groom)].filter(Boolean).join('-');
 }
+
+/** Jathaga-Kannadi-Review-{yyyy-mm-dd}: the astrologer review sheet. No name, on purpose (privacy). */
+export function reviewFileName(birth: LocalDateTime): string {
+  return `Jathaga-Kannadi-Review-${birth.year}-${pad(birth.month)}-${pad(birth.day)}`;
+}

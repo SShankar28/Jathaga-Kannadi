@@ -108,3 +108,9 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Marriage timing `tables/marriageTiming.json`: karakas, both lords required, transit points, top 3 (P5)
 - [ ] Compare the windows of 3–5 charts whose marriage dates are known (with consent)
 - [ ] Native Tamil review of all `pred.*` strings
+
+## How to use the review sheet
+
+1. Open a chart, choose the language the astrologer reads, press **Review sheet for astrologers** and save or print the PDF.
+2. Give it to the astrologer (no name is printed). Ask them to fill in the reviewer block, including their method and ayanamsa.
+3. For every "Disagree", change the rule or table named in grey under the item, set its `reviewStatus` to `"reviewed"` (or `"rejected"`) and add the reviewer's source to its `source` field.

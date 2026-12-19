@@ -176,3 +176,71 @@
     padding-top: 1mm;
   }
 }
+
+/* ---------- Astrologer review sheet ---------- */
+.sheet h1 {
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+.sheet-birth {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 0.8rem;
+}
+.sheet-birth dt {
+  font-weight: 600;
+}
+.sheet-birth dd {
+  margin: 0;
+}
+.sheet-table {
+  width: 100%;
+  table-layout: fixed;
+}
+.sheet-table th:nth-child(1),
+.sheet-table td:nth-child(1) {
+  width: 2.2em;
+}
+.sheet-table th:nth-child(2) {
+  width: 20%;
+}
+.sheet-table th:nth-child(4),
+.sheet-table td:nth-child(4) {
+  width: 15%;
+}
+.sheet-table th:nth-child(5),
+.sheet-table td:nth-child(5) {
+  width: 22%;
+}
+.sheet-table tr {
+  break-inside: avoid;
+}
+.sheet-table td,
+.sheet-table th {
+  vertical-align: top;
+  font-size: 9.5pt;
+}
+.sheet-table ul {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+}
+.sheet-ref {
+  font-weight: normal;
+  font-family: monospace;
+  font-size: 8pt;
+  color: #555;
+  word-break: break-all;
+  margin-top: 0.3rem;
+}
+.sheet-boxes span {
+  display: block;
+  white-space: nowrap;
+}
+.sheet-notes {
+  min-height: 3.5em;
+}
+.sheet-lines span {
+  display: block;
+  border-bottom: 1px solid #888;
+  padding: 1.4rem 0 0.2rem;
+}
