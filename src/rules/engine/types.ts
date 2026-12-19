@@ -7,8 +7,11 @@
  */
 import type { PlanetId } from '../../engine/types';
 
-/** Which point houses are counted from. */
-export type From = 'lagna' | 'moon' | 'venus';
+/**
+ * Which point houses are counted from. 'navamsa' counts in the navamsa chart from the navamsa lagna
+ * (only for inHouse and house tests with occupiedBy / rasi).
+ */
+export type From = 'lagna' | 'moon' | 'venus' | 'navamsa';
 
 /** A planet, the lagna, or the lord of a house counted from the lagna ("lordOf:7"). */
 export type PointRef = PlanetId | 'Lagna' | `lordOf:${number}`;
@@ -36,6 +39,8 @@ export interface PlanetLeaf {
   dusthanaFrom?: PointRef;
   /** Degrees within its sign, [from, to) – e.g. [0, 1] for the first degree. */
   degreeRange?: [number, number];
+  /** The planet is the Darakaraka (Jaimini: lowest degree within its rasi among Sun–Saturn). */
+  darakaraka?: true;
 }
 
 /** A test about a house. */
@@ -44,10 +49,17 @@ export interface HouseLeaf {
   from?: From;
   aspectedBy?: PointRef;
   occupiedBy?: PointRef;
+  /** The house falls in this rasi (or one of these). */
+  rasi?: OneOrMany<number>;
+}
+
+/** A test about the chart's gender, e.g. to read Venus as karaka for male charts. */
+export interface GenderLeaf {
+  gender: 'male' | 'female';
 }
 
 export type Condition =
-  { all: Condition[] } | { any: Condition[] } | { not: Condition } | PlanetLeaf | HouseLeaf;
+  { all: Condition[] } | { any: Condition[] } | { not: Condition } | PlanetLeaf | HouseLeaf | GenderLeaf;
 
 export type ReviewStatus = 'pending' | 'reviewed' | 'rejected';
 
@@ -82,7 +94,8 @@ export const PLANET_TESTS = [
   'trikonaFrom',
   'dusthanaFrom',
   'degreeRange',
+  'darakaraka',
 ] as const;
-export const HOUSE_TESTS = ['aspectedBy', 'occupiedBy'] as const;
+export const HOUSE_TESTS = ['aspectedBy', 'occupiedBy', 'rasi'] as const;
 /** Tests that make sense for the lagna itself. */
 export const LAGNA_TESTS = ['inRasi', 'nakshatra', 'navamsaRasi', 'degreeRange'] as const;

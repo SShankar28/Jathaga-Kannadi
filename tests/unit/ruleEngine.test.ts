@@ -201,6 +201,58 @@ describe('conditions (Mesham lagna, so the 7th house is Thulam and its lord is V
   });
 });
 
+describe('gender, house rasi, navamsa houses and Darakaraka', () => {
+  it('gender test', () => {
+    expect(check(chart(5, {}), { gender: 'female' })).toEqual({
+      ok: true,
+      facts: [{ key: 'rule.fact.gender.female' }],
+    });
+    expect(check(chart(5, {}), { gender: 'male' }).ok).toBe(false);
+  });
+
+  it('house rasi: Mesham lagna → 7th is Thulam (6)', () => {
+    expect(check(chart(5, {}), { house: 7, rasi: 6 }).ok).toBe(true);
+    expect(check(chart(5, {}), { house: 7, rasi: [0, 1] }).ok).toBe(false);
+  });
+
+  it('navamsa houses count navamsa rasis from the navamsa lagna', () => {
+    // Lagna 5° Mesham → navamsa Rishabam (1); its 7th is Viruchigam (7).
+    // Moon 1° Thulam: Thulam's navamsas start from Thulam → Thulam (6).
+    // Jupiter 7° Rishabam: 3rd navamsa, counted from Magaram → Meenam (11).
+    const c = chart(5, { Moon: 181, Jupiter: 37 });
+    expect(check(c, { planet: 'Moon', inHouse: 6, from: 'navamsa' }).ok).toBe(true); // Rishabam → Thulam = 6
+    expect(check(c, { planet: 'Jupiter', inHouse: 11, from: 'navamsa' }).ok).toBe(true); // Rishabam → Meenam = 11
+    expect(check(c, { house: 6, from: 'navamsa', occupiedBy: 'Moon' }).ok).toBe(true);
+    expect(check(c, { house: 7, from: 'navamsa', rasi: 7 }).ok).toBe(true);
+  });
+
+  it('Darakaraka is the lowest degree within its rasi among Sun–Saturn (Rahu ignored)', () => {
+    // Degrees in rasi: Sun 15, Moon 15, Mars 15, Mercury 20, Jupiter 15, Venus 2, Saturn 15, Rahu 0.5.
+    const c = chart(5, { Venus: 32, Rahu: 180.5, Ketu: 0.5 });
+    expect(check(c, { planet: 'Venus', darakaraka: true })).toMatchObject({
+      ok: true,
+      facts: [{ key: 'rule.fact.darakaraka', nums: { deg: 2 } }],
+    });
+    expect(check(c, { planet: 'Saturn', darakaraka: true }).facts[0]).toMatchObject({
+      key: 'rule.fact.darakaraka.no',
+      terms: { other: 'planet.Venus' },
+    });
+  });
+
+  it('schema accepts the new tests and refuses navamsa with other tests', () => {
+    expect(validateRule({ ...SPEC_RULE, when: { gender: 'male' } })).toEqual([]);
+    expect(validateRule({ ...SPEC_RULE, when: { house: 7, rasi: 6 } })).toEqual([]);
+    expect(validateRule({ ...SPEC_RULE, when: { planet: 'Venus', darakaraka: true } })).toEqual([]);
+    expect(validateRule({ ...SPEC_RULE, when: { planet: 'Venus', inHouse: 7, from: 'navamsa' } })).toEqual(
+      [],
+    );
+    expect(
+      validateRule({ ...SPEC_RULE, when: { planet: 'Venus', aspectsHouse: 7, from: 'navamsa' } })[0],
+    ).toMatch(/navamsa/);
+    expect(validateRule({ ...SPEC_RULE, when: { gender: 'other' } })[0]).toMatch(/gender/);
+  });
+});
+
 describe('topics: weighting, cancelling, grading', () => {
   const rule = (
     id: string,
@@ -323,6 +375,12 @@ describe('every sentence the engine can produce exists', () => {
       { planet: 'Lagna', nakshatra: 3 },
       { planet: 'Lagna', navamsaRasi: 3 },
       { planet: 'Lagna', degreeRange: [0, 5] },
+      { gender: 'female' },
+      { house: 7, rasi: [6, 7] },
+      { house: 7, from: 'navamsa', occupiedBy: 'Venus' },
+      { planet: 'lordOf:7', inHouse: 7, from: 'navamsa' },
+      { planet: 'Saturn', darakaraka: true },
+      { planet: 'lordOf:7', darakaraka: true },
     ];
     const keys = new Set<string>();
     let seed = 7;

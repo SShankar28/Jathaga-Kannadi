@@ -9,7 +9,7 @@ import { HOUSE_TESTS, LAGNA_TESTS, PLANET_TESTS } from './types';
 const RULE_KEYS = ['id', 'topic', 'when', 'effect', 'strengthModifiers', 'source', 'reviewStatus', 'textKey'];
 const REQUIRED = ['id', 'topic', 'when', 'effect', 'source', 'reviewStatus', 'textKey'];
 const STATUSES = ['pending', 'reviewed', 'rejected'];
-const FROMS = ['lagna', 'moon', 'venus'];
+const FROMS = ['lagna', 'moon', 'venus', 'navamsa'];
 const MODIFIERS = ['dignity', 'combust', 'shadbala'];
 
 const isObj = (x: unknown): x is Record<string, unknown> =>
@@ -50,21 +50,30 @@ function checkCondition(c: unknown, path: string, errors: string[]): void {
     checkCondition(c.not, `${path}.not`, errors);
     return;
   }
+  if ('gender' in c) {
+    if (keys.length !== 1 || !['male', 'female'].includes(c.gender as string))
+      errors.push(`${path}: a gender test is only { "gender": "male" | "female" }`);
+    return;
+  }
   if ('from' in c && !FROMS.includes(c.from as string))
-    errors.push(`${path}.from: must be lagna, moon or venus`);
+    errors.push(`${path}.from: must be lagna, moon, venus or navamsa`);
+  if (c.from === 'navamsa' && !('inHouse' in c || 'occupiedBy' in c || 'rasi' in c))
+    errors.push(`${path}.from: "navamsa" works only with inHouse, occupiedBy and rasi`);
 
   if ('house' in c) {
     if (!isInt(c.house, 1, 12)) errors.push(`${path}.house: must be 1–12`);
     const tests = keys.filter((k) => k !== 'house' && k !== 'from');
     if (tests.length !== 1 || !(HOUSE_TESTS as readonly string[]).includes(tests[0]))
       errors.push(`${path}: a house test needs exactly one of ${HOUSE_TESTS.join(', ')}`);
-    else if (!isPointRef(c[tests[0]], false))
+    else if (tests[0] === 'rasi') {
+      if (!checkNumbers(c.rasi, 0, 11)) errors.push(`${path}.rasi: rasi numbers 0–11 (0 = Mesham)`);
+    } else if (!isPointRef(c[tests[0]], false))
       errors.push(`${path}.${tests[0]}: must be a planet or "lordOf:N"`);
     return;
   }
 
   if (!('planet' in c)) {
-    errors.push(`${path}: needs all / any / not, "planet" or "house"`);
+    errors.push(`${path}: needs all / any / not, "planet", "house" or "gender"`);
     return;
   }
   if (!isPointRef(c.planet)) errors.push(`${path}.planet: unknown planet "${String(c.planet)}"`);

@@ -24,6 +24,15 @@ import {
 import config from './config.json';
 import type { Condition, From, HouseLeaf, PlanetLeaf, PointRef, Rule } from './types';
 
+const KARAKA_PLANETS: PlanetId[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+
+/** Jaimini Darakaraka: of Sun–Saturn, the planet with the lowest degree within its rasi. */
+export function darakarakaOf(v: View): { id: PlanetId; deg: number } {
+  return KARAKA_PLANETS.map((id) => ({ id, deg: v.p(id).longitude % 30 })).reduce((a, b) =>
+    b.deg < a.deg ? b : a,
+  );
+}
+
 export interface EvalPlanet extends BasePlanet {
   dignity: Dignity;
   combust: boolean;
@@ -115,6 +124,7 @@ function rasiOfRef(v: View, id: PlanetId | 'Lagna'): number {
 }
 
 function originRasi(v: View, from: From = 'lagna'): number {
+  if (from === 'navamsa') return navamsaOf(v.lagnaLongitude);
   if (from === 'moon') return v.p('Moon').rasi;
   if (from === 'venus') return v.p('Venus').rasi;
   return v.lagnaRasi;
@@ -159,6 +169,10 @@ export function evaluateCondition(v: View, c: Condition): ConditionResult {
     const r = evaluateCondition(v, c.not);
     return { ok: !r.ok, facts: r.facts };
   }
+  if ('gender' in c) {
+    const ok = v.gender === c.gender;
+    return { ok, facts: [{ key: `rule.fact.gender.${v.gender}` }] };
+  }
   if ('house' in c) return houseLeaf(v, c);
   return planetLeaf(v, c);
 }
@@ -167,6 +181,8 @@ function houseLeaf(v: View, c: HouseLeaf): ConditionResult {
   const from = c.from ?? 'lagna';
   const rasi = (originRasi(v, from) + c.house - 1) % 12;
   const where = { nums: { house: c.house }, terms: { from: fromTerm(from), rasi: rasiTerm(rasi) } };
+  if (c.rasi !== undefined)
+    return { ok: asList(c.rasi).includes(rasi), facts: [{ key: 'rule.fact.houseRasi', ...where }] };
   if (c.aspectedBy !== undefined) {
     const id = resolve(v, c.aspectedBy) as PlanetId;
     const ok = v.aspects(id, rasi);
@@ -183,7 +199,7 @@ function houseLeaf(v: View, c: HouseLeaf): ConditionResult {
     };
   }
   const id = resolve(v, c.occupiedBy!) as PlanetId;
-  const ok = v.p(id).rasi === rasi;
+  const ok = (from === 'navamsa' ? v.p(id).navamsaRasi : v.p(id).rasi) === rasi;
   const who = refName(v, c.occupiedBy!, 'planet');
   return {
     ok,
@@ -231,11 +247,31 @@ function planetLeaf(v: View, c: PlanetLeaf): ConditionResult {
   const rasi = { terms: { rasi: rasiTerm(p.rasi) } };
 
   if (c.inHouse !== undefined) {
-    const house = countFrom(originRasi(v, from), p.rasi);
+    const where = from === 'navamsa' ? p.navamsaRasi : p.rasi;
+    const house = countFrom(originRasi(v, from), where);
+    const ok = asList(c.inHouse).includes(house);
     return {
-      ok: asList(c.inHouse).includes(house),
+      ok,
       facts: [
-        fact('rule.fact.inHouse', s, { nums: { house }, terms: { from: fromTerm(from), ...rasi.terms } }),
+        fact('rule.fact.inHouse', s, {
+          nums: { house },
+          terms: { from: fromTerm(from), rasi: rasiTerm(where) },
+        }),
+      ],
+    };
+  }
+  if (c.darakaraka) {
+    const dk = darakarakaOf(v);
+    const ok = dk.id === id;
+    return {
+      ok,
+      facts: [
+        ok
+          ? fact('rule.fact.darakaraka', s, { nums: { deg: round1(dk.deg) } })
+          : fact('rule.fact.darakaraka.no', s, {
+              nums: { deg: round1(dk.deg) },
+              terms: { other: planetTerm(dk.id) },
+            }),
       ],
     };
   }

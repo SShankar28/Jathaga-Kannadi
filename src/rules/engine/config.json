@@ -20,6 +20,9 @@
   },
   "opposites": {
     "_about": "Pairs of effect values that cancel each other, per dimension. Filled in as prediction rules are added.",
-    "ageGap": [["older", "younger"]]
+    "ageGap": [["older", "younger"]],
+    "complexion": [["fair", "dark"]],
+    "build": [["slim", "full"]],
+    "height": [["short", "tall"]]
   }
 }
