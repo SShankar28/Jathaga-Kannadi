@@ -1,0 +1,39 @@
+# Review checklist
+
+Everything here is **reviewStatus: pending** until a named reviewer signs it off. Tick and initial.
+
+## Astrology data (`src/data/*.json`) – astrologer
+
+- [ ] `rasis.json` – lord, modality (chara/sthira/ubhaya), element for all 12
+- [ ] `nakshatras.json` – Vimshottari order (Ketu → Mercury) and years (7, 20, 6, 10, 7, 18, 16, 19, 17)
+- [ ] `planets.json` – exaltation degrees and ranges, debilitation, moolatrikona ranges, own signs (see DECISIONS D13)
+- [ ] `planets.json` – natural friendships (BPHS ch. 3)
+- [ ] `planets.json` – combustion limits (D14)
+- [ ] `planets.json` – aspects: all 7th; Mars 4/8; Jupiter 5/9; Saturn 3/10; Rahu/Ketu special off (D12)
+- [ ] `panchangamTables.json` – Rahu kalam / Yamagandam / Kuligai part per weekday
+- [ ] `panchangamTables.json` – karanam sequence (fixed Kimstughna at half-thithi 0; Shakuni, Chatushpada, Naga at 57–59)
+- [ ] `panchangamTables.json` – ruthu per Tamil month (D16)
+- [ ] `tamilYears.json` – Prabhava = 1987 cycle anchor
+- [ ] Tamil month day-1 rule (D8); check Margazhi 2023 (engine says 14 Jan 2024 is Margazhi 30) against a printed panchangam
+- [ ] Sunrise definition (D7)
+
+## Language – native Tamil speaker
+
+- [ ] `src/i18n/ta.json` – every key listed in `_review` (machine-drafted)
+- [ ] `src/i18n/glossary.json` – Tamil spellings of planets, rasis, nakshatras, thithis, yogams, karanams, months, 60 years
+- [ ] Disclaimer wording in Tamil
+- [ ] Chart short forms: சூ சந் செ பு கு சு ச ரா கே, ல for lagnam, (வ) for retrograde
+
+## Language – Tanglish
+
+- [ ] `src/i18n/tanglish.json` and glossary `tanglish` entries follow docs/TANGLISH.md
+
+## Accuracy
+
+- [ ] All 21 golden charts filled from JHora (docs/GOLDEN_CHARTS.md) and passing
+- [ ] Time-zone offsets in golden files confirmed for Jaffna 1978, Colombo 1997, Kuala Lumpur 1975, Singapore 1968, Madurai 1942
+
+## Release
+
+- [ ] `SOURCE_URL` set to the public repository
+- [ ] Privacy text matches behaviour (no storage except language, no network calls except own static files)
