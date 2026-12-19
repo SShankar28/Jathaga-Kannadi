@@ -230,16 +230,33 @@ describe('life areas and the dasa life story (Chennai, Meenam lagna) – hand-ch
       'education',
       'career',
       'wealth',
+      'property',
       'family',
+      'children',
       'mother',
       'father',
       'youngerSiblings',
       'elderSiblings',
+      'health',
+      'foreign',
       'spiritual',
     ]);
     expect(l.studyFields.planets.map((p) => p.planet)).toEqual(['Ketu', 'Moon']);
     expect(l.careerFields.planets.map((p) => p.planet)).toEqual(expect.arrayContaining(['Saturn']));
     // Career: Saturn in the 10th (Dhanusu, 32 bindus).
     expect(l.areas.find((a) => a.id === 'career')!.sav).toEqual([{ house: 10, bindus: 32, level: 'good' }]);
+    const matched = (id: string) =>
+      l.areas
+        .find((a) => a.id === id)!
+        .result.dimensions.flatMap((d) => d.values.flatMap((v) => v.matches.map((m) => m.rule.id)))
+        .sort();
+    // Health: lagna lord Jupiter in the 4th (kendra); the Sun (karaka, also 6th lord) in the 12th.
+    expect(matched('health')).toEqual([
+      'LIFE-health-H1-LORD-GOOD',
+      'LIFE-health-K-Sun-DUSTHANA',
+      'LIFE-health-L6-VIPARITA',
+    ]);
+    // Abroad: only the 4th lord Mercury in the 12th; Rahu is in the 11th, the 12th lord Saturn in the 10th (dual sign).
+    expect(matched('foreign')).toEqual(['LIFE-foreign-L4-AWAY']);
   });
 });

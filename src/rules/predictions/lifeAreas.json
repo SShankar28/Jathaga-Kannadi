@@ -3684,5 +3684,1237 @@
     "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
     "reviewStatus": "pending",
     "textKey": "pred.life.r.karakaCombust"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-OWN",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "ownSign": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordOwn"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-EXALT",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "exalted": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordExalted"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-DEBIL",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDebil"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-COMBUST",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordCombust"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-GOOD",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "inHouse": [1, 4, 5, 7, 9, 10]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:lordOf:5"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordGood"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-DUSTHANA",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDusthana"
+  },
+  {
+    "id": "LIFE-children-H5-LORD-JUP",
+    "topic": "life.children",
+    "when": {
+      "planet": "lordOf:5",
+      "aspectedBy": "Jupiter"
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordJupiter"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Jupiter",
+    "topic": "life.children",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Venus",
+    "topic": "life.children",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Mercury",
+    "topic": "life.children",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-children-H5-ASP-Jupiter",
+    "topic": "life.children",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 5
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.jupiterAspect"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Saturn",
+    "topic": "life.children",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-children-H5-ASP-Saturn",
+    "topic": "life.children",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Mars",
+    "topic": "life.children",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-children-H5-ASP-Mars",
+    "topic": "life.children",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Rahu",
+    "topic": "life.children",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-children-H5-IN-Ketu",
+    "topic": "life.children",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 5
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-children-K-Jupiter-STRONG",
+    "topic": "life.children",
+    "when": {
+      "any": [
+        {
+          "planet": "Jupiter",
+          "ownSign": true
+        },
+        {
+          "planet": "Jupiter",
+          "exalted": true
+        }
+      ]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaStrong"
+  },
+  {
+    "id": "LIFE-children-K-Jupiter-DEBIL",
+    "topic": "life.children",
+    "when": {
+      "planet": "Jupiter",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaWeak"
+  },
+  {
+    "id": "LIFE-children-K-Jupiter-COMBUST",
+    "topic": "life.children",
+    "when": {
+      "planet": "Jupiter",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaCombust"
+  },
+  {
+    "id": "LIFE-children-K-Jupiter-DUSTHANA",
+    "topic": "life.children",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaDusthana"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-OWN",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "ownSign": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordOwn"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-EXALT",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "exalted": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordExalted"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-DEBIL",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDebil"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-COMBUST",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordCombust"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-GOOD",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "inHouse": [1, 4, 5, 7, 9, 10]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:lordOf:4"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordGood"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-DUSTHANA",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDusthana"
+  },
+  {
+    "id": "LIFE-property-H4-LORD-JUP",
+    "topic": "life.property",
+    "when": {
+      "planet": "lordOf:4",
+      "aspectedBy": "Jupiter"
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordJupiter"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Jupiter",
+    "topic": "life.property",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Venus",
+    "topic": "life.property",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Mercury",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-property-H4-ASP-Jupiter",
+    "topic": "life.property",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 4
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.jupiterAspect"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Saturn",
+    "topic": "life.property",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-property-H4-ASP-Saturn",
+    "topic": "life.property",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Mars",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-property-H4-ASP-Mars",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Rahu",
+    "topic": "life.property",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-property-H4-IN-Ketu",
+    "topic": "life.property",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-property-K-Mars-STRONG",
+    "topic": "life.property",
+    "when": {
+      "any": [
+        {
+          "planet": "Mars",
+          "ownSign": true
+        },
+        {
+          "planet": "Mars",
+          "exalted": true
+        }
+      ]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaStrong"
+  },
+  {
+    "id": "LIFE-property-K-Mars-DEBIL",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mars",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaWeak"
+  },
+  {
+    "id": "LIFE-property-K-Mars-COMBUST",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mars",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaCombust"
+  },
+  {
+    "id": "LIFE-property-K-Mars-DUSTHANA",
+    "topic": "life.property",
+    "when": {
+      "planet": "Mars",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaDusthana"
+  },
+  {
+    "id": "LIFE-property-K-Venus-STRONG",
+    "topic": "life.property",
+    "when": {
+      "any": [
+        {
+          "planet": "Venus",
+          "ownSign": true
+        },
+        {
+          "planet": "Venus",
+          "exalted": true
+        }
+      ]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaStrong"
+  },
+  {
+    "id": "LIFE-property-K-Venus-DEBIL",
+    "topic": "life.property",
+    "when": {
+      "planet": "Venus",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaWeak"
+  },
+  {
+    "id": "LIFE-property-K-Venus-COMBUST",
+    "topic": "life.property",
+    "when": {
+      "planet": "Venus",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaCombust"
+  },
+  {
+    "id": "LIFE-property-K-Venus-DUSTHANA",
+    "topic": "life.property",
+    "when": {
+      "planet": "Venus",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaDusthana"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-OWN",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "ownSign": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordOwn"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-EXALT",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "exalted": true
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordExalted"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-DEBIL",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDebil"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-COMBUST",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "combust": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordCombust"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-GOOD",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [1, 4, 5, 7, 9, 10]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:lordOf:1"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordGood"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-DUSTHANA",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 2
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordDusthana"
+  },
+  {
+    "id": "LIFE-health-H1-LORD-JUP",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:1",
+      "aspectedBy": "Jupiter"
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.lordJupiter"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Jupiter",
+    "topic": "life.health",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Venus",
+    "topic": "life.health",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Mercury",
+    "topic": "life.health",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.beneficIn"
+  },
+  {
+    "id": "LIFE-health-H1-ASP-Jupiter",
+    "topic": "life.health",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.jupiterAspect"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Saturn",
+    "topic": "life.health",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-health-H1-ASP-Saturn",
+    "topic": "life.health",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Mars",
+    "topic": "life.health",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-health-H1-ASP-Mars",
+    "topic": "life.health",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficAspect"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Rahu",
+    "topic": "life.health",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-health-H1-IN-Ketu",
+    "topic": "life.health",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.maleficIn"
+  },
+  {
+    "id": "LIFE-health-K-Sun-STRONG",
+    "topic": "life.health",
+    "when": {
+      "any": [
+        {
+          "planet": "Sun",
+          "ownSign": true
+        },
+        {
+          "planet": "Sun",
+          "exalted": true
+        }
+      ]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaStrong"
+  },
+  {
+    "id": "LIFE-health-K-Sun-DEBIL",
+    "topic": "life.health",
+    "when": {
+      "planet": "Sun",
+      "debilitated": true
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaWeak"
+  },
+  {
+    "id": "LIFE-health-K-Sun-DUSTHANA",
+    "topic": "life.health",
+    "when": {
+      "planet": "Sun",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS – bhava chapters (house lord, occupants, aspects, karaka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.karakaDusthana"
+  },
+  {
+    "id": "LIFE-health-L6-IN1",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:6",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "BPHS ch. 34 (6th and 8th lords); Harsha viparita yoga (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.sixthLordLagna"
+  },
+  {
+    "id": "LIFE-health-L8-IN1",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:8",
+      "inHouse": 1
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "BPHS ch. 34 (6th and 8th lords); Harsha viparita yoga (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.eighthLordLagna"
+  },
+  {
+    "id": "LIFE-health-L6-VIPARITA",
+    "topic": "life.health",
+    "when": {
+      "planet": "lordOf:6",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "BPHS ch. 34 (6th and 8th lords); Harsha viparita yoga (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.sixthLordViparita"
+  },
+  {
+    "id": "LIFE-foreign-L12-IN",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:12",
+      "inHouse": [1, 9, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.l12"
+  },
+  {
+    "id": "LIFE-foreign-L9-IN12",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:9",
+      "inHouse": 12
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.l9"
+  },
+  {
+    "id": "LIFE-foreign-L1-IN",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [9, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.l1"
+  },
+  {
+    "id": "LIFE-foreign-RAHU-IN",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": [1, 7, 9, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1.5
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.rahu"
+  },
+  {
+    "id": "LIFE-foreign-MOON-IN",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "Moon",
+      "inHouse": [9, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.moon"
+  },
+  {
+    "id": "LIFE-foreign-L12-MOVABLE",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:12",
+      "inRasi": [0, 3, 6, 9]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.movable"
+  },
+  {
+    "id": "LIFE-foreign-L4-AWAY",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:4",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.l4away"
+  },
+  {
+    "id": "LIFE-foreign-RAHU-IN4",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 4
+    },
+    "effect": {
+      "promise": "supported",
+      "weight": 1
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.rahu4"
+  },
+  {
+    "id": "LIFE-foreign-L4-HOME",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:4",
+      "inHouse": [1, 4]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1.5
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.l4home"
+  },
+  {
+    "id": "LIFE-foreign-L12-FIXED",
+    "topic": "life.foreign",
+    "when": {
+      "planet": "lordOf:12",
+      "inRasi": [1, 4, 7, 10]
+    },
+    "effect": {
+      "promise": "challenged",
+      "weight": 1
+    },
+    "source": "Common practice: 12th house (foreign residence), 9th (long journeys), Rahu, movable signs, 4th (homeland) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.life.r.foreign.fixed"
   }
 ]

@@ -1,6 +1,6 @@
 /**
  * life.ts – life areas (build spec §7.5 "later extensions", owner request): studies, career, wealth,
- * family, mother, father, siblings and spiritual life, each read from its houses, their lords, the
+ * property, family, children, mother, father, siblings, health, travel abroad and spiritual life, each read from its houses, their lords, the
  * planets in or aspecting them and its karaka (rules in lifeAreas.json, settings in
  * tables/lifeAreas.json), plus the kind of study and work (fields.json, tables/fields.json).
  * Everything goes through the rule engine, so each reading has a grade and a "Why?".

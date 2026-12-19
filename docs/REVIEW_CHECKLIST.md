@@ -123,3 +123,4 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Dasa judgement weights `tables/dasaQuality.json` (L5, L6)
 - [ ] Check the "Life story by dasa" rows of the review sheet against what really happened in the past periods of 3–5 known lives
 - [ ] Native Tamil review of all `life.*`, `pred.area.*`, `pred.field.*` strings
+- [ ] New areas – property, children, health (6th/8th lord rules), travel abroad indicators and weights (L7, L8)

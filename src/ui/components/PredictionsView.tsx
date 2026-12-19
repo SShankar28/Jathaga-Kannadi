@@ -129,6 +129,9 @@ export function PredictionsView({
         {(a.id === 'youngerSiblings' || a.id === 'elderSiblings') && (
           <p className="muted">{t('pred.siblings.note')}</p>
         )}
+        {(a.id === 'children' || a.id === 'health' || a.id === 'foreign') && (
+          <p className="muted">{t(`pred.${a.id}.note`)}</p>
+        )}
         {a.id === 'education' && fieldList(life.studyFields, t('life.fields.study'))}
         {a.id === 'career' && fieldList(life.careerFields, t('life.fields.career'))}
         {periods.length > 0 && (
