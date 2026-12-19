@@ -1,0 +1,158 @@
+/**
+ * build-places.ts – builds the bundled city list from GeoNames (CC-BY 4.0).
+ *
+ * Run: npm run build:places   (downloads ~10 MB once into scripts/.cache, then writes public/places/places.json)
+ *
+ * What it keeps:
+ *  - every place in `cities15000` (population ≥ 15,000, worldwide);
+ *  - plus every place in `cities1000` (population ≥ 1,000) located in Tamil Nadu, Puducherry, Kerala,
+ *    Karnataka, Andhra Pradesh, Sri Lanka, Malaysia and Singapore.
+ * Fields per place: name, alternate names (Tamil-script names + ASCII spelling), state/region,
+ * country code, latitude, longitude, IANA timezone id, population (for ranking search results).
+ *
+ * The app loads this file only when the place search is first used, and searches it locally:
+ * no place name ever leaves the user's device.
+ * Source: https://download.geonames.org/export/dump/ (readme.txt describes the columns).
+ */
+import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { gzipSync, unzipSync, strFromU8 } from 'fflate';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const CACHE = join(here, '.cache');
+const OUT = join(here, '..', 'public', 'places', 'places.json');
+const BASE = 'https://download.geonames.org/export/dump/';
+
+const REGION_COUNTRIES = new Set(['LK', 'MY', 'SG']);
+const REGION_ADMIN1 =
+  /^(Tamil Nadu|Puducherry|Pondicherry|Union Territory of Puducherry|Kerala|Karnataka|Andhra Pradesh)$/i;
+const TAMIL_SCRIPT = /[\u0B80-\u0BFF]/;
+
+async function cached(file: string): Promise<Uint8Array> {
+  const path = join(CACHE, file);
+  try {
+    await stat(path);
+    return new Uint8Array(await readFile(path));
+  } catch {
+    console.log(`Downloading ${BASE}${file} …`);
+    const res = await fetch(BASE + file);
+    if (!res.ok) throw new Error(`Download failed: ${file} (${res.status})`);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    await mkdir(CACHE, { recursive: true });
+    await writeFile(path, bytes);
+    return bytes;
+  }
+}
+
+async function zippedText(file: string): Promise<string> {
+  const files = unzipSync(await cached(file));
+  const txt = Object.keys(files).find((n) => n.endsWith('.txt'));
+  if (!txt) throw new Error(`No .txt inside ${file}`);
+  return strFromU8(files[txt]);
+}
+
+interface Row {
+  id: string;
+  name: string;
+  alts: string;
+  admin: string;
+  cc: string;
+  lat: number;
+  lon: number;
+  tz: string;
+  pop: number;
+}
+
+function parseCities(text: string, admin1: Map<string, string>): Row[] {
+  const rows: Row[] = [];
+  for (const line of text.split('\n')) {
+    if (!line) continue;
+    const c = line.split('\t');
+    const [id, name, ascii, alternates, lat, lon] = c;
+    const cc = c[8];
+    const tz = c[17];
+    if (!tz) continue;
+    const admin = admin1.get(`${cc}.${c[10]}`) ?? '';
+    const altSet = new Set<string>();
+    if (ascii && ascii !== name) altSet.add(ascii);
+    for (const a of (alternates ?? '').split(',')) if (TAMIL_SCRIPT.test(a)) altSet.add(a.trim());
+    rows.push({
+      id,
+      name,
+      alts: [...altSet].join('|'),
+      admin,
+      cc,
+      lat: Number(lat),
+      lon: Number(lon),
+      tz,
+      pop: Number(c[14]) || 0,
+    });
+  }
+  return rows;
+}
+
+async function main() {
+  const admin1 = new Map<string, string>();
+  for (const line of strFromU8(await cached('admin1CodesASCII.txt')).split('\n')) {
+    const [code, name] = line.split('\t');
+    if (code) admin1.set(code, name);
+  }
+
+  const big = parseCities(await zippedText('cities15000.zip'), admin1);
+  const small = parseCities(await zippedText('cities1000.zip'), admin1).filter(
+    (r) => REGION_COUNTRIES.has(r.cc) || (r.cc === 'IN' && REGION_ADMIN1.test(r.admin)),
+  );
+
+  const byId = new Map<string, Row>();
+  for (const r of [...big, ...small]) byId.set(r.id, r);
+  const rows = [...byId.values()].sort((a, b) => b.pop - a.pop);
+
+  const zones = [...new Set(rows.map((r) => r.tz))].sort();
+  const admins = [...new Set(rows.map((r) => r.admin))].sort();
+  const zoneIdx = new Map(zones.map((z, i) => [z, i]));
+  const adminIdx = new Map(admins.map((a, i) => [a, i]));
+
+  const out = {
+    v: 1,
+    attribution:
+      'Place data © GeoNames (https://www.geonames.org), licensed CC-BY 4.0. Modified: filtered and compacted.',
+    fields: [
+      'name',
+      'alternateNames',
+      'adminIndex',
+      'countryCode',
+      'latitude',
+      'longitude',
+      'zoneIndex',
+      'population',
+    ],
+    zones,
+    admins,
+    rows: rows.map((r) => [
+      r.name,
+      r.alts,
+      adminIdx.get(r.admin)!,
+      r.cc,
+      Math.round(r.lat * 1e4) / 1e4,
+      Math.round(r.lon * 1e4) / 1e4,
+      zoneIdx.get(r.tz)!,
+      r.pop,
+    ]),
+  };
+  const json = JSON.stringify(out);
+  await mkdir(dirname(OUT), { recursive: true });
+  await writeFile(OUT, json);
+  const gz = gzipSync(new TextEncoder().encode(json), { level: 9 }).length;
+  const tamil = rows.filter((r) => TAMIL_SCRIPT.test(r.alts)).length;
+  console.log(
+    `Wrote ${rows.length} places (${tamil} with Tamil names), ${(json.length / 1e6).toFixed(2)} MB raw, ${(gz / 1e6).toFixed(2)} MB gzipped → ${OUT}`,
+  );
+  if (gz > 1.5e6)
+    console.warn('Warning: over the 1.5 MB gzipped target – consider splitting by first letter.');
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
