@@ -35,5 +35,5 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 
 ## Release
 
-- [ ] `SOURCE_URL` set to the public repository
+- [x] `SOURCE_URL` set to the public repository
 - [ ] Privacy text matches behaviour (no storage except language, no network calls except own static files)
