@@ -1,7 +1,8 @@
 /**
  * marriage.ts – KP marriage promise and timing (build spec §5.8), from marriage.json (pending review).
  *
- * Promise: the houses signified by the sub-lord of the 7th cusp (its A–D levels).
+ * Promise: the houses signified by the sub-lord of the 7th cusp (its A–D levels, or only the levels
+ *   listed in marriage.json "significatorLevels").
  *   2/7/11 only → promised; 2/7/11 and 1/6/10 → promised with obstacles;
  *   1/6/10 only → obstacles; neither → not shown by this rule.
  * Timing: Vimshottari (from the KP Moon) antharams inside the age range whose dasa, bhukti and
@@ -9,7 +10,7 @@
  * Wording stays neutral and never assumes marital status.
  */
 import type { KpChart } from '../../engine/kp/kpChart';
-import type { KpSignificators } from '../../engine/kp/significators';
+import type { KpSignificators, PlanetSignificators } from '../../engine/kp/significators';
 import type { DasaPeriod, GrahaId } from '../../engine/types';
 import rules from './marriage.json';
 
@@ -37,6 +38,11 @@ export interface KpMarriage {
   windows: MarriageWindow[];
 }
 
+type Level = 'a' | 'b' | 'c' | 'd';
+const LEVELS = rules.significatorLevels as Level[];
+/** Houses a planet signifies, using only the configured levels, strongest first. */
+const housesOf = (p: PlanetSignificators) => [...new Set(LEVELS.flatMap((l) => p[l]))];
+
 export function kpMarriage(
   kp: KpChart,
   sig: KpSignificators,
@@ -45,8 +51,9 @@ export function kpMarriage(
 ): KpMarriage {
   const subLord = kp.cusps[6].subLord;
   const sub = sig.planets.find((p) => p.id === subLord)!;
-  const promiseHouses = sub.all.filter((h) => rules.promiseHouses.includes(h));
-  const obstacleHouses = sub.all.filter((h) => rules.obstacleHouses.includes(h));
+  const signified = housesOf(sub);
+  const promiseHouses = signified.filter((h) => rules.promiseHouses.includes(h));
+  const obstacleHouses = signified.filter((h) => rules.obstacleHouses.includes(h));
   const verdict: PromiseVerdict = promiseHouses.length
     ? obstacleHouses.length
       ? 'promisedWithObstacles'
@@ -56,7 +63,7 @@ export function kpMarriage(
       : 'neither';
 
   const significators = sig.planets
-    .filter((p) => p.all.some((h) => rules.promiseHouses.includes(h)))
+    .filter((p) => housesOf(p).some((h) => rules.promiseHouses.includes(h)))
     .map((p) => p.id);
   const good = new Set(significators);
   const age = (jd: number) => (jd - birthJdUt) / yearDays;
@@ -95,7 +102,7 @@ export function kpMarriage(
   return {
     subLord,
     subLordStar: sub.starLord,
-    signified: sub.all,
+    signified,
     promiseHouses,
     obstacleHouses,
     verdict,

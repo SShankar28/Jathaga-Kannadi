@@ -4,7 +4,8 @@
   "source": "K.S. Krishnamurti, KP Reader (marriage) – reviewer to add chapter.",
   "promiseHouses": [2, 7, 11],
   "obstacleHouses": [1, 6, 10],
-  "_subLordHouses": "Houses the sub-lord signifies = its A, B, C and D levels together.",
+  "_significatorLevels": "Which planet-view levels count when deciding what a planet signifies (for the 7th sub-lord and for timing). A = star lord's house, B = own house, C = houses the star lord owns, D = houses it owns. All four (build spec default) can flag most planets; many KP astrologers use only A and B.",
+  "significatorLevels": ["a", "b", "c", "d"],
   "ageRange": [18, 45],
   "_requireAllThree": "A period counts only when the dasa, bhukti AND antharam lords all signify 2, 7 or 11.",
   "requireAllThree": true
