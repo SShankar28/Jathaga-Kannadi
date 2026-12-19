@@ -26,11 +26,11 @@ npm run build:places # rebuild public/places/places.json from GeoNames (download
 
 ## Deploying
 
-`npm run build` produces a fully static site in `dist/` (relative paths, so it works from any sub-folder,
-including GitHub Pages). Upload `dist/` anywhere. No server code, no database, no analytics.
+The site is published to **GitHub Pages** automatically on every push to `main`, after formatting, lint and tests pass:
+https://sshankar28.github.io/Jathaga-Kannadi/
 
-Before going public, set `SOURCE_URL` in `src/ui/config.ts` to the public repository – the AGPL requires a
-working source link on the site.
+See [docs/DEPLOY.md](docs/DEPLOY.md) for the one-time setup, Cloudflare Pages as an alternative, and the
+checks before going public.
 
 ## Verifying accuracy
 
