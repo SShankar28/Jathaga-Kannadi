@@ -23,6 +23,7 @@
     "ageGap": [["older", "younger"]],
     "complexion": [["fair", "dark"]],
     "build": [["slim", "full"]],
-    "height": [["short", "tall"]]
+    "height": [["short", "tall"]],
+    "promise": [["supported", "challenged"]]
   }
 }

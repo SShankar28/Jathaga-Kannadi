@@ -1,0 +1,29 @@
+{
+  "_about": "Life areas read from the chart (rules in lifeAreas.json). houses / karakas must match the rules; ages limit which dasa periods are listed for the area (e.g. study years).",
+  "reviewStatus": "pending",
+  "source": "BPHS – bhava chapters and karakas (verify). Father is read from the 9th; many Tamil astrologers also use the 10th.",
+  "order": [
+    "education",
+    "career",
+    "wealth",
+    "family",
+    "mother",
+    "father",
+    "youngerSiblings",
+    "elderSiblings",
+    "spiritual"
+  ],
+  "areas": {
+    "education": { "houses": [4, 5], "karakas": ["Mercury", "Jupiter"], "ages": [4, 25] },
+    "career": { "houses": [10], "karakas": ["Saturn", "Sun"], "ages": [18, 65] },
+    "wealth": { "houses": [2, 11], "karakas": ["Jupiter"], "ages": [18, 90] },
+    "family": { "houses": [2, 4], "karakas": ["Jupiter", "Moon"], "ages": [0, 90] },
+    "mother": { "houses": [4], "karakas": ["Moon"], "ages": [0, 90] },
+    "father": { "houses": [9], "karakas": ["Sun"], "ages": [0, 90] },
+    "youngerSiblings": { "houses": [3], "karakas": ["Mars"], "ages": [0, 90] },
+    "elderSiblings": { "houses": [11], "karakas": ["Mars"], "ages": [0, 90] },
+    "spiritual": { "houses": [9, 12], "karakas": ["Jupiter", "Ketu"], "ages": [0, 90] }
+  },
+  "_sav": "Ashtakavarga: a house with at least this many Sarvashtakavarga bindus is noted as well supported, below 'low' as weak.",
+  "sav": { "good": 28, "low": 25 }
+}

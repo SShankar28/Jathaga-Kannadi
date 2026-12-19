@@ -139,7 +139,8 @@ describe('every prediction rule fires on some chart and not on another (build sp
     const { dignityOf } = await import('../../src/engine/planets');
     const { navamsaRasi } = await import('../../src/engine/divisional');
     const { PERSONALITY_RULES, AGE_GAP_RULES } = await import('../../src/rules/predictions/predict');
-    const rules = [...PERSONALITY_RULES, ...SPOUSE_RULES, ...AGE_GAP_RULES];
+    const { LIFE_RULES, FIELD_RULES } = await import('../../src/rules/predictions/life');
+    const rules = [...PERSONALITY_RULES, ...SPOUSE_RULES, ...AGE_GAP_RULES, ...LIFE_RULES, ...FIELD_RULES];
     const fired = new Map(rules.map((r) => [r.id, [false, false]]));
     let seed = 42;
     const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647) * 360;
@@ -159,7 +160,8 @@ describe('every prediction rule fires on some chart and not on another (build sp
           nakshatra: Math.floor((lon * 27) / 360),
           pada: 1,
           dignity: dignityOf(id as GrahaId, lon).dignity,
-          combust: false,
+          // Every third chart has the planets other than the Sun combust, so combustion rules are exercised.
+          combust: id !== 'Sun' && i % 3 === 0,
           retrograde: false,
           navamsaRasi: navamsaRasi(lon),
         })),
@@ -171,5 +173,73 @@ describe('every prediction rule fires on some chart and not on another (build sp
     const always = [...fired].filter(([, [, no]]) => !no).map(([id]) => id);
     expect(never, 'rules that never fire').toEqual([]);
     expect(always, 'rules that always fire').toEqual([]);
+  });
+});
+
+describe('life areas and the dasa life story (Chennai, Meenam lagna) – hand-checked', () => {
+  const NOW = 2461394.5; // 2026-12-20
+
+  it('every life-area and field rule file is valid with texts in all languages', async () => {
+    const { LIFE_RULES, FIELD_RULES } = await import('../../src/rules/predictions/life');
+    for (const [file, rules] of [
+      ['lifeAreas.json', LIFE_RULES],
+      ['fields.json', FIELD_RULES],
+    ] as const) {
+      expect(validateRuleFile(rules, file)).toEqual([]);
+      for (const r of rules)
+        for (const d of Object.values(LANGS)) expect(d[r.textKey], r.textKey).toBeTypeOf('string');
+    }
+  });
+
+  it('dasa lords: Mars 4 (owns 2, 9; exalted in 11), Jupiter 2.25, Saturn 0, Mercury −1.5, Venus −1.25, Ketu 2, Rahu 0.5', async () => {
+    const { judgeLord } = await import('../../src/rules/predictions/lifeTimeline');
+    const c = await chennai();
+    const score = (id: GrahaId) => judgeLord(c, id).score;
+    expect(judgeLord(c, 'Mars')).toMatchObject({ owns: [2, 9], occupies: 11, quality: 'favourable' });
+    expect(score('Mars')).toBeCloseTo(4, 9);
+    expect(score('Jupiter')).toBeCloseTo(2.25, 9);
+    expect(score('Saturn')).toBeCloseTo(0, 9);
+    expect(score('Mercury')).toBeCloseTo(-1.5, 9); // owns 4, 7 (0); in 12 (−1); combust (−0.5); Saturn's sign is neutral to it
+    expect(score('Venus')).toBeCloseTo(-1.25, 9);
+    expect(score('Ketu')).toBeCloseTo(2, 9);
+    expect(score('Rahu')).toBeCloseTo(0.5, 9);
+  });
+
+  it('timeline: Jupiter dasa now (age 22–38), Saturn next, periods in order and past/now/future', async () => {
+    const { computeTimeline } = await import('../../src/rules/predictions/lifeTimeline');
+    const t = computeTimeline(await chennai(), NOW);
+    expect(t.current?.dasa.lord).toBe('Jupiter');
+    expect(t.current?.bhukti?.lord).toBe('Rahu');
+    expect(t.next?.lord).toBe('Saturn');
+    expect(t.mahadasas.map((m) => m.status)).toEqual([
+      'past',
+      'past',
+      'current',
+      'future',
+      'future',
+      'future',
+      'future',
+    ]);
+    for (const g of t.goodPeriods) expect(g.endJdUt).toBeGreaterThan(NOW);
+  });
+
+  it('areas: career read from the 10th; study fields from Ketu (in the 5th) and the Moon (5th lord)', async () => {
+    const { computeLife } = await import('../../src/rules/predictions/life');
+    const l = computeLife(await chennai());
+    expect(l.areas.map((a) => a.id)).toEqual([
+      'education',
+      'career',
+      'wealth',
+      'family',
+      'mother',
+      'father',
+      'youngerSiblings',
+      'elderSiblings',
+      'spiritual',
+    ]);
+    expect(l.studyFields.planets.map((p) => p.planet)).toEqual(['Ketu', 'Moon']);
+    expect(l.careerFields.planets.map((p) => p.planet)).toEqual(expect.arrayContaining(['Saturn']));
+    // Career: Saturn in the 10th (Dhanusu, 32 bindus).
+    expect(l.areas.find((a) => a.id === 'career')!.sav).toEqual([{ house: 10, bindus: 32, level: 'good' }]);
   });
 });
