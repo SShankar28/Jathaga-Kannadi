@@ -9,8 +9,8 @@
  */
 import { angularDistance, countFrom, nthRasiFrom } from '../../engine/math';
 import { rasiLord } from '../../engine/nakshatra';
-import { aspectOffsets } from '../../engine/planets';
-import type { Gender, PlanetId, Settings } from '../../engine/types';
+import type { PlanetId } from '../../engine/types';
+import { ChartView, planetTerm, rasiTerm, round1, type Finding, type RuleChart } from '../chartView';
 import brahmahathiRules from './brahmahathi.json';
 import gandantaRules from './gandanta.json';
 import grahanaRules from './grahana.json';
@@ -23,6 +23,9 @@ import saniRules from './sani.json';
 import sevvaiRules from './sevvai.json';
 
 export type DoshamStatus = 'present' | 'partial' | 'cancelled' | 'absent';
+export type { Finding } from '../chartView';
+export type DoshamChart = RuleChart;
+
 export type DoshamId =
   | 'sevvai'
   | 'rahuKetu'
@@ -34,13 +37,6 @@ export type DoshamId =
   | 'guruChandala'
   | 'brahmahathi'
   | 'sani';
-
-/** One sentence of explanation: an i18n key with numbers and glossary keys to fill it. */
-export interface Finding {
-  key: string;
-  nums?: Record<string, number>;
-  terms?: Record<string, string>;
-}
 
 export interface CancellationCheck {
   id: string;
@@ -58,42 +54,7 @@ export interface DoshamResult {
   informational: boolean;
 }
 
-/** The parts of a computed Chart the doshams need. */
-export interface DoshamChart {
-  input: { gender: Gender };
-  settings: Pick<Settings, 'rahuKetuSpecialAspects'>;
-  lagna: { longitude: number; rasi: number };
-  planets: { id: PlanetId; longitude: number; rasi: number; nakshatra: number; pada: number }[];
-}
-
 const SEVEN: PlanetId[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
-
-class View {
-  constructor(private readonly c: DoshamChart) {}
-  get lagnaRasi() {
-    return this.c.lagna.rasi;
-  }
-  get lagnaLongitude() {
-    return this.c.lagna.longitude;
-  }
-  p(id: PlanetId) {
-    return this.c.planets.find((x) => x.id === id)!;
-  }
-  /** Does planet `id` aspect rasi `target` (by its own aspect counts)? */
-  aspects(id: PlanetId, target: number): boolean {
-    return aspectOffsets(id, this.c.settings).includes(countFrom(this.p(id).rasi, target));
-  }
-  houseFromLagna(rasi: number) {
-    return countFrom(this.lagnaRasi, rasi);
-  }
-  get gender() {
-    return this.c.input.gender;
-  }
-}
-
-const rasiTerm = (r: number) => `rasiShort.${r}`;
-const planetTerm = (id: PlanetId) => `planet.${id}`;
-const round1 = (x: number) => Math.round(x * 10) / 10;
 
 function result(
   id: DoshamId,
@@ -109,7 +70,7 @@ function result(
 
 type SevvaiCancel = { id: string; enabled: boolean; rasis?: number[]; table?: Record<string, number[]> };
 
-function sevvai(v: View): DoshamResult {
+function sevvai(v: ChartView): DoshamResult {
   const mars = v.p('Mars');
   const refs: Record<string, number> = {
     lagna: v.lagnaRasi,
@@ -201,7 +162,7 @@ function dedupeChecks(list: CancellationCheck[]): CancellationCheck[] {
 
 // ---------- Rahu-Ketu ----------
 
-function rahuKetu(v: View): DoshamResult {
+function rahuKetu(v: ChartView): DoshamResult {
   const refs: Record<string, number> = { lagna: v.lagnaRasi, moon: v.p('Moon').rasi };
   const findings: Finding[] = [];
   let fromLagna = false;
@@ -230,7 +191,7 @@ function rahuKetu(v: View): DoshamResult {
 
 // ---------- Kala Sarpa ----------
 
-function kalaSarpa(v: View): DoshamResult {
+function kalaSarpa(v: ChartView): DoshamResult {
   const rahu = v.p('Rahu').longitude;
   const onRahuSide = (lon: number) => (((lon - rahu) % 360) + 360) % 360 < 180;
   const sideA = SEVEN.filter((id) => onRahuSide(v.p(id).longitude));
@@ -267,7 +228,7 @@ function kalaSarpa(v: View): DoshamResult {
 
 // ---------- Moolam / Ayilyam / Kettai ----------
 
-function nakshatra(v: View): DoshamResult {
+function nakshatra(v: ChartView): DoshamResult {
   const moon = v.p('Moon');
   const entry = (nakshatraRules.stars as Record<string, { concern: string; padas: number[] }>)[
     String(moon.nakshatra)
@@ -291,7 +252,7 @@ function nakshatra(v: View): DoshamResult {
 
 // ---------- Gandanta ----------
 
-function gandanta(v: View): DoshamResult {
+function gandanta(v: ChartView): DoshamResult {
   const check = (lon: number) => {
     for (const j of gandantaRules.junctions) {
       const d = angularDistance(lon, j.longitude);
@@ -320,7 +281,12 @@ function gandanta(v: View): DoshamResult {
 // ---------- Affliction helper (Pitru, Sani) ----------
 
 /** Afflictions of a target rasi by the given planets: same rasi (joined) or aspect. */
-function afflictions(v: View, target: { term: string; rasi: number }, by: PlanetId[], countAspects: boolean) {
+function afflictions(
+  v: ChartView,
+  target: { term: string; rasi: number },
+  by: PlanetId[],
+  countAspects: boolean,
+) {
   const joined: Finding[] = [];
   const aspected: Finding[] = [];
   for (const id of by) {
@@ -354,7 +320,7 @@ function fromAfflictions(
 
 // ---------- Pitru ----------
 
-function pitru(v: View): DoshamResult {
+function pitru(v: ChartView): DoshamResult {
   const by = pitruRules.afflicters as PlanetId[];
   const ninth = nthRasiFrom(v.lagnaRasi, 9);
   const ninthLord = rasiLord(ninth);
@@ -377,7 +343,7 @@ function pitru(v: View): DoshamResult {
 
 // ---------- Grahana ----------
 
-function grahana(v: View): DoshamResult {
+function grahana(v: ChartView): DoshamResult {
   const findings: Finding[] = [];
   for (const lum of grahanaRules.luminaries as PlanetId[])
     for (const node of grahanaRules.nodes as PlanetId[]) {
@@ -397,7 +363,7 @@ function grahana(v: View): DoshamResult {
 
 // ---------- Guru Chandala ----------
 
-function guruChandala(v: View): DoshamResult {
+function guruChandala(v: ChartView): DoshamResult {
   const nodes: PlanetId[] = guruChandalaRules.includeKetu ? ['Rahu', 'Ketu'] : ['Rahu'];
   const jup = v.p('Jupiter');
   const findings: Finding[] = nodes
@@ -416,7 +382,7 @@ function guruChandala(v: View): DoshamResult {
 
 // ---------- Brahmahathi ----------
 
-function brahmahathi(v: View): DoshamResult {
+function brahmahathi(v: ChartView): DoshamResult {
   const jup = v.p('Jupiter');
   const sat = v.p('Saturn');
   const extra = { noCancellationTable: true };
@@ -435,7 +401,7 @@ function brahmahathi(v: View): DoshamResult {
 
 // ---------- Sani ----------
 
-function sani(v: View): DoshamResult {
+function sani(v: ChartView): DoshamResult {
   const targets: Record<string, { term: string; rasi: number }> = {
     lagna: { term: 'dosham.target.lagna', rasi: v.lagnaRasi },
     seventhHouse: { term: 'dosham.target.seventhHouse', rasi: nthRasiFrom(v.lagnaRasi, 7) },
@@ -461,7 +427,7 @@ export const DOSHAM_IDS: DoshamId[] = [
 ];
 
 export function computeDoshams(chart: DoshamChart): DoshamResult[] {
-  const v = new View(chart);
+  const v = new ChartView(chart);
   return [
     sevvai,
     rahuKetu,

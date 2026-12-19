@@ -11,7 +11,11 @@ export function DoshamList({ results, idPrefix }: { results: DoshamResult[]; idP
   const { t } = useI18n();
   const [showAll, setShowAll] = useState(false);
   const say = (f: Finding) =>
-    t(f.key, { ...f.nums, ...Object.fromEntries(Object.entries(f.terms ?? {}).map(([k, v]) => [k, t(v)])) });
+    t(f.key, {
+      ...f.nums,
+      ...f.raw,
+      ...Object.fromEntries(Object.entries(f.terms ?? {}).map(([k, v]) => [k, t(v)])),
+    });
   const shown = showAll ? results : results.filter((r) => r.status !== 'absent');
 
   return (
