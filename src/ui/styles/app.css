@@ -195,6 +195,11 @@ button.link {
   margin-top: 1rem;
 }
 
+/* The hidden attribute must win over display rules such as .field below. */
+[hidden] {
+  display: none !important;
+}
+
 .field {
   display: block;
   margin: 0 0 1rem;
