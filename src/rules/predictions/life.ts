@@ -27,8 +27,12 @@ export interface AreaConfig {
 }
 export const AREAS = areaTable.areas as unknown as Record<AreaId, AreaConfig>;
 
-/** strongGood … strongChallenging: the one-line verdict of an area. */
-export type AreaVerdict = 'strongGood' | 'good' | 'mixed' | 'challenging' | 'strongChallenging';
+/**
+ * strongGood … strongChallenging: the one-line verdict of an area. The slight ones are for a mild
+ * grade (net below the engine's "moderate" threshold): only a few factors point that way.
+ */
+export type AreaVerdict =
+  'strongGood' | 'good' | 'slightGood' | 'mixed' | 'slightChallenging' | 'challenging' | 'strongChallenging';
 
 export interface AreaReading {
   id: AreaId;
@@ -48,6 +52,7 @@ function verdictOf(r: TopicResult): AreaVerdict {
   if (!d?.leading || !d.grade || d.grade === 'mixed' || d.leading.net <= 0) return 'mixed';
   const good = d.leading.value === 'supported';
   if (d.grade === 'strong') return good ? 'strongGood' : 'strongChallenging';
+  if (d.grade === 'mild') return good ? 'slightGood' : 'slightChallenging';
   return good ? 'good' : 'challenging';
 }
 

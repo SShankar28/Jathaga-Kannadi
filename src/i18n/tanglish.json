@@ -925,7 +925,9 @@
     "pred.life.r.foreign.l4away",
     "pred.life.r.foreign.rahu4",
     "pred.life.r.foreign.l4home",
-    "pred.life.r.foreign.fixed"
+    "pred.life.r.foreign.fixed",
+    "pred.life.grade.slightGood",
+    "pred.life.grade.slightChallenging"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -1851,5 +1853,7 @@
   "pred.life.r.foreign.l4away": "4-aam adhibadhi (sondha oor) 6, 8 alladhu 12-il",
   "pred.life.r.foreign.rahu4": "Raagu 4-il (pirandha oorilirundhu vilagal)",
   "pred.life.r.foreign.l4home": "4-aam adhibadhi 1 alladhu 4-il (sondha ooril valuvaana ver)",
-  "pred.life.r.foreign.fixed": "12-aam adhibadhi sthira raasiyil"
+  "pred.life.r.foreign.fixed": "12-aam adhibadhi sthira raasiyil",
+  "pred.life.grade.slightGood": "Siriya arikuri – jaadhagaththil sila kaaranigal mattume idhai kaattugindrana.",
+  "pred.life.grade.slightChallenging": "Siramaththin siriya arikuri – jaadhagaththil sila kaaranigal mattume idhai kaattugindrana."
 }

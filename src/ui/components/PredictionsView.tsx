@@ -116,8 +116,9 @@ export function PredictionsView({
   const areaCard = (a: AreaReading) => {
     const cfg = AREAS[a.id];
     const promise = a.result.dimensions.find((d) => d.dimension === 'promise');
-    const good = a.verdict === 'strongGood' || a.verdict === 'good';
-    const hard = a.verdict === 'challenging' || a.verdict === 'strongChallenging';
+    const good = a.verdict === 'strongGood' || a.verdict === 'good' || a.verdict === 'slightGood';
+    const hard =
+      a.verdict === 'slightChallenging' || a.verdict === 'challenging' || a.verdict === 'strongChallenging';
     const periods = periodsForArea(story, cfg.houses, cfg.karakas, cfg.ages);
     return (
       <div key={a.id} className={`life-area life-${a.verdict}`}>

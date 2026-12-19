@@ -258,5 +258,7 @@ describe('life areas and the dasa life story (Chennai, Meenam lagna) – hand-ch
     ]);
     // Abroad: only the 4th lord Mercury in the 12th; Rahu is in the 11th, the 12th lord Saturn in the 10th (dual sign).
     expect(matched('foreign')).toEqual(['LIFE-foreign-L4-AWAY']);
+    // One factor of weight 1 is below the "moderate" grade, so only a slight indication.
+    expect(l.areas.find((a) => a.id === 'foreign')!.verdict).toBe('slightGood');
   });
 });

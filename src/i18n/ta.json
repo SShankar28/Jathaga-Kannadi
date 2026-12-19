@@ -925,7 +925,9 @@
     "pred.life.r.foreign.l4away",
     "pred.life.r.foreign.rahu4",
     "pred.life.r.foreign.l4home",
-    "pred.life.r.foreign.fixed"
+    "pred.life.r.foreign.fixed",
+    "pred.life.grade.slightGood",
+    "pred.life.grade.slightChallenging"
   ],
   "app.name": "ஜாதக கண்ணாடி",
   "app.tagline": "உங்கள் முழுமையான தமிழ் ஜாதகம் – இலவசம், தனிப்பட்டது, உங்கள் உலாவியிலேயே.",
@@ -1851,5 +1853,7 @@
   "pred.life.r.foreign.l4away": "4-ஆம் அதிபதி (சொந்த ஊர்) 6, 8 அல்லது 12-இல்",
   "pred.life.r.foreign.rahu4": "ராகு 4-இல் (பிறந்த ஊரிலிருந்து விலகல்)",
   "pred.life.r.foreign.l4home": "4-ஆம் அதிபதி 1 அல்லது 4-இல் (சொந்த ஊரில் வலுவான வேர்)",
-  "pred.life.r.foreign.fixed": "12-ஆம் அதிபதி ஸ்திர ராசியில்"
+  "pred.life.r.foreign.fixed": "12-ஆம் அதிபதி ஸ்திர ராசியில்",
+  "pred.life.grade.slightGood": "சிறிய அறிகுறி – ஜாதகத்தில் சில காரணிகள் மட்டுமே இதைக் காட்டுகின்றன.",
+  "pred.life.grade.slightChallenging": "சிரமத்தின் சிறிய அறிகுறி – ஜாதகத்தில் சில காரணிகள் மட்டுமே இதைக் காட்டுகின்றன."
 }

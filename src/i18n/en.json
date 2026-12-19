@@ -924,5 +924,7 @@
   "pred.life.r.foreign.l4away": "4th lord (homeland) in 6, 8 or 12",
   "pred.life.r.foreign.rahu4": "Rahu in the 4th (away from the birthplace)",
   "pred.life.r.foreign.l4home": "4th lord in the 1st or 4th (strong roots at home)",
-  "pred.life.r.foreign.fixed": "12th lord in a fixed sign"
+  "pred.life.r.foreign.fixed": "12th lord in a fixed sign",
+  "pred.life.grade.slightGood": "Slight indication – only a few factors in the chart point this way.",
+  "pred.life.grade.slightChallenging": "Slight indication of difficulty – only a few factors in the chart point this way."
 }
