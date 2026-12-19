@@ -1,0 +1,11 @@
+{
+  "_about": "KP marriage analysis (build spec §5.8). The 7th cusp sub-lord signifying 2/7/11 promises marriage; 1/6/10 shows obstacles. Timing: dasa–bhukti–antharam periods whose lords signify 2/7/11.",
+  "reviewStatus": "pending",
+  "source": "K.S. Krishnamurti, KP Reader (marriage) – reviewer to add chapter.",
+  "promiseHouses": [2, 7, 11],
+  "obstacleHouses": [1, 6, 10],
+  "_subLordHouses": "Houses the sub-lord signifies = its A, B, C and D levels together.",
+  "ageRange": [18, 45],
+  "_requireAllThree": "A period counts only when the dasa, bhukti AND antharam lords all signify 2, 7 or 11.",
+  "requireAllThree": true
+}
