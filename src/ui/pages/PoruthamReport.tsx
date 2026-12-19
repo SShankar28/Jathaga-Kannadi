@@ -1,0 +1,186 @@
+/**
+ * PoruthamReport.tsx – the 10-porutham result: red Rajju/Vedhai banners first, both people's Moon
+ * placements, total and verdict, the table with a "Why?" line per porutham, the same-star notice,
+ * settings used and the disclaimer.
+ */
+import { useMemo } from 'react';
+import { computeChart } from '../../engine/chart';
+import type { Ephemeris } from '../../engine/ephemeris';
+import type { BirthInput, Chart, Settings } from '../../engine/types';
+import { scorePorutham, type PoruthamResult } from '../../rules/porutham/scoring';
+import { Disclaimer } from '../components/Disclaimer';
+import { SettingsUsed } from '../components/SettingsUsed';
+import { formatLocalInput } from '../format';
+import { useI18n } from '../i18nContext';
+import { placeLabel } from '../places';
+
+interface Props {
+  bride: BirthInput;
+  groom: BirthInput;
+  settings: Settings;
+  eph: Ephemeris;
+  onEditBride: () => void;
+  onEditGroom: () => void;
+  onStartAgain: () => void;
+}
+
+type Computed = { bride: Chart; groom: Chart; result: PoruthamResult } | { error: string };
+
+function moonOf(chart: Chart) {
+  const moon = chart.planets.find((p) => p.id === 'Moon')!;
+  return { star: moon.nakshatra, rasi: moon.rasi, pada: moon.pada };
+}
+
+export function PoruthamReport({
+  bride,
+  groom,
+  settings,
+  eph,
+  onEditBride,
+  onEditGroom,
+  onStartAgain,
+}: Props) {
+  const { t } = useI18n();
+  const computed = useMemo((): Computed => {
+    try {
+      const b = computeChart(bride, settings, eph);
+      const g = computeChart(groom, settings, eph);
+      return { bride: b, groom: g, result: scorePorutham(moonOf(b), moonOf(g)) };
+    } catch (e) {
+      return { error: e instanceof Error && e.message.includes('.') ? e.message : 'error.calculation' };
+    }
+  }, [bride, groom, settings, eph]);
+
+  if ('error' in computed) {
+    return (
+      <section className="card">
+        <p className="error" role="alert">
+          {t(computed.error)}
+        </p>
+        <button type="button" className="secondary" onClick={onStartAgain}>
+          {t('report.startAgain')}
+        </button>
+      </section>
+    );
+  }
+  const { result } = computed;
+
+  return (
+    <div className="report porutham-report">
+      <h2>{t('porutham.resultTitle')}</h2>
+
+      {result.criticalFailures.map((id) => (
+        <p key={id} className="banner-critical" role="alert">
+          {t(`porutham.critical.${id}`)}
+        </p>
+      ))}
+
+      <div className="porutham-people">
+        <PersonCard roleKey="porutham.bride" chart={computed.bride} />
+        <PersonCard roleKey="porutham.groom" chart={computed.groom} />
+      </div>
+
+      <section className="card porutham-score" aria-live="polite">
+        <div>
+          <span className="label">{t('porutham.totalLabel')}</span>
+          <span className="big-number">{t('porutham.total', { total: result.total })}</span>
+        </div>
+        <div>
+          <span className="label">{t('porutham.verdict')}</span>
+          <span className={`band band-${result.band}`}>{t(`porutham.band.${result.band}`)}</span>
+        </div>
+      </section>
+
+      {result.ekaNakshatram && (
+        <section className="warning">
+          <strong>{t('porutham.eka.title')}</strong>
+          <p>{t(`porutham.eka.${result.ekaNakshatram}`)}</p>
+        </section>
+      )}
+
+      <section className="card">
+        <div className="table-scroll">
+          <table className="data porutham-table">
+            <thead>
+              <tr>
+                <th>{t('porutham.col.porutham')}</th>
+                <th>{t('porutham.col.score')}</th>
+                <th>{t('porutham.col.why')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {result.rows.map((row) => (
+                <tr key={row.id} className={row.critical ? 'critical' : undefined}>
+                  <th scope="row">{t(`porutham.${row.id}`)}</th>
+                  <td className={`score score-${String(row.score).replace('.', '')}`}>
+                    {t(`porutham.score.${row.score}`)} ({row.score})
+                  </td>
+                  <td>
+                    {t('porutham.why', {
+                      bride: row.bride.map((k) => t(k)).join(' · '),
+                      groom: row.groom.map((k) => t(k)).join(' · '),
+                      count: row.count === undefined ? '' : t('porutham.count', { n: row.count }),
+                      reason: t(row.reasonKey),
+                    })}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="note">{t('porutham.tablesPending')}</p>
+      </section>
+
+      <p className="note">{t('porutham.doshamsSoon')}</p>
+
+      <details className="card">
+        <summary>{t('settings.title')}</summary>
+        <h3>{t('porutham.bride')}</h3>
+        <SettingsUsed chart={computed.bride} />
+        <h3>{t('porutham.groom')}</h3>
+        <SettingsUsed chart={computed.groom} />
+      </details>
+
+      <Disclaimer />
+
+      <div className="actions">
+        <button type="button" className="secondary" onClick={onEditBride}>
+          {t('porutham.editBride')}
+        </button>
+        <button type="button" className="secondary" onClick={onEditGroom}>
+          {t('porutham.editGroom')}
+        </button>
+        <button type="button" className="primary" onClick={onStartAgain}>
+          {t('porutham.again')}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function PersonCard({ roleKey, chart }: { roleKey: string; chart: Chart }) {
+  const { t, lang } = useI18n();
+  const moon = chart.planets.find((p) => p.id === 'Moon')!;
+  const { date, time } = formatLocalInput(lang, chart.input.local);
+  return (
+    <section className="card person">
+      <h3>
+        {t(roleKey)}
+        {chart.input.name ? `: ${chart.input.name}` : ''}
+      </h3>
+      <p className="note">
+        {date}, {time}, {placeLabel(chart.input.place)}
+      </p>
+      <dl>
+        <dt>{t('report.nakshatram')}</dt>
+        <dd>
+          {t(`nakshatra.${moon.nakshatra}`)} – {moon.pada}
+        </dd>
+        <dt>{t('report.rasi')}</dt>
+        <dd>{t(`rasi.${moon.rasi}`)}</dd>
+        <dt>{t('report.lagnam')}</dt>
+        <dd>{t(`rasi.${chart.lagna.rasi}`)}</dd>
+      </dl>
+    </section>
+  );
+}

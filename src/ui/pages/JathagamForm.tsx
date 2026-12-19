@@ -28,6 +28,12 @@ interface Props {
   onSettingsChange: (s: Settings) => void;
   ayanamsaNames: Record<number, string>;
   onConfirm: (input: BirthInput) => void;
+  /** Heading key; defaults to 'form.title'. */
+  titleKey?: string;
+  /** Porutham: gender is known (bride/groom), so the gender question is hidden. */
+  fixedGender?: Gender;
+  /** Label key for the final button on the confirmation screen; defaults to 'confirm.calculate'. */
+  confirmLabelKey?: string;
 }
 
 interface FormState {
@@ -112,9 +118,21 @@ function allTimeZones(): string[] {
   }
 }
 
-export function JathagamForm({ initial, settings, onSettingsChange, ayanamsaNames, onConfirm }: Props) {
+export function JathagamForm({
+  initial,
+  settings,
+  onSettingsChange,
+  ayanamsaNames,
+  onConfirm,
+  titleKey = 'form.title',
+  fixedGender,
+  confirmLabelKey = 'confirm.calculate',
+}: Props) {
   const { t, lang } = useI18n();
-  const [f, setF] = useState<FormState>(() => fromInput(initial));
+  const [f, setF] = useState<FormState>(() => ({
+    ...fromInput(initial),
+    ...(fixedGender ? { gender: fixedGender } : {}),
+  }));
   const [errors, setErrors] = useState<FormErrors>({});
   const [timeError, setTimeError] = useState<string | null>(null);
   const [overlap, setOverlap] = useState<{ input: BirthInput; offsets: [number, number] } | null>(null);
@@ -223,7 +241,7 @@ export function JathagamForm({ initial, settings, onSettingsChange, ayanamsaName
             {t('confirm.edit')}
           </button>
           <button type="button" className="primary" onClick={() => onConfirm(confirming)}>
-            {t('confirm.calculate')}
+            {t(confirmLabelKey)}
           </button>
         </div>
       </section>
@@ -246,14 +264,14 @@ export function JathagamForm({ initial, settings, onSettingsChange, ayanamsaName
         onContinue();
       }}
     >
-      <h2>{t('form.title')}</h2>
+      <h2>{t(titleKey)}</h2>
 
       <label className="field">
         {t('form.name')}
         <input type="text" value={f.name} onChange={(e) => set('name', e.target.value)} autoComplete="off" />
       </label>
 
-      <fieldset className="field">
+      <fieldset className="field" hidden={Boolean(fixedGender)}>
         <legend>{t('form.gender')} *</legend>
         <div className="radio-row">
           {(['male', 'female'] as const).map((g) => (

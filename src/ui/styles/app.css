@@ -542,3 +542,85 @@ table.dasa tr.running {
     border: 0;
   }
 }
+
+/* Porutham */
+.porutham-intro {
+  margin-bottom: 0.5rem;
+}
+.banner-critical {
+  background: #fdecea;
+  color: var(--error);
+  border: 2px solid var(--error);
+  border-radius: var(--radius);
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+}
+.porutham-people {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 1rem;
+}
+.person dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  margin: 0;
+}
+.person dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.person dd {
+  margin: 0;
+  font-weight: 600;
+}
+.porutham-score {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.porutham-score .label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.big-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.band {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.band-uthamam {
+  color: #1e6b34;
+}
+.band-madhyamam {
+  color: #8a5a00;
+}
+.band-notRecommended {
+  color: var(--error);
+}
+.porutham-table td.score {
+  white-space: nowrap;
+  font-weight: 600;
+}
+.score-1 {
+  color: #1e6b34;
+}
+.score-05 {
+  color: #8a5a00;
+}
+.score-0 {
+  color: var(--error);
+}
+.porutham-table tr.critical {
+  background: #fdecea;
+}
+@media (min-width: 700px) {
+  .porutham-people {
+    grid-template-columns: 1fr 1fr;
+  }
+}

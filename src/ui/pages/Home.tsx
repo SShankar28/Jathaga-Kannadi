@@ -1,7 +1,7 @@
 /** Home.tsx – app name, one-line intro and the two main actions. */
 import { useI18n } from '../i18nContext';
 
-export function Home({ onJathagam }: { onJathagam: () => void }) {
+export function Home({ onJathagam, onPorutham }: { onJathagam: () => void; onPorutham: () => void }) {
   const { t } = useI18n();
   return (
     <section className="home">
@@ -11,12 +11,9 @@ export function Home({ onJathagam }: { onJathagam: () => void }) {
         <button type="button" className="primary big" onClick={onJathagam}>
           {t('home.getJathagam')}
         </button>
-        <button type="button" className="secondary big" disabled aria-describedby="porutham-soon">
+        <button type="button" className="secondary big" onClick={onPorutham}>
           {t('home.checkPorutham')}
         </button>
-        <span id="porutham-soon" className="note">
-          {t('home.checkPorutham')}: {t('home.comingSoon')}
-        </span>
       </div>
     </section>
   );

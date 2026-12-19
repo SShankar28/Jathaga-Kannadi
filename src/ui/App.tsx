@@ -16,9 +16,10 @@ import { About } from './pages/About';
 import { Home } from './pages/Home';
 import { JathagamForm } from './pages/JathagamForm';
 import { JathagamReport } from './pages/JathagamReport';
+import { Porutham } from './pages/Porutham';
 import { useEphemeris } from './useEphemeris';
 
-type Page = 'home' | 'form' | 'report' | 'about';
+type Page = 'home' | 'form' | 'report' | 'porutham' | 'about';
 
 export function App() {
   const { t, lang, setLang } = useI18n();
@@ -72,7 +73,7 @@ export function App() {
             {t('error.engineLoad')}
           </p>
         )}
-        {page === 'home' && <Home onJathagam={() => go('form')} />}
+        {page === 'home' && <Home onJathagam={() => go('form')} onPorutham={() => go('porutham')} />}
         {page === 'form' && (
           <JathagamForm
             initial={input}
@@ -95,6 +96,15 @@ export function App() {
             eph={eph}
             nowJd={nowJd}
             ayanamsaNames={ayanamsaNames}
+            onStartAgain={startAgain}
+          />
+        )}
+        {page === 'porutham' && (
+          <Porutham
+            settings={settings}
+            onSettingsChange={setSettings}
+            ayanamsaNames={ayanamsaNames}
+            eph={eph}
             onStartAgain={startAgain}
           />
         )}

@@ -244,7 +244,39 @@
     "ayanamsa.krishnamurti",
     "ayanamsa.raman",
     "ayanamsa.yukteshwar",
-    "term.lagnam"
+    "term.lagnam",
+    "ganam.deva",
+    "ganam.manushya",
+    "ganam.rakshasa",
+    "yoni.horse",
+    "yoni.elephant",
+    "yoni.goat",
+    "yoni.serpent",
+    "yoni.dog",
+    "yoni.cat",
+    "yoni.rat",
+    "yoni.cow",
+    "yoni.buffalo",
+    "yoni.tiger",
+    "yoni.deer",
+    "yoni.monkey",
+    "yoni.mongoose",
+    "yoni.lion",
+    "rajju.paada",
+    "rajju.kati",
+    "rajju.nabhi",
+    "rajju.kanta",
+    "rajju.siro",
+    "porutham.dinam",
+    "porutham.ganam",
+    "porutham.mahendram",
+    "porutham.streeDeergham",
+    "porutham.yoni",
+    "porutham.rasi",
+    "porutham.rasiAthipathi",
+    "porutham.vasiyam",
+    "porutham.rajju",
+    "porutham.vedhai"
   ],
   "terms": {
     "planet.Sun": {
@@ -1466,6 +1498,166 @@
       "en": "Lagnam",
       "ta": "லக்னம்",
       "tanglish": "Lagnam"
+    },
+    "ganam.deva": {
+      "en": "Deva",
+      "ta": "தேவ கணம்",
+      "tanglish": "Deva ganam"
+    },
+    "ganam.manushya": {
+      "en": "Manushya",
+      "ta": "மனுஷ்ய கணம்",
+      "tanglish": "Manushya ganam"
+    },
+    "ganam.rakshasa": {
+      "en": "Rakshasa",
+      "ta": "ராட்சச கணம்",
+      "tanglish": "Raatchasa ganam"
+    },
+    "yoni.horse": {
+      "en": "horse",
+      "ta": "குதிரை",
+      "tanglish": "kudhirai"
+    },
+    "yoni.elephant": {
+      "en": "elephant",
+      "ta": "யானை",
+      "tanglish": "yaanai"
+    },
+    "yoni.goat": {
+      "en": "goat",
+      "ta": "ஆடு",
+      "tanglish": "aadu"
+    },
+    "yoni.serpent": {
+      "en": "serpent",
+      "ta": "பாம்பு",
+      "tanglish": "paambu"
+    },
+    "yoni.dog": {
+      "en": "dog",
+      "ta": "நாய்",
+      "tanglish": "naai"
+    },
+    "yoni.cat": {
+      "en": "cat",
+      "ta": "பூனை",
+      "tanglish": "poonai"
+    },
+    "yoni.rat": {
+      "en": "rat",
+      "ta": "எலி",
+      "tanglish": "eli"
+    },
+    "yoni.cow": {
+      "en": "cow",
+      "ta": "பசு",
+      "tanglish": "pasu"
+    },
+    "yoni.buffalo": {
+      "en": "buffalo",
+      "ta": "எருமை",
+      "tanglish": "erumai"
+    },
+    "yoni.tiger": {
+      "en": "tiger",
+      "ta": "புலி",
+      "tanglish": "puli"
+    },
+    "yoni.deer": {
+      "en": "deer",
+      "ta": "மான்",
+      "tanglish": "maan"
+    },
+    "yoni.monkey": {
+      "en": "monkey",
+      "ta": "குரங்கு",
+      "tanglish": "kurangu"
+    },
+    "yoni.mongoose": {
+      "en": "mongoose",
+      "ta": "கீரி",
+      "tanglish": "keeri"
+    },
+    "yoni.lion": {
+      "en": "lion",
+      "ta": "சிங்கம்",
+      "tanglish": "singam"
+    },
+    "rajju.paada": {
+      "en": "Paada rajju",
+      "ta": "பாத ரஜ்ஜு",
+      "tanglish": "Paadha rajju"
+    },
+    "rajju.kati": {
+      "en": "Kati (Uru) rajju",
+      "ta": "கடி (ஊரு) ரஜ்ஜு",
+      "tanglish": "Kati (Ooru) rajju"
+    },
+    "rajju.nabhi": {
+      "en": "Nabhi (Udara) rajju",
+      "ta": "நாபி (உதர) ரஜ்ஜு",
+      "tanglish": "Naabi (Udhara) rajju"
+    },
+    "rajju.kanta": {
+      "en": "Kanta rajju",
+      "ta": "கண்ட ரஜ்ஜு",
+      "tanglish": "Kanda rajju"
+    },
+    "rajju.siro": {
+      "en": "Siro rajju",
+      "ta": "சிரோ ரஜ்ஜு",
+      "tanglish": "Siro rajju"
+    },
+    "porutham.dinam": {
+      "en": "Dinam",
+      "ta": "தினப் பொருத்தம்",
+      "tanglish": "Dhina porutham"
+    },
+    "porutham.ganam": {
+      "en": "Ganam",
+      "ta": "கணப் பொருத்தம்",
+      "tanglish": "Gana porutham"
+    },
+    "porutham.mahendram": {
+      "en": "Mahendram",
+      "ta": "மகேந்திரப் பொருத்தம்",
+      "tanglish": "Magendhira porutham"
+    },
+    "porutham.streeDeergham": {
+      "en": "Stree Deergham",
+      "ta": "ஸ்திரீ தீர்க்கப் பொருத்தம்",
+      "tanglish": "Sthree dheerga porutham"
+    },
+    "porutham.yoni": {
+      "en": "Yoni",
+      "ta": "யோனிப் பொருத்தம்",
+      "tanglish": "Yoni porutham"
+    },
+    "porutham.rasi": {
+      "en": "Rasi",
+      "ta": "ராசிப் பொருத்தம்",
+      "tanglish": "Rasi porutham"
+    },
+    "porutham.rasiAthipathi": {
+      "en": "Rasi Athipathi",
+      "ta": "ராசி அதிபதிப் பொருத்தம்",
+      "tanglish": "Rasi adhibadhi porutham"
+    },
+    "porutham.vasiyam": {
+      "en": "Vasiyam",
+      "ta": "வசியப் பொருத்தம்",
+      "tanglish": "Vasiya porutham"
+    },
+    "porutham.rajju": {
+      "en": "Rajju",
+      "ta": "ரஜ்ஜுப் பொருத்தம்",
+      "tanglish": "Rajju porutham"
+    },
+    "porutham.vedhai": {
+      "en": "Vedhai",
+      "ta": "வேதைப் பொருத்தம்",
+      "tanglish": "Vedhai porutham"
     }
   }
 }
