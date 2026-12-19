@@ -36,6 +36,11 @@ export interface Ephemeris {
   ayanamsaName(ayanamsa: AyanamsaMode): string;
   /** Sidereal ascendant longitude for a moment and place. */
   ascendant(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number;
+  /**
+   * Sidereal Placidus cusps 1–12 (index 0 = cusp 1), or null where Placidus cannot be calculated
+   * (near the poles – Swiss Ephemeris would silently fall back to Porphyry, which we refuse).
+   */
+  placidusCusps(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number[] | null;
   /** Next sunrise or sunset after jdUt, or null if the Sun does not rise/set (polar regions). */
   sunRiseSet(
     jdUt: number,
@@ -127,6 +132,15 @@ class SwissEphemerisAdapter implements Ephemeris {
     // The house system does not change the ascendant; 'W' (whole sign) never fails at high latitudes.
     const houses = s.houses_ex(jdUt, s.SEFLG_SIDEREAL, latitude, longitude, 'W');
     return norm360(houses.ascmc[0]);
+  }
+
+  placidusCusps(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number[] | null {
+    const s = this.swe;
+    s.set_sid_mode(ayanamsa, 0, 0);
+    const houses = s.houses_ex(jdUt, s.SEFLG_SIDEREAL, latitude, longitude, 'P');
+    // On failure Swiss Ephemeris returns Porphyry cusps and sets an error message.
+    if (s.getLastError()) return null;
+    return Array.from(houses.cusps.slice(1, 13), norm360);
   }
 
   sunRiseSet(
