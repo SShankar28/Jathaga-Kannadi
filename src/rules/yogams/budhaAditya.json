@@ -1,0 +1,8 @@
+{
+  "_about": "Budha-Aditya: Sun and Mercury in the same rasi.",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "keyPlanets": ["Sun", "Mercury"],
+  "effectKey": "yogam.budhaAditya.effect",
+  "note": "Very common, because Mercury is never far from the Sun. Shown as weak when Mercury is combust."
+}

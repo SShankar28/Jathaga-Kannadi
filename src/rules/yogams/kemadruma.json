@@ -1,0 +1,20 @@
+{
+  "_about": "Kemadruma (unfavourable): no planet in the 2nd or 12th house from the Moon (Sun, Rahu and Ketu not counted). Cancelled by the conditions listed.",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "countedPlanets": ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
+  "cancellations": [
+    {
+      "id": "planetInKendraFromMoon",
+      "enabled": true,
+      "note": "A counted planet in a kendra (1, 4, 7, 10) from the Moon."
+    },
+    {
+      "id": "planetInKendraFromLagna",
+      "enabled": true,
+      "note": "A counted planet in a kendra from the lagna."
+    }
+  ],
+  "unfavourable": true,
+  "effectKey": "yogam.kemadruma.effect"
+}

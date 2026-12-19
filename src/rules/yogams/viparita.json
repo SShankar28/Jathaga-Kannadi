@@ -1,0 +1,8 @@
+{
+  "_about": "Viparita Raja yogam: the lord of the 6th, 8th or 12th house placed in the 6th, 8th or 12th house (Harsha, Sarala, Vimala).",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "dusthanas": [6, 8, 12],
+  "names": { "6": "harsha", "8": "sarala", "12": "vimala" },
+  "effectKey": "yogam.viparita.effect"
+}

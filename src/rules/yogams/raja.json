@@ -1,0 +1,10 @@
+{
+  "_about": "Raja yogam: a lord of a kendra (1, 4, 7, 10) linked with a lord of a trikona (1, 5, 9) by conjunction, mutual aspect or exchange of signs. One planet owning both a kendra (4, 7, 10) and a trikona (5, 9) is a yogakaraka.",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "kendras": [1, 4, 7, 10],
+  "trikonas": [1, 5, 9],
+  "links": ["conjunction", "mutualAspect", "exchange"],
+  "includeYogakaraka": true,
+  "effectKey": "yogam.raja.effect"
+}

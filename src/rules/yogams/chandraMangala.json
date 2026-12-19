@@ -1,0 +1,8 @@
+{
+  "_about": "Chandra-Mangala: Moon and Mars in the same rasi (optionally also in mutual 7th aspect).",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "keyPlanets": ["Moon", "Mars"],
+  "includeMutualAspect": false,
+  "effectKey": "yogam.chandraMangala.effect"
+}

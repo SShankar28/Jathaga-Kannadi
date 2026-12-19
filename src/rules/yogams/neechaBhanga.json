@@ -1,0 +1,29 @@
+{
+  "_about": "Neecha Bhanga Raja yogam: a debilitated planet whose debilitation is cancelled by one of the listed conditions.",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "conditions": [
+    {
+      "id": "debilitationLordInKendra",
+      "enabled": true,
+      "note": "Lord of the debilitation rasi in a kendra from the lagna or the Moon."
+    },
+    {
+      "id": "exaltationPlanetInKendra",
+      "enabled": true,
+      "note": "The planet exalted in that rasi in a kendra from the lagna or the Moon."
+    },
+    {
+      "id": "withDebilitationLord",
+      "enabled": true,
+      "note": "The debilitated planet joined or aspected by the lord of its debilitation rasi."
+    },
+    {
+      "id": "exaltedInNavamsa",
+      "enabled": true,
+      "note": "The debilitated planet is in its exaltation rasi in the navamsa."
+    }
+  ],
+  "kendras": [1, 4, 7, 10],
+  "effectKey": "yogam.neechaBhanga.effect"
+}

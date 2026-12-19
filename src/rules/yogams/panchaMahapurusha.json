@@ -1,0 +1,16 @@
+{
+  "_about": "Pancha Mahapurusha: Mars, Mercury, Jupiter, Venus or Saturn in its own sign or exaltation AND in a kendra from the lagna.",
+  "reviewStatus": "pending",
+  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "planets": {
+    "Mars": "ruchaka",
+    "Mercury": "bhadra",
+    "Jupiter": "hamsa",
+    "Venus": "malavya",
+    "Saturn": "sasa"
+  },
+  "kendras": [1, 4, 7, 10],
+  "dignities": ["exalted", "moolatrikona", "ownSign"],
+  "effectKey": "yogam.panchaMahapurusha.effect",
+  "note": "Counted from the lagna only. Some also count from the Moon – off by default."
+}
