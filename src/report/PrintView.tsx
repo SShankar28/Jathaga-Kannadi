@@ -1,8 +1,8 @@
 /**
  * PrintView.tsx – the full jathagam as it is printed / saved as PDF (build spec §10), in the
  * selected language: cover, Rasi and Navamsa charts, panchangam, planets, dasa (mahadasa + bhukti),
- * doshams and yogams, then settings used and the full disclaimer. A footer with the short disclaimer
- * and the site address repeats on every page. Predictions and KP join in Phase 3.
+ * doshams and yogams, KP, then settings used and the full disclaimer. A footer with the short disclaimer
+ * and the site address repeats on every page. Predictions join later in Phase 3.
  */
 import type { ReactNode } from 'react';
 import { runningPeriods } from '../engine/dasa/vimshottari';
@@ -47,7 +47,18 @@ export function PrintFrame({ children }: { children: ReactNode }) {
   );
 }
 
-export function JathagamPrint({ chart, nowJd, cover }: { chart: Chart; nowJd: number; cover: ReactNode }) {
+export function JathagamPrint({
+  chart,
+  nowJd,
+  cover,
+  kp,
+}: {
+  chart: Chart;
+  nowJd: number;
+  cover: ReactNode;
+  /** The KP section (needs the ephemeris, so the report page renders it). */
+  kp?: ReactNode;
+}) {
   const { t } = useI18n();
   return (
     <PrintFrame>
@@ -100,6 +111,13 @@ export function JathagamPrint({ chart, nowJd, cover }: { chart: Chart; nowJd: nu
         <p className="note">{t('yogam.intro')}</p>
         <YogamList results={computeYogams(chart)} idPrefix="print" print />
       </section>
+
+      {kp && (
+        <section className="print-section">
+          <h2>{t('report.tab.kp')}</h2>
+          {kp}
+        </section>
+      )}
 
       <section className="print-section">
         <SettingsUsed chart={chart} />

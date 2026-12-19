@@ -15,6 +15,7 @@ import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
 import { DasaTable } from '../components/DasaTable';
 import { DoshamList } from '../components/DoshamList';
+import { KpView } from '../components/KpView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
@@ -34,7 +35,7 @@ const TABS: { id: Tab; phase?: number }[] = [
   { id: 'dasa' },
   { id: 'doshams' },
   { id: 'predictions', phase: 3 },
-  { id: 'kp', phase: 3 },
+  { id: 'kp' },
   { id: 'gochara', phase: 4 },
 ];
 const OUTER: PlanetId[] = ['Uranus', 'Neptune', 'Pluto'];
@@ -184,6 +185,7 @@ export function JathagamReport({
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
+        {tab === 'kp' && <KpView chart={chart} eph={eph} />}
         {TABS.find((x) => x.id === tab)?.phase && (
           <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === tab)!.phase! })}</p>
         )}
@@ -214,7 +216,12 @@ export function JathagamReport({
         {t('print.hint')}
       </p>
       {printing && (
-        <JathagamPrint chart={chart} nowJd={nowJd} cover={<SummaryCard chart={chart} nowJd={nowJd} />} />
+        <JathagamPrint
+          chart={chart}
+          nowJd={nowJd}
+          cover={<SummaryCard chart={chart} nowJd={nowJd} />}
+          kp={<KpView chart={chart} eph={eph} />}
+        />
       )}
     </div>
   );

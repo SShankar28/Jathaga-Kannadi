@@ -84,3 +84,10 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] `kalathra.json` – malefic list, targets, aspect = partial, own-lord exception; narrow the definition; cancellations (S12)
 - [ ] Mars as an extra karaka for female charts? (decision 7)
 - [ ] `punarphoo.json` – should Saturn's 3rd/10th aspect on the Moon count? Cancellations? (S13)
+
+## KP (Phase 3) – KP astrologer
+
+- [ ] Compare the cusp and planet sub-lords of 2–3 charts with KP software (e.g. KP Star One / JHora KP mode) (K1, K2)
+- [ ] Rahu/Ketu as agents – add? (K4)
+- [ ] `src/rules/kp/marriage.json`: which significator levels count – all four, or A and B only? (K5, K6)
+- [ ] Age range 18–45, and must all three of dasa/bhukti/antharam signify 2/7/11? (K6)

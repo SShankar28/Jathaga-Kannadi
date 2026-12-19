@@ -713,3 +713,16 @@ details.dosham > summary {
 .strength-weak {
   color: #8a8a8a;
 }
+
+/* ---------- KP ---------- */
+.kp-marriage-house th,
+.kp-marriage-house td {
+  background: #f6efe4;
+}
+.kp-verdict-promised {
+  color: #1f6b35;
+}
+.kp-verdict-promisedWithObstacles,
+.kp-verdict-obstacles {
+  color: #7a5a00;
+}
