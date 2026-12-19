@@ -15,6 +15,8 @@ import { getEphemeris } from './helpers';
 const RULE_FILES = new Set(
   Object.keys(import.meta.glob('../../src/rules/**/*.json')).map((p) => p.replace('../../src/rules/', '')),
 );
+/** A fixed "today" (2026-12-20) so the tests do not change with the date. */
+const NOW = 2461394.5;
 const GLOSSARY = glossary.terms as Record<string, unknown>;
 const has = (lang: Record<string, unknown>, key: string) => key in lang || key in GLOSSARY;
 
@@ -42,7 +44,7 @@ describe('astrologer review sheet', () => {
     async (_n, input) => {
       const eph = await getEphemeris();
       const chart = computeChart(input, DEFAULT_SETTINGS, eph);
-      const rows = buildValidationSheet(chart, eph, (jd) => String(jd));
+      const rows = buildValidationSheet(chart, eph, (jd) => String(jd), NOW);
       expect(rows.map((r) => r.n)).toEqual(rows.map((_, i) => i + 1));
       expect(rows.filter((r) => r.section === 'doshams')).toHaveLength(12);
       for (const s of SHEET_SECTIONS)
@@ -75,7 +77,7 @@ describe('astrologer review sheet', () => {
 
   it('polar charts still get a KP row explaining why KP is unavailable', async () => {
     const eph = await getEphemeris();
-    const rows = buildValidationSheet(computeChart(births[2], DEFAULT_SETTINGS, eph), eph, String);
+    const rows = buildValidationSheet(computeChart(births[2], DEFAULT_SETTINGS, eph), eph, String, NOW);
     expect(rows.find((r) => r.section === 'kp')?.result[0].key).toBe('kp.error.placidus');
   });
 

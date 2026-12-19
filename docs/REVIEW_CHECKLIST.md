@@ -114,3 +114,12 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 1. Open a chart, choose the language the astrologer reads, press **Review sheet for astrologers** and save or print the PDF.
 2. Give it to the astrologer (no name is printed). Ask them to fill in the reviewer block, including their method and ayanamsa.
 3. For every "Disagree", change the rule or table named in grey under the item, set its `reviewStatus` to `"reviewed"` (or `"rejected"`) and add the reviewer's source to its `source` field.
+
+## Life story and life areas – astrologer
+
+- [ ] Area houses and karakas, especially father (9th or 10th?) (L1)
+- [ ] Area rule weights in `src/rules/predictions/lifeAreas.json`; the upachaya exception (L2)
+- [ ] Field table `tables/fields.json` and the Phaladeepika career rule (L3)
+- [ ] Dasa judgement weights `tables/dasaQuality.json` (L5, L6)
+- [ ] Check the "Life story by dasa" rows of the review sheet against what really happened in the past periods of 3–5 known lives
+- [ ] Native Tamil review of all `life.*`, `pred.area.*`, `pred.field.*` strings

@@ -14,11 +14,11 @@ import { useI18n } from '../ui/i18nContext';
 import { PrintFrame } from './PrintView';
 import { buildValidationSheet, SHEET_SECTIONS } from './sheetRows';
 
-export function ValidationSheet({ chart, eph }: { chart: Chart; eph: Ephemeris }) {
+export function ValidationSheet({ chart, eph, nowJd }: { chart: Chart; eph: Ephemeris; nowJd: number }) {
   const { t, lang } = useI18n();
   const rows = useMemo(
-    () => buildValidationSheet(chart, eph, (jd) => formatJdDate(jd, chart.time)),
-    [chart, eph],
+    () => buildValidationSheet(chart, eph, (jd) => formatJdDate(jd, chart.time), nowJd),
+    [chart, eph, nowJd],
   );
   const say = (f: Finding) =>
     t(f.key, {

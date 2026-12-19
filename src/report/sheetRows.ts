@@ -15,15 +15,20 @@ import type { Finding } from '../rules/chartView';
 import { computeDoshams, type DoshamId } from '../rules/doshams/detect';
 import type { RuleMatch } from '../rules/engine/evaluator';
 import { kpMarriage } from '../rules/kp/marriage';
+import { computeLife } from '../rules/predictions/life';
+import { computeTimeline } from '../rules/predictions/lifeTimeline';
 import { computeMarriageTiming } from '../rules/predictions/marriageTiming';
 import { computePredictions, LOOK_DIMENSIONS } from '../rules/predictions/predict';
 import { computeYogams } from '../rules/yogams/detect';
 
-export type SheetSection = 'doshams' | 'yogams' | 'personality' | 'spouse' | 'ageGap' | 'timing' | 'kp';
+export type SheetSection =
+  'story' | 'doshams' | 'yogams' | 'personality' | 'life' | 'spouse' | 'ageGap' | 'timing' | 'kp';
 export const SHEET_SECTIONS: SheetSection[] = [
+  'story',
   'doshams',
   'yogams',
   'personality',
+  'life',
   'spouse',
   'ageGap',
   'timing',
@@ -57,10 +62,28 @@ const DOSHAM_FILE: Record<DoshamId, string> = {
 const msg = (key: string, extra: Omit<Finding, 'key'> = {}): Finding => ({ key, ...extra });
 const ids = (ms: RuleMatch[]) => [...new Set(ms.map((m) => m.rule.id.split('.')[0]))].join(', ');
 
-export function buildValidationSheet(chart: Chart, eph: Ephemeris, date: (jd: number) => string): SheetRow[] {
+export function buildValidationSheet(
+  chart: Chart,
+  eph: Ephemeris,
+  date: (jd: number) => string,
+  nowJd: number,
+): SheetRow[] {
   const rows: Omit<SheetRow, 'n'>[] = [];
   const add = (section: SheetSection, label: Finding, result: Finding[], ref: string) =>
     rows.push({ section, label, result, ref });
+
+  // Life story: every mahadasa (past ones can be checked against what really happened).
+  const story = computeTimeline(chart, nowJd);
+  for (const m of story.mahadasas)
+    add(
+      'story',
+      msg('sheet.dasa', {
+        terms: { planet: `planet.${m.lord}`, status: `life.status.${m.status}` },
+        nums: { from: Math.floor(m.startAge), to: Math.floor(m.endAge) },
+      }),
+      [msg(`life.quality.${m.quality}`), ...m.houses.map((h) => msg(`life.house.${h}`))],
+      'predictions/tables/dasaQuality.json',
+    );
 
   // Doshams – every one, found or not, so "not present" can be checked too.
   const doshams = computeDoshams(chart);
@@ -110,6 +133,34 @@ export function buildValidationSheet(chart: Chart, eph: Ephemeris, date: (jd: nu
         [msg(v.matches[0].rule.textKey), ...v.matches.flatMap((m) => m.facts)],
         ids(v.matches),
       );
+
+  // Life areas, with the kinds of study and work.
+  const life = computeLife(chart);
+  for (const a of life.areas) {
+    const promise = a.result.dimensions.find((d) => d.dimension === 'promise');
+    const matches = promise?.values.flatMap((v) => v.matches) ?? [];
+    add(
+      'life',
+      msg(`pred.area.${a.id}.name`),
+      [msg(`pred.life.grade.${a.verdict}`), ...matches.map((m) => m.facts[0])],
+      `predictions/lifeAreas.json (${matches.length ? ids(matches) : '—'})`,
+    );
+  }
+  for (const [label, f] of [
+    ['life.fields.study', life.studyFields],
+    ['life.fields.career', life.careerFields],
+  ] as const)
+    add(
+      'life',
+      msg(label),
+      f.planets.length
+        ? f.planets.flatMap((p) => [
+            msg('sheet.fieldsOf', { terms: { planet: `planet.${p.planet}` } }),
+            ...p.fields.map((x) => msg(`pred.field.${x}`)),
+          ])
+        : [msg('life.fields.none')],
+      'predictions/fields.json + tables/fields.json',
+    );
 
   // Spouse – appearance dimensions, features, character.
   const s = pred.spouse;

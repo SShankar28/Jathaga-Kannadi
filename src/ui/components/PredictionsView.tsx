@@ -1,6 +1,8 @@
 /**
- * PredictionsView.tsx – the Predictions tab (build spec §7.5): personality, spouse appearance and
- * character, age-gap range and Parashari marriage-age windows. Every reading shows its strength and a
+ * PredictionsView.tsx – the Predictions tab as a life story (build spec §7.5 and owner request):
+ * the dasa-by-dasa story (past, now, next stage, good periods), personality, life areas (studies and
+ * kind of study, career and kind of work, wealth, family, parents, siblings, spiritual life), then
+ * spouse appearance and character, age-gap range and Parashari marriage-age windows. Every reading shows its strength and a
  * "Why?" with the chart facts, strength adjustments and source. Wording never assumes marital status.
  */
 import { useMemo } from 'react';
@@ -9,6 +11,8 @@ import type { Chart, PlanetId } from '../../engine/types';
 import type { Finding } from '../../rules/chartView';
 import { computeDoshams } from '../../rules/doshams/detect';
 import type { DimensionResult, RuleMatch, ValueTotal } from '../../rules/engine/evaluator';
+import { AREAS, computeLife, type AreaReading, type FieldReading } from '../../rules/predictions/life';
+import { computeTimeline, periodsForArea, type TimelinePeriod } from '../../rules/predictions/lifeTimeline';
 import { computeMarriageTiming, type Connection } from '../../rules/predictions/marriageTiming';
 import { computePredictions, LOOK_PLANET } from '../../rules/predictions/predict';
 import { formatJdDate } from '../format';
@@ -17,9 +21,22 @@ import { useI18n } from '../i18nContext';
 const PERSONALITY_ORDER = ['lagna', 'mind', 'star', 'planets', 'lagnaLord'];
 const LOOK_ORDER = ['complexion', 'build', 'height'];
 
-export function PredictionsView({ chart, eph, print }: { chart: Chart; eph: Ephemeris; print?: boolean }) {
+export function PredictionsView({
+  chart,
+  eph,
+  nowJd,
+  print,
+}: {
+  chart: Chart;
+  eph: Ephemeris;
+  /** Today, to tell past periods from coming ones. */
+  nowJd: number;
+  print?: boolean;
+}) {
   const { t } = useI18n();
   const pred = useMemo(() => computePredictions(chart), [chart]);
+  const life = useMemo(() => computeLife(chart), [chart]);
+  const story = useMemo(() => computeTimeline(chart, nowJd), [chart, nowJd]);
   const timing = useMemo(() => computeMarriageTiming(chart, eph, computeDoshams(chart)), [chart, eph]);
   const say = (f: Finding) =>
     t(f.key, {
@@ -59,6 +76,97 @@ export function PredictionsView({ chart, eph, print }: { chart: Chart; eph: Ephe
   };
   const lookWhy = (values: ValueTotal[]) =>
     why(values.flatMap((v) => v.matches.map((m) => matchWhy(m, spouseLabel(m)))));
+  const themes = (hs: number[]) => hs.map((h) => t(`life.house.${h}`)).join('; ');
+  const quality = (p: TimelinePeriod) => t(`life.quality.${p.quality}`);
+  const ageOf = (x: number) => Math.floor(x);
+  const lordWhy = (p: TimelinePeriod) =>
+    why(
+      p.judgement.reasons.map((r, i) => (
+        <li key={i}>
+          {t('life.why.score', {
+            reason: say(r),
+            score: (r.score > 0 ? '+' : '') + Math.round(r.score * 100) / 100,
+          })}
+        </li>
+      )),
+    );
+  const fieldList = (f: FieldReading, title: string) => (
+    <div className="life-fields">
+      <h5>{title}</h5>
+      {f.planets.length === 0 ? (
+        <p>{t('life.fields.none')}</p>
+      ) : (
+        <>
+          <ul>
+            {f.planets.map((p) => (
+              <li key={p.planet}>
+                {t('life.fields.item', {
+                  planet: planet(p.planet),
+                  fields: p.fields.map((x) => t(`pred.field.${x}`)).join(', '),
+                })}
+                {why(p.influence.matches.map((m) => matchWhy(m, t(m.rule.textKey))))}
+              </li>
+            ))}
+          </ul>
+          <p className="muted">{t('life.fields.note')}</p>
+        </>
+      )}
+    </div>
+  );
+  const areaCard = (a: AreaReading) => {
+    const cfg = AREAS[a.id];
+    const promise = a.result.dimensions.find((d) => d.dimension === 'promise');
+    const good = a.verdict === 'strongGood' || a.verdict === 'good';
+    const hard = a.verdict === 'challenging' || a.verdict === 'strongChallenging';
+    const periods = periodsForArea(story, cfg.houses, cfg.karakas, cfg.ages);
+    return (
+      <div key={a.id} className={`life-area life-${a.verdict}`}>
+        <h4>{t(`pred.area.${a.id}.name`)}</h4>
+        <p>
+          <strong>{t(`pred.life.grade.${a.verdict}`)}</strong>{' '}
+          {(good || !hard) && t(`pred.area.${a.id}.good`)} {(hard || !good) && t(`pred.area.${a.id}.hard`)}
+        </p>
+        {(a.id === 'youngerSiblings' || a.id === 'elderSiblings') && (
+          <p className="muted">{t('pred.siblings.note')}</p>
+        )}
+        {a.id === 'education' && fieldList(life.studyFields, t('life.fields.study'))}
+        {a.id === 'career' && fieldList(life.careerFields, t('life.fields.career'))}
+        {periods.length > 0 && (
+          <>
+            <p className="life-periods-h">{t('life.area.periods')}</p>
+            <ul className="life-periods">
+              {periods.map((p) => (
+                <li key={p.startJdUt} className={`life-${p.status}`}>
+                  {t('life.area.period', {
+                    planet: planet(p.lord),
+                    from: ageOf(p.startAge),
+                    to: ageOf(p.endAge),
+                    status: t(`life.status.${p.status}`),
+                  })}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="muted">
+          {t('life.area.from', { about: t(`pred.area.${a.id}.about`) })}
+          {' · '}
+          {a.sav
+            .map((x) => t('life.sav', { house: x.house, bindus: x.bindus, level: t(`life.sav.${x.level}`) }))
+            .join(' · ')}
+        </p>
+        {promise &&
+          why(
+            promise.values.flatMap((v) =>
+              v.matches.map((m) => matchWhy(m, `${t(m.rule.textKey)} (${t(`life.promise.${v.value}`)})`)),
+            ),
+          )}
+      </div>
+    );
+  };
+  const cur = story.current;
+  const next = story.next;
+
   const conn = (c: Connection) => t(`pred.conn.${c.kind}`, c.house ? { house: c.house } : {});
 
   const personality = PERSONALITY_ORDER.map((d) =>
@@ -73,6 +181,101 @@ export function PredictionsView({ chart, eph, print }: { chart: Chart; eph: Ephe
   return (
     <div className="predictions">
       <p className="note">{t('pred.intro')}</p>
+
+      <section aria-labelledby="pred-story">
+        <h3 id="pred-story">{t('life.story.title')}</h3>
+        {cur && (
+          <div className="life-now">
+            <h4>{t('life.now.title')}</h4>
+            {cur.bhukti && (
+              <p>
+                <strong>
+                  {t('life.now.bhukti', {
+                    dasa: planet(cur.dasa.lord),
+                    bhukti: planet(cur.bhukti.lord),
+                    end: date(cur.bhukti.endJdUt),
+                    quality: quality(cur.bhukti),
+                    themes: themes(cur.bhukti.houses),
+                  })}
+                </strong>
+              </p>
+            )}
+          </div>
+        )}
+        <p className="note">{t('life.story.intro')}</p>
+        <ol className="life-story">
+          {story.mahadasas.map((m) => (
+            <li key={m.startJdUt} className={`life-${m.status} life-q-${m.quality}`}>
+              {t(`life.story.${m.status}`, {
+                from: ageOf(m.startAge),
+                to: ageOf(m.endAge),
+                planet: planet(m.lord),
+                quality: quality(m),
+                themes: themes(m.houses),
+              })}
+              {lordWhy(m)}
+              {m.status === 'current' && story.currentBhuktis.length > 0 && (
+                <details className="why" open={print}>
+                  <summary>{t('life.now.bhuktis')}</summary>
+                  <ul>
+                    {story.currentBhuktis.map((b) => (
+                      <li key={b.startJdUt} className={`life-${b.status}`}>
+                        {t('life.now.bhuktiRow', {
+                          bhukti: planet(b.lord),
+                          start: date(b.startJdUt),
+                          end: date(b.endJdUt),
+                          quality: quality(b),
+                          themes: themes(b.judgement.owns.concat(b.judgement.occupies)),
+                        })}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </li>
+          ))}
+        </ol>
+
+        {next && (
+          <div className="life-next">
+            <h4>{t('life.next.title')}</h4>
+            <p>
+              {t('life.next.intro', {
+                age: ageOf(next.startAge),
+                date: date(next.startJdUt),
+                planet: planet(next.lord),
+                quality: quality(next),
+              })}
+            </p>
+            <ul>
+              {next.houses.map((h) => (
+                <li key={h}>{t(`life.advice.${h}`)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <h4>{t('life.good.title')}</h4>
+        {story.goodPeriods.length === 0 ? (
+          <p>{t('life.good.none')}</p>
+        ) : (
+          <ul className="life-goodlist">
+            {story.goodPeriods.map((g) => (
+              <li key={g.startJdUt}>
+                {t('life.good.item', {
+                  dasa: planet(g.dasa!),
+                  bhukti: planet(g.lord),
+                  start: date(g.startJdUt),
+                  end: date(g.endJdUt),
+                  from: ageOf(g.startAge),
+                  to: ageOf(g.endAge),
+                  themes: themes(g.houses),
+                })}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       <section aria-labelledby="pred-personality">
         <h3 id="pred-personality">{t('pred.personality.title')}</h3>
@@ -91,6 +294,11 @@ export function PredictionsView({ chart, eph, print }: { chart: Chart; eph: Ephe
             ))}
           </div>
         ))}
+      </section>
+
+      <section aria-labelledby="pred-areas">
+        <h3 id="pred-areas">{t('life.areas.title')}</h3>
+        {life.areas.map(areaCard)}
       </section>
 
       <section aria-labelledby="pred-spouse">

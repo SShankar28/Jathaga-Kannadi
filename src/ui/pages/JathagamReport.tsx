@@ -193,7 +193,7 @@ export function JathagamReport({
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
-        {tab === 'predictions' && <PredictionsView chart={chart} eph={eph} />}
+        {tab === 'predictions' && <PredictionsView chart={chart} eph={eph} nowJd={nowJd} />}
         {tab === 'kp' && <KpView chart={chart} eph={eph} />}
         {TABS.find((x) => x.id === tab)?.phase && (
           <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === tab)!.phase! })}</p>
@@ -241,13 +241,13 @@ export function JathagamReport({
       <p className="note" id="sheet-hint">
         {t('sheet.hint')}
       </p>
-      {printing && printSheet && <ValidationSheet chart={chart} eph={eph} />}
+      {printing && printSheet && <ValidationSheet chart={chart} eph={eph} nowJd={nowJd} />}
       {printing && !printSheet && (
         <JathagamPrint
           chart={chart}
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
-          predictions={<PredictionsView chart={chart} eph={eph} print />}
+          predictions={<PredictionsView chart={chart} eph={eph} nowJd={nowJd} print />}
           kp={<KpView chart={chart} eph={eph} />}
           strength={<StrengthView chart={chart} eph={eph} />}
         />

@@ -780,3 +780,56 @@ details.dosham > summary {
 .pred-windows > li {
   margin-bottom: 0.75rem;
 }
+
+/* ---------- Life story ---------- */
+.life-now {
+  border-left: 4px solid #7a3b1d;
+  padding: 0.25rem 0.75rem;
+  background: #fbf6ee;
+  margin-bottom: 0.75rem;
+}
+.life-story > li {
+  margin-bottom: 0.5rem;
+}
+.life-story > li.life-past {
+  color: #5b544c;
+}
+.life-story > li.life-current {
+  font-weight: 600;
+}
+.life-story > li.life-current .why {
+  font-weight: normal;
+}
+.life-q-favourable::marker {
+  color: #1f6b35;
+}
+.life-q-challenging::marker {
+  color: #9a3412;
+}
+.life-area {
+  border: 1px solid #e3d8c6;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  margin-bottom: 0.75rem;
+  break-inside: avoid;
+}
+.life-area h4 {
+  margin: 0.2rem 0;
+}
+.life-strongGood,
+.life-good {
+  border-left: 4px solid #3f8f57;
+}
+.life-challenging,
+.life-strongChallenging {
+  border-left: 4px solid #c2410c;
+}
+.life-fields h5 {
+  margin: 0.4rem 0 0.2rem;
+}
+.life-periods-h {
+  margin: 0.4rem 0 0;
+}
+.life-periods li.life-current {
+  font-weight: 600;
+}
