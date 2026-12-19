@@ -1,0 +1,6 @@
+{
+  "_about": "Tamil 60-year cycle. Names live in src/i18n/glossary.json (tamilYear.N, 0 = Prabhava … 59 = Akshaya). The cycle that started on Chithirai 1 of 1987 began with Prabhava; e.g. 2024 = Krodhi (index 37), 2025 = Visuvasu (38).",
+  "reviewStatus": "pending",
+  "prabhavaGregorianYear": 1987,
+  "cycleLength": 60
+}

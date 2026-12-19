@@ -1,0 +1,13 @@
+{
+  "_about": "Fixed tables for the birth panchangam. Weekday index 0 = Sunday … 6 = Saturday. Kalam parts are 1–8 of the daytime (sunrise→sunset divided into 8 equal parts).",
+  "reviewStatus": "pending",
+  "source": "Standard Tamil panchangam weekday sequences for Rahu kalam, Yamagandam and Kuligai.",
+  "rahuKalamPart": [8, 2, 7, 5, 6, 4, 3],
+  "yamagandamPart": [5, 4, 3, 2, 1, 7, 6],
+  "kuligaiPart": [7, 6, 5, 4, 3, 2, 1],
+  "karanams": {
+    "_about": "Index into glossary karanam.N: 0 Bava, 1 Balava, 2 Kaulava, 3 Taitila, 4 Garaja, 5 Vanija, 6 Vishti (Bhadra), 7 Shakuni, 8 Chatushpada, 9 Naga, 10 Kimstughna. Half-thithi 1 (first half of Shukla Prathamai) is Kimstughna; half-thithis 2–57 cycle the 7 movable karanams; 58–60 are Shakuni, Chatushpada, Naga."
+  },
+  "ruthuByTamilMonth": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5],
+  "ruthuNote": "Ruthu from the solar (Tamil) month: Chithirai–Vaikasi Vasantha, Aani–Aadi Grishma, Aavani–Purattasi Varsha, Aippasi–Karthigai Sarath, Margazhi–Thai Hemantha, Maasi–Panguni Sisira. Pending review."
+}

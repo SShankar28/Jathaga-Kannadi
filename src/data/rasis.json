@@ -1,0 +1,19 @@
+{
+  "_about": "The 12 rasis (sidereal signs), index 0 = Mesham … 11 = Meenam. Names live in src/i18n/glossary.json (rasi.N).",
+  "reviewStatus": "pending",
+  "source": "Standard Parashari sign lords and modalities (BPHS ch. 4).",
+  "rasis": [
+    { "index": 0, "lord": "Mars", "modality": "movable", "element": "fire" },
+    { "index": 1, "lord": "Venus", "modality": "fixed", "element": "earth" },
+    { "index": 2, "lord": "Mercury", "modality": "dual", "element": "air" },
+    { "index": 3, "lord": "Moon", "modality": "movable", "element": "water" },
+    { "index": 4, "lord": "Sun", "modality": "fixed", "element": "fire" },
+    { "index": 5, "lord": "Mercury", "modality": "dual", "element": "earth" },
+    { "index": 6, "lord": "Venus", "modality": "movable", "element": "air" },
+    { "index": 7, "lord": "Mars", "modality": "fixed", "element": "water" },
+    { "index": 8, "lord": "Jupiter", "modality": "dual", "element": "fire" },
+    { "index": 9, "lord": "Saturn", "modality": "movable", "element": "earth" },
+    { "index": 10, "lord": "Saturn", "modality": "fixed", "element": "air" },
+    { "index": 11, "lord": "Jupiter", "modality": "dual", "element": "water" }
+  ]
+}

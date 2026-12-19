@@ -1,0 +1,75 @@
+{
+  "_about": "Dignity, friendship, combustion and aspect tables for the planets. Rasi numbers are 0 = Mesham … 11 = Meenam; degree ranges are within the rasi, start inclusive, end exclusive.",
+  "reviewStatus": "pending",
+  "source": "BPHS ch. 3 (exaltation, moolatrikona, natural friendship); Surya Siddhanta (combustion limits); BPHS ch. 26 (aspects).",
+  "notes": [
+    "Moon and Mercury: the exaltation rasi is also their moolatrikona rasi, so exaltation is limited to the first part of the rasi (Moon 0–3°, Mercury 0–15°) and moolatrikona follows. Some astrologers treat the whole rasi as exaltation – pending review.",
+    "Rahu and Ketu are given no dignity by default; traditions disagree (Rishabam/Mithunam for Rahu, Viruchigam/Dhanusu for Ketu)."
+  ],
+  "dignity": {
+    "Sun": {
+      "exaltation": { "rasi": 0, "degree": 10, "range": [0, 30] },
+      "moolatrikona": { "rasi": 4, "range": [0, 20] },
+      "own": [4]
+    },
+    "Moon": {
+      "exaltation": { "rasi": 1, "degree": 3, "range": [0, 3] },
+      "moolatrikona": { "rasi": 1, "range": [3, 30] },
+      "own": [3]
+    },
+    "Mars": {
+      "exaltation": { "rasi": 9, "degree": 28, "range": [0, 30] },
+      "moolatrikona": { "rasi": 0, "range": [0, 12] },
+      "own": [0, 7]
+    },
+    "Mercury": {
+      "exaltation": { "rasi": 5, "degree": 15, "range": [0, 15] },
+      "moolatrikona": { "rasi": 5, "range": [15, 20] },
+      "own": [2, 5]
+    },
+    "Jupiter": {
+      "exaltation": { "rasi": 3, "degree": 5, "range": [0, 30] },
+      "moolatrikona": { "rasi": 8, "range": [0, 10] },
+      "own": [8, 11]
+    },
+    "Venus": {
+      "exaltation": { "rasi": 11, "degree": 27, "range": [0, 30] },
+      "moolatrikona": { "rasi": 6, "range": [0, 15] },
+      "own": [1, 6]
+    },
+    "Saturn": {
+      "exaltation": { "rasi": 6, "degree": 20, "range": [0, 30] },
+      "moolatrikona": { "rasi": 10, "range": [0, 20] },
+      "own": [9, 10]
+    }
+  },
+  "naturalFriendship": {
+    "Sun": { "friends": ["Moon", "Mars", "Jupiter"], "neutral": ["Mercury"], "enemies": ["Venus", "Saturn"] },
+    "Moon": {
+      "friends": ["Sun", "Mercury"],
+      "neutral": ["Mars", "Jupiter", "Venus", "Saturn"],
+      "enemies": []
+    },
+    "Mars": { "friends": ["Sun", "Moon", "Jupiter"], "neutral": ["Venus", "Saturn"], "enemies": ["Mercury"] },
+    "Mercury": { "friends": ["Sun", "Venus"], "neutral": ["Mars", "Jupiter", "Saturn"], "enemies": ["Moon"] },
+    "Jupiter": { "friends": ["Sun", "Moon", "Mars"], "neutral": ["Saturn"], "enemies": ["Mercury", "Venus"] },
+    "Venus": { "friends": ["Mercury", "Saturn"], "neutral": ["Mars", "Jupiter"], "enemies": ["Sun", "Moon"] },
+    "Saturn": { "friends": ["Mercury", "Venus"], "neutral": ["Jupiter"], "enemies": ["Sun", "Moon", "Mars"] }
+  },
+  "combustionLimits": {
+    "Moon": { "direct": 12, "retrograde": 12 },
+    "Mars": { "direct": 17, "retrograde": 17 },
+    "Mercury": { "direct": 14, "retrograde": 12 },
+    "Jupiter": { "direct": 11, "retrograde": 11 },
+    "Venus": { "direct": 10, "retrograde": 8 },
+    "Saturn": { "direct": 15, "retrograde": 15 }
+  },
+  "aspects": {
+    "_about": "Houses aspected, counted from the planet's own house (the planet's house = 1).",
+    "default": [7],
+    "Mars": [4, 7, 8],
+    "Jupiter": [5, 7, 9],
+    "Saturn": [3, 7, 10],
+    "rahuKetuSpecial": [5, 7, 9]
+  }
+}
