@@ -1,0 +1,73 @@
+{
+  "_about": "How each planet colours the spouse when it influences the 7th house (spouse.factor rules). Appearance values feed the complexion / build / height tendencies; features and character are trait keys (pred.trait.*). Coarse readings of the planet descriptions in BPHS ch. 3.",
+  "reviewStatus": "pending",
+  "source": "Brihat Parashara Hora Shastra ch. 3 – planetary characteristics (verify each row)",
+  "planets": {
+    "Sun": {
+      "complexion": "medium",
+      "build": "medium",
+      "height": "medium",
+      "features": ["brightEyes", "dignifiedLook"],
+      "character": ["selfRespecting", "authoritative", "principled"]
+    },
+    "Moon": {
+      "complexion": "fair",
+      "build": "full",
+      "height": "medium",
+      "features": ["attractiveEyes", "softSpeech"],
+      "character": ["caring", "emotional", "gentle"]
+    },
+    "Mars": {
+      "complexion": "medium",
+      "build": "slim",
+      "height": "short",
+      "features": ["energeticLook", "markOrScar"],
+      "character": ["bold", "energetic", "quickTempered"]
+    },
+    "Mercury": {
+      "complexion": "medium",
+      "build": "slim",
+      "height": "medium",
+      "features": ["youthfulLook", "expressive"],
+      "character": ["witty", "talkative", "clever"]
+    },
+    "Jupiter": {
+      "complexion": "fair",
+      "build": "full",
+      "height": "tall",
+      "features": ["pleasantFace", "dignifiedLook"],
+      "character": ["wise", "kind", "principled"]
+    },
+    "Venus": {
+      "complexion": "fair",
+      "build": "medium",
+      "height": "medium",
+      "features": ["attractive", "goodHair"],
+      "character": ["charming", "artistic", "affectionate"]
+    },
+    "Saturn": {
+      "complexion": "dark",
+      "build": "slim",
+      "height": "tall",
+      "features": ["matureLook", "thinFrame"],
+      "character": ["serious", "hardworking", "reserved"]
+    },
+    "Rahu": {
+      "complexion": "dark",
+      "build": "slim",
+      "height": "tall",
+      "features": ["unusualLooks"],
+      "character": ["unconventional", "ambitious"]
+    },
+    "Ketu": {
+      "complexion": "dark",
+      "build": "slim",
+      "height": "medium",
+      "features": ["markOrScar"],
+      "character": ["introspective", "detached"]
+    }
+  },
+  "_characterMin": "A planet's character traits are listed when its total influence is at least this much.",
+  "characterMin": 3,
+  "characterMaxPlanets": 3
+}

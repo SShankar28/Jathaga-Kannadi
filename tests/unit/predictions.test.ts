@@ -1,0 +1,132 @@
+import { describe, expect, it } from 'vitest';
+import { computeChart } from '../../src/engine/chart';
+import { DEFAULT_SETTINGS } from '../../src/engine/settings';
+import type { BirthInput, Chart, GrahaId } from '../../src/engine/types';
+import en from '../../src/i18n/en.json';
+import ta from '../../src/i18n/ta.json';
+import tanglish from '../../src/i18n/tanglish.json';
+import { computeDoshams } from '../../src/rules/doshams/detect';
+import { validateRuleFile } from '../../src/rules/engine/schema';
+import ageGap from '../../src/rules/predictions/ageGap.json';
+import { computeMarriageTiming, marriageConnections } from '../../src/rules/predictions/marriageTiming';
+import personality from '../../src/rules/predictions/personality.json';
+import { computePredictions, SPOUSE_RULES } from '../../src/rules/predictions/predict';
+import spouse from '../../src/rules/predictions/spouse.json';
+import bands from '../../src/rules/predictions/tables/ageGapBands.json';
+import traits from '../../src/rules/predictions/tables/planetTraits.json';
+import { getEphemeris } from './helpers';
+
+const LANGS: Record<string, Record<string, unknown>> = { en, ta, tanglish };
+
+describe('prediction rule files and tables', () => {
+  it.each([
+    ['personality.json', personality],
+    ['spouse.json', spouse],
+    ['ageGap.json', ageGap],
+  ])('%s is valid and every text exists in all languages', (file, rules) => {
+    expect(validateRuleFile(rules, file)).toEqual([]);
+    for (const r of rules)
+      for (const [l, d] of Object.entries(LANGS))
+        expect(d[r.textKey], `${r.textKey} in ${l}`).toBeTypeOf('string');
+  });
+
+  it('every rule is pending review and names a source', () => {
+    for (const r of [...personality, ...spouse, ...ageGap]) {
+      expect(r.reviewStatus).toBe('pending');
+      expect(r.source.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('the trait table covers all nine planets with known values and texts', () => {
+    const allowed = {
+      complexion: ['fair', 'medium', 'dark'],
+      build: ['slim', 'medium', 'full'],
+      height: ['short', 'medium', 'tall'],
+    };
+    for (const p of ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu']) {
+      const row = traits.planets[p as keyof typeof traits.planets];
+      for (const [dim, vals] of Object.entries(allowed)) {
+        const value = row[dim as keyof typeof allowed];
+        expect(vals).toContain(value);
+        for (const d of Object.values(LANGS)) expect(d[`pred.look.${dim}.${value}`]).toBeTypeOf('string');
+      }
+      for (const t of [...row.features, ...row.character])
+        for (const d of Object.values(LANGS)) expect(d[`pred.trait.${t}`], t).toBeTypeOf('string');
+    }
+  });
+
+  it('every age-gap value has a band for every grade, low ≤ high', () => {
+    for (const v of new Set(ageGap.map((r) => r.effect.ageGap)))
+      for (const g of ['strong', 'moderate', 'mild']) {
+        const [lo, hi] = bands.bands[v as keyof typeof bands.bands][g as 'strong'];
+        expect(lo).toBeLessThanOrEqual(hi);
+      }
+  });
+
+  it('spouse factors exist for all nine planets', () => {
+    expect(new Set(SPOUSE_RULES.map((r) => r.effect.planet)).size).toBe(9);
+  });
+});
+
+const CHENNAI: BirthInput = {
+  gender: 'female',
+  local: { year: 1990, month: 3, day: 14, hour: 6, minute: 35 },
+  place: { name: 'Chennai', latitude: 13.0878, longitude: 80.2785, timeZone: 'Asia/Kolkata' },
+};
+async function chennai(): Promise<Chart> {
+  return computeChart(CHENNAI, DEFAULT_SETTINGS, await getEphemeris());
+}
+
+describe('predictions on the Chennai chart (Meenam lagna, Moon in Kanni / Chithirai)', () => {
+  it('personality: lagna Meenam, Moon Kanni, star Chithirai, lagna lord Jupiter in the 4th (kendra)', async () => {
+    const p = computePredictions(await chennai()).personality;
+    const ids = p.dimensions.flatMap((d) => d.values.flatMap((v) => v.matches.map((m) => m.rule.id)));
+    expect(ids).toEqual(
+      expect.arrayContaining(['PERS-LAGNA-11', 'PERS-MOON-5', 'PERS-STAR-13', 'PERS-LORD1-kendra']),
+    );
+    expect(ids).not.toContain('PERS-LORD1-dusthana');
+  });
+
+  it('spouse: the Moon (in the 7th) and Mercury (7th lord) are among the influences', async () => {
+    const s = computePredictions(await chennai()).spouse;
+    const planets = s.factors.dimensions.find((d) => d.dimension === 'planet')!.values.map((v) => v.value);
+    expect(planets).toEqual(expect.arrayContaining(['Moon', 'Mercury', 'Jupiter']));
+    // Saturn in Dhanusu aspects Kanni (its 10th) → the age-gap rule for Saturn applies.
+    expect(s.ageGap.result?.values.find((v) => v.value === 'older')?.matches.map((m) => m.rule.id)).toContain(
+      'AGE-SATURN-7',
+    );
+    expect(s.ageGap.range[0]).toBeLessThanOrEqual(s.ageGap.range[1]);
+    for (const dim of ['complexion', 'build', 'height'])
+      expect(s.look.dimensions.map((d) => d.dimension)).toContain(dim);
+  });
+
+  it('marriage connections, hand-checked', async () => {
+    const c = marriageConnections(await chennai());
+    const kinds = (id: GrahaId) => (c[id] ?? []).map((x) => x.kind + (x.house ? x.house : ''));
+    expect(kinds('Moon')).toContain('house7');
+    expect(kinds('Mars')).toEqual(expect.arrayContaining(['owns2', 'house11']));
+    expect(kinds('Mercury')).toContain('lord7');
+    expect(kinds('Saturn')).toContain('owns11');
+    expect(kinds('Jupiter')).toContain('karaka');
+    expect(kinds('Sun')).toContain('navLagnaLord');
+  });
+
+  it('marriage windows: delays, ages 18–45, at most 3, in time order, transits inside the window', async () => {
+    const chart = await chennai();
+    const eph = await getEphemeris();
+    const m = computeMarriageTiming(chart, eph, computeDoshams(chart));
+    expect(m.delays).toEqual(expect.arrayContaining(['kalathra', 'saturn7']));
+    expect(m.delays).not.toContain('punarphoo');
+    expect(m.windows.length).toBeGreaterThan(0);
+    expect(m.windows.length).toBeLessThanOrEqual(3);
+    for (const w of m.windows) {
+      expect(w.startAge).toBeGreaterThanOrEqual(18 - 1e-9);
+      expect(w.endAge).toBeLessThanOrEqual(45 + 1e-9);
+      expect(w.dasaWhy.length && w.bhuktiWhy.length).toBeTruthy();
+      for (const span of [w.jupiter, w.double])
+        if (span) expect(span[0] >= w.startJdUt && span[1] <= w.endJdUt).toBe(true);
+    }
+    for (let i = 1; i < m.windows.length; i++)
+      expect(m.windows[i].startJdUt).toBeGreaterThan(m.windows[i - 1].startJdUt);
+  });
+});

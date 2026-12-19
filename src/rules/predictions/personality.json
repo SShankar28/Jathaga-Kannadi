@@ -1,0 +1,1085 @@
+[
+  {
+    "id": "PERS-LAGNA-0",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 0
+    },
+    "effect": {
+      "lagna": "rasi0",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.0"
+  },
+  {
+    "id": "PERS-LAGNA-1",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 1
+    },
+    "effect": {
+      "lagna": "rasi1",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.1"
+  },
+  {
+    "id": "PERS-LAGNA-2",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 2
+    },
+    "effect": {
+      "lagna": "rasi2",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.2"
+  },
+  {
+    "id": "PERS-LAGNA-3",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 3
+    },
+    "effect": {
+      "lagna": "rasi3",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.3"
+  },
+  {
+    "id": "PERS-LAGNA-4",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 4
+    },
+    "effect": {
+      "lagna": "rasi4",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.4"
+  },
+  {
+    "id": "PERS-LAGNA-5",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 5
+    },
+    "effect": {
+      "lagna": "rasi5",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.5"
+  },
+  {
+    "id": "PERS-LAGNA-6",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 6
+    },
+    "effect": {
+      "lagna": "rasi6",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.6"
+  },
+  {
+    "id": "PERS-LAGNA-7",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 7
+    },
+    "effect": {
+      "lagna": "rasi7",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.7"
+  },
+  {
+    "id": "PERS-LAGNA-8",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 8
+    },
+    "effect": {
+      "lagna": "rasi8",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.8"
+  },
+  {
+    "id": "PERS-LAGNA-9",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 9
+    },
+    "effect": {
+      "lagna": "rasi9",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.9"
+  },
+  {
+    "id": "PERS-LAGNA-10",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 10
+    },
+    "effect": {
+      "lagna": "rasi10",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.10"
+  },
+  {
+    "id": "PERS-LAGNA-11",
+    "topic": "personality",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": 11
+    },
+    "effect": {
+      "lagna": "rasi11",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.11"
+  },
+  {
+    "id": "PERS-MOON-0",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 0
+    },
+    "effect": {
+      "mind": "rasi0",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.0"
+  },
+  {
+    "id": "PERS-MOON-1",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 1
+    },
+    "effect": {
+      "mind": "rasi1",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.1"
+  },
+  {
+    "id": "PERS-MOON-2",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 2
+    },
+    "effect": {
+      "mind": "rasi2",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.2"
+  },
+  {
+    "id": "PERS-MOON-3",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 3
+    },
+    "effect": {
+      "mind": "rasi3",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.3"
+  },
+  {
+    "id": "PERS-MOON-4",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 4
+    },
+    "effect": {
+      "mind": "rasi4",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.4"
+  },
+  {
+    "id": "PERS-MOON-5",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 5
+    },
+    "effect": {
+      "mind": "rasi5",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.5"
+  },
+  {
+    "id": "PERS-MOON-6",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 6
+    },
+    "effect": {
+      "mind": "rasi6",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.6"
+  },
+  {
+    "id": "PERS-MOON-7",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 7
+    },
+    "effect": {
+      "mind": "rasi7",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.7"
+  },
+  {
+    "id": "PERS-MOON-8",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 8
+    },
+    "effect": {
+      "mind": "rasi8",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.8"
+  },
+  {
+    "id": "PERS-MOON-9",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 9
+    },
+    "effect": {
+      "mind": "rasi9",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.9"
+  },
+  {
+    "id": "PERS-MOON-10",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 10
+    },
+    "effect": {
+      "mind": "rasi10",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.10"
+  },
+  {
+    "id": "PERS-MOON-11",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inRasi": 11
+    },
+    "effect": {
+      "mind": "rasi11",
+      "weight": 3
+    },
+    "source": "Phaladeepika / Saravali – qualities of the rasis (verify) – read for the mind (Moon)",
+    "reviewStatus": "pending",
+    "textKey": "pred.rasiNature.11"
+  },
+  {
+    "id": "PERS-STAR-0",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 0
+    },
+    "effect": {
+      "star": "nak0",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.0"
+  },
+  {
+    "id": "PERS-STAR-1",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 1
+    },
+    "effect": {
+      "star": "nak1",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.1"
+  },
+  {
+    "id": "PERS-STAR-2",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 2
+    },
+    "effect": {
+      "star": "nak2",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.2"
+  },
+  {
+    "id": "PERS-STAR-3",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 3
+    },
+    "effect": {
+      "star": "nak3",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.3"
+  },
+  {
+    "id": "PERS-STAR-4",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 4
+    },
+    "effect": {
+      "star": "nak4",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.4"
+  },
+  {
+    "id": "PERS-STAR-5",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 5
+    },
+    "effect": {
+      "star": "nak5",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.5"
+  },
+  {
+    "id": "PERS-STAR-6",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 6
+    },
+    "effect": {
+      "star": "nak6",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.6"
+  },
+  {
+    "id": "PERS-STAR-7",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 7
+    },
+    "effect": {
+      "star": "nak7",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.7"
+  },
+  {
+    "id": "PERS-STAR-8",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 8
+    },
+    "effect": {
+      "star": "nak8",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.8"
+  },
+  {
+    "id": "PERS-STAR-9",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 9
+    },
+    "effect": {
+      "star": "nak9",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.9"
+  },
+  {
+    "id": "PERS-STAR-10",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 10
+    },
+    "effect": {
+      "star": "nak10",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.10"
+  },
+  {
+    "id": "PERS-STAR-11",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 11
+    },
+    "effect": {
+      "star": "nak11",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.11"
+  },
+  {
+    "id": "PERS-STAR-12",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 12
+    },
+    "effect": {
+      "star": "nak12",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.12"
+  },
+  {
+    "id": "PERS-STAR-13",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 13
+    },
+    "effect": {
+      "star": "nak13",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.13"
+  },
+  {
+    "id": "PERS-STAR-14",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 14
+    },
+    "effect": {
+      "star": "nak14",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.14"
+  },
+  {
+    "id": "PERS-STAR-15",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 15
+    },
+    "effect": {
+      "star": "nak15",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.15"
+  },
+  {
+    "id": "PERS-STAR-16",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 16
+    },
+    "effect": {
+      "star": "nak16",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.16"
+  },
+  {
+    "id": "PERS-STAR-17",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 17
+    },
+    "effect": {
+      "star": "nak17",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.17"
+  },
+  {
+    "id": "PERS-STAR-18",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 18
+    },
+    "effect": {
+      "star": "nak18",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.18"
+  },
+  {
+    "id": "PERS-STAR-19",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 19
+    },
+    "effect": {
+      "star": "nak19",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.19"
+  },
+  {
+    "id": "PERS-STAR-20",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 20
+    },
+    "effect": {
+      "star": "nak20",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.20"
+  },
+  {
+    "id": "PERS-STAR-21",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 21
+    },
+    "effect": {
+      "star": "nak21",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.21"
+  },
+  {
+    "id": "PERS-STAR-22",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 22
+    },
+    "effect": {
+      "star": "nak22",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.22"
+  },
+  {
+    "id": "PERS-STAR-23",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 23
+    },
+    "effect": {
+      "star": "nak23",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.23"
+  },
+  {
+    "id": "PERS-STAR-24",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 24
+    },
+    "effect": {
+      "star": "nak24",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.24"
+  },
+  {
+    "id": "PERS-STAR-25",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 25
+    },
+    "effect": {
+      "star": "nak25",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.25"
+  },
+  {
+    "id": "PERS-STAR-26",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "nakshatra": 26
+    },
+    "effect": {
+      "star": "nak26",
+      "weight": 2
+    },
+    "source": "Varahamihira, Brihat Samhita ch. 100 (Nakshatra Jataka) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.starNature.26"
+  },
+  {
+    "id": "PERS-IN1-Sun",
+    "topic": "personality",
+    "when": {
+      "planet": "Sun",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Sun",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Sun"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Sun"
+  },
+  {
+    "id": "PERS-ASP1-Sun",
+    "topic": "personality",
+    "when": {
+      "planet": "Sun",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Sun",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Sun"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Sun"
+  },
+  {
+    "id": "PERS-IN1-Moon",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Moon",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Moon"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Moon"
+  },
+  {
+    "id": "PERS-ASP1-Moon",
+    "topic": "personality",
+    "when": {
+      "planet": "Moon",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Moon",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Moon"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Moon"
+  },
+  {
+    "id": "PERS-IN1-Mars",
+    "topic": "personality",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Mars",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mars"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Mars"
+  },
+  {
+    "id": "PERS-ASP1-Mars",
+    "topic": "personality",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Mars",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mars"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Mars"
+  },
+  {
+    "id": "PERS-IN1-Mercury",
+    "topic": "personality",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Mercury",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Mercury"
+  },
+  {
+    "id": "PERS-ASP1-Mercury",
+    "topic": "personality",
+    "when": {
+      "planet": "Mercury",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Mercury",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Mercury"
+  },
+  {
+    "id": "PERS-IN1-Jupiter",
+    "topic": "personality",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Jupiter",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Jupiter"
+  },
+  {
+    "id": "PERS-ASP1-Jupiter",
+    "topic": "personality",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Jupiter",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Jupiter"
+  },
+  {
+    "id": "PERS-IN1-Venus",
+    "topic": "personality",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Venus",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Venus"
+  },
+  {
+    "id": "PERS-ASP1-Venus",
+    "topic": "personality",
+    "when": {
+      "planet": "Venus",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Venus",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Venus"
+  },
+  {
+    "id": "PERS-IN1-Saturn",
+    "topic": "personality",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Saturn",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Saturn"],
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Saturn"
+  },
+  {
+    "id": "PERS-ASP1-Saturn",
+    "topic": "personality",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planets": "Saturn",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Saturn"],
+    "source": "BPHS – aspects on the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Saturn"
+  },
+  {
+    "id": "PERS-IN1-Rahu",
+    "topic": "personality",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Rahu",
+      "weight": 3
+    },
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Rahu"
+  },
+  {
+    "id": "PERS-IN1-Ketu",
+    "topic": "personality",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 1
+    },
+    "effect": {
+      "planets": "Ketu",
+      "weight": 3
+    },
+    "source": "BPHS / Phaladeepika ch. 8 – planets in the lagna (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.planetInLagna.Ketu"
+  },
+  {
+    "id": "PERS-LORD1-kendra",
+    "topic": "personality",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [1, 4, 7, 10]
+    },
+    "effect": {
+      "lagnaLord": "kendra",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:lordOf:1", "combust:lordOf:1"],
+    "source": "BPHS – lagna lord in houses (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.lagnaLord.kendra"
+  },
+  {
+    "id": "PERS-LORD1-trikona",
+    "topic": "personality",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [5, 9]
+    },
+    "effect": {
+      "lagnaLord": "trikona",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:lordOf:1", "combust:lordOf:1"],
+    "source": "BPHS – lagna lord in houses (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.lagnaLord.trikona"
+  },
+  {
+    "id": "PERS-LORD1-dusthana",
+    "topic": "personality",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [6, 8, 12]
+    },
+    "effect": {
+      "lagnaLord": "dusthana",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:lordOf:1", "combust:lordOf:1"],
+    "source": "BPHS – lagna lord in houses (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.lagnaLord.dusthana"
+  },
+  {
+    "id": "PERS-LORD1-other",
+    "topic": "personality",
+    "when": {
+      "planet": "lordOf:1",
+      "inHouse": [2, 3, 11]
+    },
+    "effect": {
+      "lagnaLord": "other",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:lordOf:1", "combust:lordOf:1"],
+    "source": "BPHS – lagna lord in houses (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.lagnaLord.other"
+  }
+]

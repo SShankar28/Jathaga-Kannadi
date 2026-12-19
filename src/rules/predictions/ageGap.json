@@ -1,0 +1,194 @@
+[
+  {
+    "id": "AGE-SATURN-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Saturn",
+          "inHouse": 7
+        },
+        {
+          "planet": "Saturn",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Saturn",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": [9, 10]
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "older",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Saturn"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Saturn"
+  },
+  {
+    "id": "AGE-SUN-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Sun",
+          "inHouse": 7
+        },
+        {
+          "planet": "Sun",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Sun",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": 4
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "older",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Sun"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Sun"
+  },
+  {
+    "id": "AGE-MERCURY-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Mercury",
+          "inHouse": 7
+        },
+        {
+          "planet": "Mercury",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Mercury",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": [2, 5]
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "younger",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Mercury"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Mercury"
+  },
+  {
+    "id": "AGE-MOON-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Moon",
+          "inHouse": 7
+        },
+        {
+          "planet": "Moon",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Moon",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": 3
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "younger",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Moon"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Moon"
+  },
+  {
+    "id": "AGE-VENUS-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Venus",
+          "inHouse": 7
+        },
+        {
+          "planet": "Venus",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Venus",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": [1, 6]
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "similar",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Venus"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Venus"
+  },
+  {
+    "id": "AGE-JUPITER-7",
+    "topic": "spouse.ageGap",
+    "when": {
+      "any": [
+        {
+          "planet": "Jupiter",
+          "inHouse": 7
+        },
+        {
+          "planet": "Jupiter",
+          "aspectsHouse": 7
+        },
+        {
+          "planet": "Jupiter",
+          "conjunct": "lordOf:7"
+        },
+        {
+          "house": 7,
+          "rasi": [8, 11]
+        }
+      ]
+    },
+    "effect": {
+      "ageGap": "moderate",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Jupiter"],
+    "source": "Build spec §7.5; Phaladeepika – 7th house chapter (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.age.Jupiter"
+  }
+]

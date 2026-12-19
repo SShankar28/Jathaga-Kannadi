@@ -1,0 +1,1197 @@
+[
+  {
+    "id": "SP-IN7-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Sun",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Sun",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": 4
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Sun",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Sun",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Sun",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Sun",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Sun",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Sun",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Sun", "combust:Sun"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Moon",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Moon",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": 3
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Moon",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Moon",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Moon",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Moon",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Moon",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Moon",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": [0, 7]
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mars",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mars",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Mars",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Mars",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Mars",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mercury",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": [2, 5]
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mercury",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mercury",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Mercury",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Mercury",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Mercury",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": [8, 11]
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Jupiter",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Jupiter",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Jupiter",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Jupiter",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Venus",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": [1, 6]
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Venus",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Venus",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKF-Venus",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Venus",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-LORD7-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "house": 7,
+      "rasi": [9, 10]
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.lord7"
+  },
+  {
+    "id": "SP-WITH7L-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Saturn",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-DK-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Saturn",
+      "darakaraka": true
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "Jaimini Sutras – Darakaraka (7-karaka scheme) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.darakaraka"
+  },
+  {
+    "id": "SP-NAV7-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 2
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Saturn",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Saturn",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Saturn",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 3
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Rahu",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 1.5
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-WITH7L-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Rahu",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 1.5
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-NAV7-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 2
+    },
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Rahu",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 1
+    },
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Rahu",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Rahu",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 1
+    },
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-IN7-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 7
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 3
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.in7"
+  },
+  {
+    "id": "SP-ASP7-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Ketu",
+      "aspectsHouse": 7
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 1.5
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.aspects7"
+  },
+  {
+    "id": "SP-WITH7L-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Ketu",
+      "conjunct": "lordOf:7"
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 1.5
+    },
+    "source": "BPHS ch. 18 (7th house) / Phaladeepika – the spouse from the 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.with7l"
+  },
+  {
+    "id": "SP-NAV7-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 7,
+      "from": "navamsa"
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 2
+    },
+    "source": "BPHS – the navamsa 7th house (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.nav7"
+  },
+  {
+    "id": "SP-WITHKM-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "male"
+        },
+        {
+          "planet": "Ketu",
+          "conjunct": "Venus"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 1
+    },
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-WITHKF-Ketu",
+    "topic": "spouse.factor",
+    "when": {
+      "all": [
+        {
+          "gender": "female"
+        },
+        {
+          "planet": "Ketu",
+          "conjunct": "Jupiter"
+        }
+      ]
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 1
+    },
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.withKaraka"
+  },
+  {
+    "id": "SP-KARAKA-M",
+    "topic": "spouse.factor",
+    "when": {
+      "gender": "male"
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "Spouse karaka Venus for male charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.karaka"
+  },
+  {
+    "id": "SP-KARAKA-F",
+    "topic": "spouse.factor",
+    "when": {
+      "gender": "female"
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 1
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "Spouse karaka Jupiter for female charts (build spec decision 7) (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.spouse.factor.karaka"
+  }
+]
