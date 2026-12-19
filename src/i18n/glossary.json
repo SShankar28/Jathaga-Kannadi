@@ -276,7 +276,32 @@
     "porutham.rasiAthipathi",
     "porutham.vasiyam",
     "porutham.rajju",
-    "porutham.vedhai"
+    "porutham.vedhai",
+    "dosham.sevvai",
+    "dosham.rahuKetu",
+    "dosham.kalaSarpa",
+    "dosham.nakshatra",
+    "dosham.gandanta",
+    "dosham.pitru",
+    "dosham.grahana",
+    "dosham.guruChandala",
+    "dosham.brahmahathi",
+    "dosham.sani",
+    "kalaSarpa.anantha",
+    "kalaSarpa.kulika",
+    "kalaSarpa.vasuki",
+    "kalaSarpa.shankhapala",
+    "kalaSarpa.padma",
+    "kalaSarpa.mahapadma",
+    "kalaSarpa.takshaka",
+    "kalaSarpa.karkotaka",
+    "kalaSarpa.shankachuda",
+    "kalaSarpa.ghataka",
+    "kalaSarpa.vishdhara",
+    "kalaSarpa.sheshanaga",
+    "gandanta.kadagamSimmam",
+    "gandanta.viruchigamDhanusu",
+    "gandanta.meenamMesham"
   ],
   "terms": {
     "planet.Sun": {
@@ -1658,6 +1683,131 @@
       "en": "Vedhai",
       "ta": "வேதைப் பொருத்தம்",
       "tanglish": "Vedhai porutham"
+    },
+    "dosham.sevvai": {
+      "en": "Sevvai (Chevvai) dosham",
+      "ta": "செவ்வாய் தோஷம்",
+      "tanglish": "Sevvaai dhosham"
+    },
+    "dosham.rahuKetu": {
+      "en": "Rahu-Ketu (Sarpa) dosham",
+      "ta": "ராகு-கேது (சர்ப்ப) தோஷம்",
+      "tanglish": "Raagu-Kedhu (Sarppa) dhosham"
+    },
+    "dosham.kalaSarpa": {
+      "en": "Kala Sarpa",
+      "ta": "கால சர்ப்ப தோஷம்",
+      "tanglish": "Kaala Sarppa dhosham"
+    },
+    "dosham.nakshatra": {
+      "en": "Moolam / Ayilyam / Kettai star dosham",
+      "ta": "மூலம் / ஆயில்யம் / கேட்டை நட்சத்திர தோஷம்",
+      "tanglish": "Moolam / Aayilyam / Kettai natchaththira dhosham"
+    },
+    "dosham.gandanta": {
+      "en": "Gandanta (Gandamoola)",
+      "ta": "கண்டாந்த தோஷம்",
+      "tanglish": "Gandaandha dhosham"
+    },
+    "dosham.pitru": {
+      "en": "Pitru dosham",
+      "ta": "பித்ரு தோஷம்",
+      "tanglish": "Pithru dhosham"
+    },
+    "dosham.grahana": {
+      "en": "Grahana dosham",
+      "ta": "கிரகண தோஷம்",
+      "tanglish": "Kiragana dhosham"
+    },
+    "dosham.guruChandala": {
+      "en": "Guru Chandala",
+      "ta": "குரு சண்டாள தோஷம்",
+      "tanglish": "Guru Chandaala dhosham"
+    },
+    "dosham.brahmahathi": {
+      "en": "Brahmahathi dosham",
+      "ta": "பிரம்மஹத்தி தோஷம்",
+      "tanglish": "Birammahaththi dhosham"
+    },
+    "dosham.sani": {
+      "en": "Sani dosham",
+      "ta": "சனி தோஷம்",
+      "tanglish": "Sani dhosham"
+    },
+    "kalaSarpa.anantha": {
+      "en": "Anantha",
+      "ta": "அனந்த",
+      "tanglish": "Anandha"
+    },
+    "kalaSarpa.kulika": {
+      "en": "Kulika",
+      "ta": "குளிக",
+      "tanglish": "Kuliga"
+    },
+    "kalaSarpa.vasuki": {
+      "en": "Vasuki",
+      "ta": "வாசுகி",
+      "tanglish": "Vaasugi"
+    },
+    "kalaSarpa.shankhapala": {
+      "en": "Shankhapala",
+      "ta": "சங்கபால",
+      "tanglish": "Sangapaala"
+    },
+    "kalaSarpa.padma": {
+      "en": "Padma",
+      "ta": "பத்ம",
+      "tanglish": "Padhma"
+    },
+    "kalaSarpa.mahapadma": {
+      "en": "Mahapadma",
+      "ta": "மகாபத்ம",
+      "tanglish": "Magaapadhma"
+    },
+    "kalaSarpa.takshaka": {
+      "en": "Takshaka",
+      "ta": "தட்சக",
+      "tanglish": "Thatchaga"
+    },
+    "kalaSarpa.karkotaka": {
+      "en": "Karkotaka",
+      "ta": "கார்க்கோடக",
+      "tanglish": "Kaarkkodaga"
+    },
+    "kalaSarpa.shankachuda": {
+      "en": "Shankachuda",
+      "ta": "சங்கசூட",
+      "tanglish": "Sangachooda"
+    },
+    "kalaSarpa.ghataka": {
+      "en": "Ghataka",
+      "ta": "காதக",
+      "tanglish": "Kaadhaga"
+    },
+    "kalaSarpa.vishdhara": {
+      "en": "Vishdhara",
+      "ta": "விஷதர",
+      "tanglish": "Vishadhara"
+    },
+    "kalaSarpa.sheshanaga": {
+      "en": "Sheshanaga",
+      "ta": "சேஷநாக",
+      "tanglish": "Seshanaaga"
+    },
+    "gandanta.kadagamSimmam": {
+      "en": "Kadagam–Simmam",
+      "ta": "கடகம்–சிம்மம்",
+      "tanglish": "Kadagam–Simmam"
+    },
+    "gandanta.viruchigamDhanusu": {
+      "en": "Viruchigam–Dhanusu",
+      "ta": "விருச்சிகம்–தனுசு",
+      "tanglish": "Viruchigam–Dhanusu"
+    },
+    "gandanta.meenamMesham": {
+      "en": "Meenam–Mesham",
+      "ta": "மீனம்–மேஷம்",
+      "tanglish": "Meenam–Mesham"
     }
   }
 }

@@ -46,3 +46,13 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Verdict bands (P8)
 - [ ] Go through `docs/PORUTHAM_SHEET.md` / `docs/porutham-27x27.csv` and mark any pair you disagree with
 - [ ] 10 real couples already matched by an astrologer, compared with the app
+
+## Doshams (Phase 2) – astrologer
+
+- [ ] `src/rules/doshams/sevvai.json` – houses, references, each cancellation and whether it is enabled (S1)
+- [ ] `rahuKetu.json` – houses; supply a cancellation list (S2)
+- [ ] `kalaSarpa.json` – type names by Rahu's house, one-planet-outside rule (S3)
+- [ ] `nakshatraDosham.json` – which padas apply for Moolam, Ayilyam, Kettai; whether it applies to men (S4)
+- [ ] `gandanta.json` – zone width (S5)
+- [ ] `pitru.json` – narrow the definition (currently broad) (S6)
+- [ ] `grahana.json`, `guruChandala.json`, `brahmahathi.json`, `sani.json` (S7–S10)

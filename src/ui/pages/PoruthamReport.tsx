@@ -7,7 +7,9 @@ import { useMemo } from 'react';
 import { computeChart } from '../../engine/chart';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, Settings } from '../../engine/types';
+import { computeDoshams, hasSevvai, type DoshamResult } from '../../rules/doshams/detect';
 import { scorePorutham, type PoruthamResult } from '../../rules/porutham/scoring';
+import { DoshamList } from '../components/DoshamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { SettingsUsed } from '../components/SettingsUsed';
 import { formatLocalInput } from '../format';
@@ -24,7 +26,15 @@ interface Props {
   onStartAgain: () => void;
 }
 
-type Computed = { bride: Chart; groom: Chart; result: PoruthamResult } | { error: string };
+type Computed =
+  | {
+      bride: Chart;
+      groom: Chart;
+      result: PoruthamResult;
+      brideDoshams: DoshamResult[];
+      groomDoshams: DoshamResult[];
+    }
+  | { error: string };
 
 function moonOf(chart: Chart) {
   const moon = chart.planets.find((p) => p.id === 'Moon')!;
@@ -45,7 +55,13 @@ export function PoruthamReport({
     try {
       const b = computeChart(bride, settings, eph);
       const g = computeChart(groom, settings, eph);
-      return { bride: b, groom: g, result: scorePorutham(moonOf(b), moonOf(g)) };
+      return {
+        bride: b,
+        groom: g,
+        result: scorePorutham(moonOf(b), moonOf(g)),
+        brideDoshams: computeDoshams(b),
+        groomDoshams: computeDoshams(g),
+      };
     } catch (e) {
       return { error: e instanceof Error && e.message.includes('.') ? e.message : 'error.calculation' };
     }
@@ -131,7 +147,21 @@ export function PoruthamReport({
         <p className="note">{t('porutham.tablesPending')}</p>
       </section>
 
-      <p className="note">{t('porutham.doshamsSoon')}</p>
+      <section className="card" aria-labelledby="both-doshams-h">
+        <h3 id="both-doshams-h">{t('porutham.doshamsTitle')}</h3>
+        <p className="note">{t('dosham.intro')}</p>
+        <SevvaiNote bride={computed.brideDoshams} groom={computed.groomDoshams} />
+        <div className="porutham-people">
+          <div>
+            <h4>{t('porutham.bride')}</h4>
+            <DoshamList results={computed.brideDoshams} idPrefix="bride" />
+          </div>
+          <div>
+            <h4>{t('porutham.groom')}</h4>
+            <DoshamList results={computed.groomDoshams} idPrefix="groom" />
+          </div>
+        </div>
+      </section>
 
       <details className="card">
         <summary>{t('settings.title')}</summary>
@@ -183,4 +213,13 @@ function PersonCard({ roleKey, chart }: { roleKey: string; chart: Chart }) {
       </dl>
     </section>
   );
+}
+
+function SevvaiNote({ bride, groom }: { bride: DoshamResult[]; groom: DoshamResult[] }) {
+  const { t } = useI18n();
+  const b = hasSevvai(bride);
+  const g = hasSevvai(groom);
+  if (b && g) return <p className="warning soft">{t('porutham.sevvaiBoth')}</p>;
+  if (b || g) return <p className="warning soft">{t('porutham.sevvaiOne')}</p>;
+  return null;
 }

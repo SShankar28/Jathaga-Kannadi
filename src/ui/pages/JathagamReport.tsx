@@ -8,7 +8,9 @@ import { computeChart } from '../../engine/chart';
 import { runningPeriods } from '../../engine/dasa/vimshottari';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, PlanetId, Settings } from '../../engine/types';
+import { computeDoshams } from '../../rules/doshams/detect';
 import { DasaTable } from '../components/DasaTable';
+import { DoshamList } from '../components/DoshamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
 import { PlanetTable } from '../components/PlanetTable';
@@ -25,7 +27,7 @@ const TABS: { id: Tab; phase?: number }[] = [
   { id: 'panchangam' },
   { id: 'planets' },
   { id: 'dasa' },
-  { id: 'doshams', phase: 2 },
+  { id: 'doshams' },
   { id: 'predictions', phase: 3 },
   { id: 'kp', phase: 3 },
   { id: 'gochara', phase: 4 },
@@ -167,6 +169,13 @@ export function JathagamReport({
           </>
         )}
         {tab === 'dasa' && <DasaTable chart={chart} nowJd={nowJd} />}
+        {tab === 'doshams' && (
+          <>
+            <p className="note">{t('dosham.intro')}</p>
+            <DoshamList results={computeDoshams(chart)} idPrefix="native" />
+            <p className="note">{t('dosham.yogamsSoon')}</p>
+          </>
+        )}
         {TABS.find((x) => x.id === tab)?.phase && (
           <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === tab)!.phase! })}</p>
         )}
