@@ -1,0 +1,1471 @@
+{
+  "_about": "Fixed spelling of every astrology term in the three languages. The UI looks keys up here when a language file has no entry.",
+  "_review": [
+    "planet.Sun",
+    "planetShort.Sun",
+    "planet.Moon",
+    "planetShort.Moon",
+    "planet.Mars",
+    "planetShort.Mars",
+    "planet.Mercury",
+    "planetShort.Mercury",
+    "planet.Jupiter",
+    "planetShort.Jupiter",
+    "planet.Venus",
+    "planetShort.Venus",
+    "planet.Saturn",
+    "planetShort.Saturn",
+    "planet.Rahu",
+    "planetShort.Rahu",
+    "planet.Ketu",
+    "planetShort.Ketu",
+    "planet.Uranus",
+    "planetShort.Uranus",
+    "planet.Neptune",
+    "planetShort.Neptune",
+    "planet.Pluto",
+    "planetShort.Pluto",
+    "rasi.0",
+    "rasiShort.0",
+    "rasi.1",
+    "rasiShort.1",
+    "rasi.2",
+    "rasiShort.2",
+    "rasi.3",
+    "rasiShort.3",
+    "rasi.4",
+    "rasiShort.4",
+    "rasi.5",
+    "rasiShort.5",
+    "rasi.6",
+    "rasiShort.6",
+    "rasi.7",
+    "rasiShort.7",
+    "rasi.8",
+    "rasiShort.8",
+    "rasi.9",
+    "rasiShort.9",
+    "rasi.10",
+    "rasiShort.10",
+    "rasi.11",
+    "rasiShort.11",
+    "nakshatra.0",
+    "nakshatra.1",
+    "nakshatra.2",
+    "nakshatra.3",
+    "nakshatra.4",
+    "nakshatra.5",
+    "nakshatra.6",
+    "nakshatra.7",
+    "nakshatra.8",
+    "nakshatra.9",
+    "nakshatra.10",
+    "nakshatra.11",
+    "nakshatra.12",
+    "nakshatra.13",
+    "nakshatra.14",
+    "nakshatra.15",
+    "nakshatra.16",
+    "nakshatra.17",
+    "nakshatra.18",
+    "nakshatra.19",
+    "nakshatra.20",
+    "nakshatra.21",
+    "nakshatra.22",
+    "nakshatra.23",
+    "nakshatra.24",
+    "nakshatra.25",
+    "nakshatra.26",
+    "thithi.0",
+    "thithi.1",
+    "thithi.2",
+    "thithi.3",
+    "thithi.4",
+    "thithi.5",
+    "thithi.6",
+    "thithi.7",
+    "thithi.8",
+    "thithi.9",
+    "thithi.10",
+    "thithi.11",
+    "thithi.12",
+    "thithi.13",
+    "thithi.14",
+    "thithi.15",
+    "paksham.valarpirai",
+    "paksham.theipirai",
+    "yogam.0",
+    "yogam.1",
+    "yogam.2",
+    "yogam.3",
+    "yogam.4",
+    "yogam.5",
+    "yogam.6",
+    "yogam.7",
+    "yogam.8",
+    "yogam.9",
+    "yogam.10",
+    "yogam.11",
+    "yogam.12",
+    "yogam.13",
+    "yogam.14",
+    "yogam.15",
+    "yogam.16",
+    "yogam.17",
+    "yogam.18",
+    "yogam.19",
+    "yogam.20",
+    "yogam.21",
+    "yogam.22",
+    "yogam.23",
+    "yogam.24",
+    "yogam.25",
+    "yogam.26",
+    "karanam.0",
+    "karanam.1",
+    "karanam.2",
+    "karanam.3",
+    "karanam.4",
+    "karanam.5",
+    "karanam.6",
+    "karanam.7",
+    "karanam.8",
+    "karanam.9",
+    "karanam.10",
+    "weekday.0",
+    "weekday.1",
+    "weekday.2",
+    "weekday.3",
+    "weekday.4",
+    "weekday.5",
+    "weekday.6",
+    "tamilMonth.0",
+    "tamilMonth.1",
+    "tamilMonth.2",
+    "tamilMonth.3",
+    "tamilMonth.4",
+    "tamilMonth.5",
+    "tamilMonth.6",
+    "tamilMonth.7",
+    "tamilMonth.8",
+    "tamilMonth.9",
+    "tamilMonth.10",
+    "tamilMonth.11",
+    "civilMonth.1",
+    "civilMonth.2",
+    "civilMonth.3",
+    "civilMonth.4",
+    "civilMonth.5",
+    "civilMonth.6",
+    "civilMonth.7",
+    "civilMonth.8",
+    "civilMonth.9",
+    "civilMonth.10",
+    "civilMonth.11",
+    "civilMonth.12",
+    "tamilYear.0",
+    "tamilYear.1",
+    "tamilYear.2",
+    "tamilYear.3",
+    "tamilYear.4",
+    "tamilYear.5",
+    "tamilYear.6",
+    "tamilYear.7",
+    "tamilYear.8",
+    "tamilYear.9",
+    "tamilYear.10",
+    "tamilYear.11",
+    "tamilYear.12",
+    "tamilYear.13",
+    "tamilYear.14",
+    "tamilYear.15",
+    "tamilYear.16",
+    "tamilYear.17",
+    "tamilYear.18",
+    "tamilYear.19",
+    "tamilYear.20",
+    "tamilYear.21",
+    "tamilYear.22",
+    "tamilYear.23",
+    "tamilYear.24",
+    "tamilYear.25",
+    "tamilYear.26",
+    "tamilYear.27",
+    "tamilYear.28",
+    "tamilYear.29",
+    "tamilYear.30",
+    "tamilYear.31",
+    "tamilYear.32",
+    "tamilYear.33",
+    "tamilYear.34",
+    "tamilYear.35",
+    "tamilYear.36",
+    "tamilYear.37",
+    "tamilYear.38",
+    "tamilYear.39",
+    "tamilYear.40",
+    "tamilYear.41",
+    "tamilYear.42",
+    "tamilYear.43",
+    "tamilYear.44",
+    "tamilYear.45",
+    "tamilYear.46",
+    "tamilYear.47",
+    "tamilYear.48",
+    "tamilYear.49",
+    "tamilYear.50",
+    "tamilYear.51",
+    "tamilYear.52",
+    "tamilYear.53",
+    "tamilYear.54",
+    "tamilYear.55",
+    "tamilYear.56",
+    "tamilYear.57",
+    "tamilYear.58",
+    "tamilYear.59",
+    "ayanam.uttarayanam",
+    "ayanam.dakshinayanam",
+    "ruthu.0",
+    "ruthu.1",
+    "ruthu.2",
+    "ruthu.3",
+    "ruthu.4",
+    "ruthu.5",
+    "dignity.exalted",
+    "dignity.debilitated",
+    "dignity.moolatrikona",
+    "dignity.ownSign",
+    "dignity.friend",
+    "dignity.neutral",
+    "dignity.enemy",
+    "dignity.none",
+    "ayanamsa.lahiri",
+    "ayanamsa.trueChitrapaksha",
+    "ayanamsa.krishnamurti",
+    "ayanamsa.raman",
+    "ayanamsa.yukteshwar",
+    "term.lagnam"
+  ],
+  "terms": {
+    "planet.Sun": {
+      "en": "Sun",
+      "ta": "சூரியன்",
+      "tanglish": "Sooriyan"
+    },
+    "planetShort.Sun": {
+      "en": "Su",
+      "ta": "சூ",
+      "tanglish": "Soo"
+    },
+    "planet.Moon": {
+      "en": "Moon",
+      "ta": "சந்திரன்",
+      "tanglish": "Chandhiran"
+    },
+    "planetShort.Moon": {
+      "en": "Mo",
+      "ta": "சந்",
+      "tanglish": "Cha"
+    },
+    "planet.Mars": {
+      "en": "Mars",
+      "ta": "செவ்வாய்",
+      "tanglish": "Sevvaai"
+    },
+    "planetShort.Mars": {
+      "en": "Ma",
+      "ta": "செ",
+      "tanglish": "Se"
+    },
+    "planet.Mercury": {
+      "en": "Mercury",
+      "ta": "புதன்",
+      "tanglish": "Budhan"
+    },
+    "planetShort.Mercury": {
+      "en": "Me",
+      "ta": "பு",
+      "tanglish": "Bu"
+    },
+    "planet.Jupiter": {
+      "en": "Jupiter",
+      "ta": "குரு",
+      "tanglish": "Guru"
+    },
+    "planetShort.Jupiter": {
+      "en": "Ju",
+      "ta": "கு",
+      "tanglish": "Gu"
+    },
+    "planet.Venus": {
+      "en": "Venus",
+      "ta": "சுக்கிரன்",
+      "tanglish": "Sukkiran"
+    },
+    "planetShort.Venus": {
+      "en": "Ve",
+      "ta": "சு",
+      "tanglish": "Su"
+    },
+    "planet.Saturn": {
+      "en": "Saturn",
+      "ta": "சனி",
+      "tanglish": "Sani"
+    },
+    "planetShort.Saturn": {
+      "en": "Sa",
+      "ta": "ச",
+      "tanglish": "Sa"
+    },
+    "planet.Rahu": {
+      "en": "Rahu",
+      "ta": "ராகு",
+      "tanglish": "Raagu"
+    },
+    "planetShort.Rahu": {
+      "en": "Ra",
+      "ta": "ரா",
+      "tanglish": "Raa"
+    },
+    "planet.Ketu": {
+      "en": "Ketu",
+      "ta": "கேது",
+      "tanglish": "Kedhu"
+    },
+    "planetShort.Ketu": {
+      "en": "Ke",
+      "ta": "கே",
+      "tanglish": "Ke"
+    },
+    "planet.Uranus": {
+      "en": "Uranus",
+      "ta": "யுரேனஸ்",
+      "tanglish": "Uranus"
+    },
+    "planetShort.Uranus": {
+      "en": "Ur",
+      "ta": "யு",
+      "tanglish": "Ur"
+    },
+    "planet.Neptune": {
+      "en": "Neptune",
+      "ta": "நெப்டியூன்",
+      "tanglish": "Neptune"
+    },
+    "planetShort.Neptune": {
+      "en": "Ne",
+      "ta": "நெ",
+      "tanglish": "Ne"
+    },
+    "planet.Pluto": {
+      "en": "Pluto",
+      "ta": "புளூட்டோ",
+      "tanglish": "Pluto"
+    },
+    "planetShort.Pluto": {
+      "en": "Pl",
+      "ta": "புளூ",
+      "tanglish": "Pl"
+    },
+    "rasi.0": {
+      "en": "Mesham (Aries)",
+      "ta": "மேஷம்",
+      "tanglish": "Mesham"
+    },
+    "rasiShort.0": {
+      "en": "Mesham",
+      "ta": "மேஷம்",
+      "tanglish": "Mesham"
+    },
+    "rasi.1": {
+      "en": "Rishabam (Taurus)",
+      "ta": "ரிஷபம்",
+      "tanglish": "Rishabam"
+    },
+    "rasiShort.1": {
+      "en": "Rishabam",
+      "ta": "ரிஷபம்",
+      "tanglish": "Rishabam"
+    },
+    "rasi.2": {
+      "en": "Mithunam (Gemini)",
+      "ta": "மிதுனம்",
+      "tanglish": "Mithunam"
+    },
+    "rasiShort.2": {
+      "en": "Mithunam",
+      "ta": "மிதுனம்",
+      "tanglish": "Mithunam"
+    },
+    "rasi.3": {
+      "en": "Kadagam (Cancer)",
+      "ta": "கடகம்",
+      "tanglish": "Kadagam"
+    },
+    "rasiShort.3": {
+      "en": "Kadagam",
+      "ta": "கடகம்",
+      "tanglish": "Kadagam"
+    },
+    "rasi.4": {
+      "en": "Simmam (Leo)",
+      "ta": "சிம்மம்",
+      "tanglish": "Simmam"
+    },
+    "rasiShort.4": {
+      "en": "Simmam",
+      "ta": "சிம்மம்",
+      "tanglish": "Simmam"
+    },
+    "rasi.5": {
+      "en": "Kanni (Virgo)",
+      "ta": "கன்னி",
+      "tanglish": "Kanni"
+    },
+    "rasiShort.5": {
+      "en": "Kanni",
+      "ta": "கன்னி",
+      "tanglish": "Kanni"
+    },
+    "rasi.6": {
+      "en": "Thulam (Libra)",
+      "ta": "துலாம்",
+      "tanglish": "Thulaam"
+    },
+    "rasiShort.6": {
+      "en": "Thulam",
+      "ta": "துலாம்",
+      "tanglish": "Thulaam"
+    },
+    "rasi.7": {
+      "en": "Viruchigam (Scorpio)",
+      "ta": "விருச்சிகம்",
+      "tanglish": "Viruchigam"
+    },
+    "rasiShort.7": {
+      "en": "Viruchigam",
+      "ta": "விருச்சிகம்",
+      "tanglish": "Viruchigam"
+    },
+    "rasi.8": {
+      "en": "Dhanusu (Sagittarius)",
+      "ta": "தனுசு",
+      "tanglish": "Dhanusu"
+    },
+    "rasiShort.8": {
+      "en": "Dhanusu",
+      "ta": "தனுசு",
+      "tanglish": "Dhanusu"
+    },
+    "rasi.9": {
+      "en": "Magaram (Capricorn)",
+      "ta": "மகரம்",
+      "tanglish": "Magaram"
+    },
+    "rasiShort.9": {
+      "en": "Magaram",
+      "ta": "மகரம்",
+      "tanglish": "Magaram"
+    },
+    "rasi.10": {
+      "en": "Kumbam (Aquarius)",
+      "ta": "கும்பம்",
+      "tanglish": "Kumbam"
+    },
+    "rasiShort.10": {
+      "en": "Kumbam",
+      "ta": "கும்பம்",
+      "tanglish": "Kumbam"
+    },
+    "rasi.11": {
+      "en": "Meenam (Pisces)",
+      "ta": "மீனம்",
+      "tanglish": "Meenam"
+    },
+    "rasiShort.11": {
+      "en": "Meenam",
+      "ta": "மீனம்",
+      "tanglish": "Meenam"
+    },
+    "nakshatra.0": {
+      "en": "Aswini (Ashwini)",
+      "ta": "அசுவினி",
+      "tanglish": "Aswini"
+    },
+    "nakshatra.1": {
+      "en": "Bharani",
+      "ta": "பரணி",
+      "tanglish": "Bharani"
+    },
+    "nakshatra.2": {
+      "en": "Karthigai (Krittika)",
+      "ta": "கார்த்திகை",
+      "tanglish": "Kaarththigai"
+    },
+    "nakshatra.3": {
+      "en": "Rohini",
+      "ta": "ரோகிணி",
+      "tanglish": "Rohini"
+    },
+    "nakshatra.4": {
+      "en": "Mirugasirisham (Mrigashira)",
+      "ta": "மிருகசீரிஷம்",
+      "tanglish": "Mirugaseerisham"
+    },
+    "nakshatra.5": {
+      "en": "Thiruvathirai (Ardra)",
+      "ta": "திருவாதிரை",
+      "tanglish": "Thiruvaadhirai"
+    },
+    "nakshatra.6": {
+      "en": "Punarpoosam (Punarvasu)",
+      "ta": "புனர்பூசம்",
+      "tanglish": "Punarpoosam"
+    },
+    "nakshatra.7": {
+      "en": "Poosam (Pushya)",
+      "ta": "பூசம்",
+      "tanglish": "Poosam"
+    },
+    "nakshatra.8": {
+      "en": "Ayilyam (Ashlesha)",
+      "ta": "ஆயில்யம்",
+      "tanglish": "Aayilyam"
+    },
+    "nakshatra.9": {
+      "en": "Magam (Magha)",
+      "ta": "மகம்",
+      "tanglish": "Magam"
+    },
+    "nakshatra.10": {
+      "en": "Pooram (Purva Phalguni)",
+      "ta": "பூரம்",
+      "tanglish": "Pooram"
+    },
+    "nakshatra.11": {
+      "en": "Uthiram (Uttara Phalguni)",
+      "ta": "உத்திரம்",
+      "tanglish": "Uththiram"
+    },
+    "nakshatra.12": {
+      "en": "Hastham (Hasta)",
+      "ta": "அஸ்தம்",
+      "tanglish": "Hastham"
+    },
+    "nakshatra.13": {
+      "en": "Chithirai (Chitra)",
+      "ta": "சித்திரை",
+      "tanglish": "Chiththirai"
+    },
+    "nakshatra.14": {
+      "en": "Swathi (Swati)",
+      "ta": "சுவாதி",
+      "tanglish": "Swaadhi"
+    },
+    "nakshatra.15": {
+      "en": "Visakam (Vishakha)",
+      "ta": "விசாகம்",
+      "tanglish": "Visaagam"
+    },
+    "nakshatra.16": {
+      "en": "Anusham (Anuradha)",
+      "ta": "அனுஷம்",
+      "tanglish": "Anusham"
+    },
+    "nakshatra.17": {
+      "en": "Kettai (Jyeshtha)",
+      "ta": "கேட்டை",
+      "tanglish": "Kettai"
+    },
+    "nakshatra.18": {
+      "en": "Moolam (Mula)",
+      "ta": "மூலம்",
+      "tanglish": "Moolam"
+    },
+    "nakshatra.19": {
+      "en": "Pooradam (Purva Ashadha)",
+      "ta": "பூராடம்",
+      "tanglish": "Pooraadam"
+    },
+    "nakshatra.20": {
+      "en": "Uthiradam (Uttara Ashadha)",
+      "ta": "உத்திராடம்",
+      "tanglish": "Uththiraadam"
+    },
+    "nakshatra.21": {
+      "en": "Thiruvonam (Shravana)",
+      "ta": "திருவோணம்",
+      "tanglish": "Thiruvonam"
+    },
+    "nakshatra.22": {
+      "en": "Avittam (Dhanishta)",
+      "ta": "அவிட்டம்",
+      "tanglish": "Avittam"
+    },
+    "nakshatra.23": {
+      "en": "Sathayam (Shatabhisha)",
+      "ta": "சதயம்",
+      "tanglish": "Sadhayam"
+    },
+    "nakshatra.24": {
+      "en": "Poorattathi (Purva Bhadrapada)",
+      "ta": "பூரட்டாதி",
+      "tanglish": "Poorattaadhi"
+    },
+    "nakshatra.25": {
+      "en": "Uthirattathi (Uttara Bhadrapada)",
+      "ta": "உத்திரட்டாதி",
+      "tanglish": "Uththirattaadhi"
+    },
+    "nakshatra.26": {
+      "en": "Revathi (Revati)",
+      "ta": "ரேவதி",
+      "tanglish": "Revadhi"
+    },
+    "thithi.0": {
+      "en": "Prathamai (Pratipada)",
+      "ta": "பிரதமை",
+      "tanglish": "Pradhamai"
+    },
+    "thithi.1": {
+      "en": "Dwitiyai (Dwitiya)",
+      "ta": "துவிதியை",
+      "tanglish": "Dhvidhiyai"
+    },
+    "thithi.2": {
+      "en": "Tritiyai (Tritiya)",
+      "ta": "திருதியை",
+      "tanglish": "Thirudhiyai"
+    },
+    "thithi.3": {
+      "en": "Chathurthi (Chaturthi)",
+      "ta": "சதுர்த்தி",
+      "tanglish": "Chadhurththi"
+    },
+    "thithi.4": {
+      "en": "Panchami",
+      "ta": "பஞ்சமி",
+      "tanglish": "Panchami"
+    },
+    "thithi.5": {
+      "en": "Sashti (Shashthi)",
+      "ta": "சஷ்டி",
+      "tanglish": "Sashti"
+    },
+    "thithi.6": {
+      "en": "Sapthami (Saptami)",
+      "ta": "சப்தமி",
+      "tanglish": "Sapthami"
+    },
+    "thithi.7": {
+      "en": "Ashtami",
+      "ta": "அஷ்டமி",
+      "tanglish": "Ashtami"
+    },
+    "thithi.8": {
+      "en": "Navami",
+      "ta": "நவமி",
+      "tanglish": "Navami"
+    },
+    "thithi.9": {
+      "en": "Dasami (Dashami)",
+      "ta": "தசமி",
+      "tanglish": "Dhasami"
+    },
+    "thithi.10": {
+      "en": "Ekadasi (Ekadashi)",
+      "ta": "ஏகாதசி",
+      "tanglish": "Egaadhasi"
+    },
+    "thithi.11": {
+      "en": "Dwadasi (Dwadashi)",
+      "ta": "துவாதசி",
+      "tanglish": "Dhvaadhasi"
+    },
+    "thithi.12": {
+      "en": "Thrayodasi (Trayodashi)",
+      "ta": "திரயோதசி",
+      "tanglish": "Thirayodhasi"
+    },
+    "thithi.13": {
+      "en": "Chathurdasi (Chaturdashi)",
+      "ta": "சதுர்த்தசி",
+      "tanglish": "Chadhurdhasi"
+    },
+    "thithi.14": {
+      "en": "Pournami (full moon)",
+      "ta": "பௌர்ணமி",
+      "tanglish": "Pournami"
+    },
+    "thithi.15": {
+      "en": "Amavasai (new moon)",
+      "ta": "அமாவாசை",
+      "tanglish": "Amaavaasai"
+    },
+    "paksham.valarpirai": {
+      "en": "Valarpirai (waxing, Shukla paksham)",
+      "ta": "வளர்பிறை",
+      "tanglish": "Valarpirai"
+    },
+    "paksham.theipirai": {
+      "en": "Theipirai (waning, Krishna paksham)",
+      "ta": "தேய்பிறை",
+      "tanglish": "Theipirai"
+    },
+    "yogam.0": {
+      "en": "Vishkambha",
+      "ta": "விஷ்கம்பம்",
+      "tanglish": "Vishkambam"
+    },
+    "yogam.1": {
+      "en": "Priti",
+      "ta": "ப்ரீதி",
+      "tanglish": "Preedhi"
+    },
+    "yogam.2": {
+      "en": "Ayushman",
+      "ta": "ஆயுஷ்மான்",
+      "tanglish": "Aayushmaan"
+    },
+    "yogam.3": {
+      "en": "Saubhagya",
+      "ta": "சௌபாக்கியம்",
+      "tanglish": "Sowbaakkiyam"
+    },
+    "yogam.4": {
+      "en": "Shobhana",
+      "ta": "சோபனம்",
+      "tanglish": "Sobanam"
+    },
+    "yogam.5": {
+      "en": "Atiganda",
+      "ta": "அதிகண்டம்",
+      "tanglish": "Adhigandam"
+    },
+    "yogam.6": {
+      "en": "Sukarma",
+      "ta": "சுகர்மம்",
+      "tanglish": "Sukarmam"
+    },
+    "yogam.7": {
+      "en": "Dhriti",
+      "ta": "திருதி",
+      "tanglish": "Dhirudhi"
+    },
+    "yogam.8": {
+      "en": "Shula",
+      "ta": "சூலம்",
+      "tanglish": "Soolam"
+    },
+    "yogam.9": {
+      "en": "Ganda",
+      "ta": "கண்டம்",
+      "tanglish": "Gandam"
+    },
+    "yogam.10": {
+      "en": "Vriddhi",
+      "ta": "விருத்தி",
+      "tanglish": "Viruththi"
+    },
+    "yogam.11": {
+      "en": "Dhruva",
+      "ta": "துருவம்",
+      "tanglish": "Dhuruvam"
+    },
+    "yogam.12": {
+      "en": "Vyaghata",
+      "ta": "வியாகாதம்",
+      "tanglish": "Viyaagaadham"
+    },
+    "yogam.13": {
+      "en": "Harshana",
+      "ta": "ஹர்ஷணம்",
+      "tanglish": "Harshanam"
+    },
+    "yogam.14": {
+      "en": "Vajra",
+      "ta": "வஜ்ரம்",
+      "tanglish": "Vajram"
+    },
+    "yogam.15": {
+      "en": "Siddhi",
+      "ta": "சித்தி",
+      "tanglish": "Siththi"
+    },
+    "yogam.16": {
+      "en": "Vyatipata",
+      "ta": "வியதீபாதம்",
+      "tanglish": "Viyadheebaadham"
+    },
+    "yogam.17": {
+      "en": "Variyan",
+      "ta": "வரீயான்",
+      "tanglish": "Vareeyaan"
+    },
+    "yogam.18": {
+      "en": "Parigha",
+      "ta": "பரிகம்",
+      "tanglish": "Parigam"
+    },
+    "yogam.19": {
+      "en": "Shiva",
+      "ta": "சிவம்",
+      "tanglish": "Sivam"
+    },
+    "yogam.20": {
+      "en": "Siddha",
+      "ta": "சித்தம்",
+      "tanglish": "Siththam"
+    },
+    "yogam.21": {
+      "en": "Sadhya",
+      "ta": "சாத்தியம்",
+      "tanglish": "Saaththiyam"
+    },
+    "yogam.22": {
+      "en": "Shubha",
+      "ta": "சுபம்",
+      "tanglish": "Subam"
+    },
+    "yogam.23": {
+      "en": "Shukla",
+      "ta": "சுக்லம்",
+      "tanglish": "Suklam"
+    },
+    "yogam.24": {
+      "en": "Brahma",
+      "ta": "பிரம்மம்",
+      "tanglish": "Birammam"
+    },
+    "yogam.25": {
+      "en": "Indra",
+      "ta": "ஐந்திரம்",
+      "tanglish": "Aindhiram"
+    },
+    "yogam.26": {
+      "en": "Vaidhriti",
+      "ta": "வைதிருதி",
+      "tanglish": "Vaidhirudhi"
+    },
+    "karanam.0": {
+      "en": "Bava",
+      "ta": "பவம்",
+      "tanglish": "Bavam"
+    },
+    "karanam.1": {
+      "en": "Balava",
+      "ta": "பாலவம்",
+      "tanglish": "Baalavam"
+    },
+    "karanam.2": {
+      "en": "Kaulava",
+      "ta": "கௌலவம்",
+      "tanglish": "Kowlavam"
+    },
+    "karanam.3": {
+      "en": "Taitila",
+      "ta": "தைதுலம்",
+      "tanglish": "Thaidhulam"
+    },
+    "karanam.4": {
+      "en": "Garaja",
+      "ta": "கரசை",
+      "tanglish": "Karasai"
+    },
+    "karanam.5": {
+      "en": "Vanija",
+      "ta": "வணிசை",
+      "tanglish": "Vanisai"
+    },
+    "karanam.6": {
+      "en": "Vishti (Bhadra)",
+      "ta": "பத்திரை",
+      "tanglish": "Paththirai"
+    },
+    "karanam.7": {
+      "en": "Shakuni",
+      "ta": "சகுனி",
+      "tanglish": "Sakuni"
+    },
+    "karanam.8": {
+      "en": "Chatushpada",
+      "ta": "சதுஷ்பாதம்",
+      "tanglish": "Sadhushpaadham"
+    },
+    "karanam.9": {
+      "en": "Naga",
+      "ta": "நாகவம்",
+      "tanglish": "Naagavam"
+    },
+    "karanam.10": {
+      "en": "Kimstughna",
+      "ta": "கிம்ஸ்துக்னம்",
+      "tanglish": "Kimsthugnam"
+    },
+    "weekday.0": {
+      "en": "Sunday",
+      "ta": "ஞாயிற்றுக்கிழமை",
+      "tanglish": "Nyaayiru kizhamai"
+    },
+    "weekday.1": {
+      "en": "Monday",
+      "ta": "திங்கட்கிழமை",
+      "tanglish": "Thingal kizhamai"
+    },
+    "weekday.2": {
+      "en": "Tuesday",
+      "ta": "செவ்வாய்க்கிழமை",
+      "tanglish": "Sevvaai kizhamai"
+    },
+    "weekday.3": {
+      "en": "Wednesday",
+      "ta": "புதன்கிழமை",
+      "tanglish": "Budhan kizhamai"
+    },
+    "weekday.4": {
+      "en": "Thursday",
+      "ta": "வியாழக்கிழமை",
+      "tanglish": "Viyaazhan kizhamai"
+    },
+    "weekday.5": {
+      "en": "Friday",
+      "ta": "வெள்ளிக்கிழமை",
+      "tanglish": "Velli kizhamai"
+    },
+    "weekday.6": {
+      "en": "Saturday",
+      "ta": "சனிக்கிழமை",
+      "tanglish": "Sani kizhamai"
+    },
+    "tamilMonth.0": {
+      "en": "Chithirai",
+      "ta": "சித்திரை",
+      "tanglish": "Chiththirai"
+    },
+    "tamilMonth.1": {
+      "en": "Vaikasi",
+      "ta": "வைகாசி",
+      "tanglish": "Vaigaasi"
+    },
+    "tamilMonth.2": {
+      "en": "Aani",
+      "ta": "ஆனி",
+      "tanglish": "Aani"
+    },
+    "tamilMonth.3": {
+      "en": "Aadi",
+      "ta": "ஆடி",
+      "tanglish": "Aadi"
+    },
+    "tamilMonth.4": {
+      "en": "Avani",
+      "ta": "ஆவணி",
+      "tanglish": "Aavani"
+    },
+    "tamilMonth.5": {
+      "en": "Purattasi",
+      "ta": "புரட்டாசி",
+      "tanglish": "Purattaasi"
+    },
+    "tamilMonth.6": {
+      "en": "Aippasi",
+      "ta": "ஐப்பசி",
+      "tanglish": "Aippasi"
+    },
+    "tamilMonth.7": {
+      "en": "Karthigai",
+      "ta": "கார்த்திகை",
+      "tanglish": "Kaarththigai"
+    },
+    "tamilMonth.8": {
+      "en": "Margazhi",
+      "ta": "மார்கழி",
+      "tanglish": "Maargazhi"
+    },
+    "tamilMonth.9": {
+      "en": "Thai",
+      "ta": "தை",
+      "tanglish": "Thai"
+    },
+    "tamilMonth.10": {
+      "en": "Masi",
+      "ta": "மாசி",
+      "tanglish": "Maasi"
+    },
+    "tamilMonth.11": {
+      "en": "Panguni",
+      "ta": "பங்குனி",
+      "tanglish": "Panguni"
+    },
+    "civilMonth.1": {
+      "en": "January",
+      "ta": "ஜனவரி",
+      "tanglish": "January"
+    },
+    "civilMonth.2": {
+      "en": "February",
+      "ta": "பிப்ரவரி",
+      "tanglish": "February"
+    },
+    "civilMonth.3": {
+      "en": "March",
+      "ta": "மார்ச்",
+      "tanglish": "March"
+    },
+    "civilMonth.4": {
+      "en": "April",
+      "ta": "ஏப்ரல்",
+      "tanglish": "April"
+    },
+    "civilMonth.5": {
+      "en": "May",
+      "ta": "மே",
+      "tanglish": "May"
+    },
+    "civilMonth.6": {
+      "en": "June",
+      "ta": "ஜூன்",
+      "tanglish": "June"
+    },
+    "civilMonth.7": {
+      "en": "July",
+      "ta": "ஜூலை",
+      "tanglish": "July"
+    },
+    "civilMonth.8": {
+      "en": "August",
+      "ta": "ஆகஸ்ட்",
+      "tanglish": "August"
+    },
+    "civilMonth.9": {
+      "en": "September",
+      "ta": "செப்டம்பர்",
+      "tanglish": "September"
+    },
+    "civilMonth.10": {
+      "en": "October",
+      "ta": "அக்டோபர்",
+      "tanglish": "October"
+    },
+    "civilMonth.11": {
+      "en": "November",
+      "ta": "நவம்பர்",
+      "tanglish": "November"
+    },
+    "civilMonth.12": {
+      "en": "December",
+      "ta": "டிசம்பர்",
+      "tanglish": "December"
+    },
+    "tamilYear.0": {
+      "en": "Prabhava",
+      "ta": "பிரபவ",
+      "tanglish": "Prabhava"
+    },
+    "tamilYear.1": {
+      "en": "Vibhava",
+      "ta": "விபவ",
+      "tanglish": "Vibhava"
+    },
+    "tamilYear.2": {
+      "en": "Shukla",
+      "ta": "சுக்ல",
+      "tanglish": "Sukla"
+    },
+    "tamilYear.3": {
+      "en": "Pramoduta",
+      "ta": "பிரமோதூத",
+      "tanglish": "Piramodhootha"
+    },
+    "tamilYear.4": {
+      "en": "Prajotpatti",
+      "ta": "பிரசோற்பத்தி",
+      "tanglish": "Pirasotpaththi"
+    },
+    "tamilYear.5": {
+      "en": "Angirasa",
+      "ta": "ஆங்கீரச",
+      "tanglish": "Aangeerasa"
+    },
+    "tamilYear.6": {
+      "en": "Shrimukha",
+      "ta": "ஸ்ரீமுக",
+      "tanglish": "Sreemuga"
+    },
+    "tamilYear.7": {
+      "en": "Bhava",
+      "ta": "பவ",
+      "tanglish": "Bhava"
+    },
+    "tamilYear.8": {
+      "en": "Yuva",
+      "ta": "யுவ",
+      "tanglish": "Yuva"
+    },
+    "tamilYear.9": {
+      "en": "Dhatu",
+      "ta": "தாது",
+      "tanglish": "Dhaadhu"
+    },
+    "tamilYear.10": {
+      "en": "Ishvara",
+      "ta": "ஈஸ்வர",
+      "tanglish": "Eeswara"
+    },
+    "tamilYear.11": {
+      "en": "Bahudhanya",
+      "ta": "வெகுதானிய",
+      "tanglish": "Vegudhaaniya"
+    },
+    "tamilYear.12": {
+      "en": "Pramathi",
+      "ta": "பிரமாதி",
+      "tanglish": "Piramaadhi"
+    },
+    "tamilYear.13": {
+      "en": "Vikrama",
+      "ta": "விக்கிரம",
+      "tanglish": "Vikkirama"
+    },
+    "tamilYear.14": {
+      "en": "Vishu",
+      "ta": "விஷு",
+      "tanglish": "Vishu"
+    },
+    "tamilYear.15": {
+      "en": "Chitrabhanu",
+      "ta": "சித்திரபானு",
+      "tanglish": "Chiththirabaanu"
+    },
+    "tamilYear.16": {
+      "en": "Subhanu",
+      "ta": "சுபானு",
+      "tanglish": "Subaanu"
+    },
+    "tamilYear.17": {
+      "en": "Tarana",
+      "ta": "தாரண",
+      "tanglish": "Dhaarana"
+    },
+    "tamilYear.18": {
+      "en": "Parthiva",
+      "ta": "பார்த்திப",
+      "tanglish": "Paarththiba"
+    },
+    "tamilYear.19": {
+      "en": "Vyaya",
+      "ta": "விய",
+      "tanglish": "Viya"
+    },
+    "tamilYear.20": {
+      "en": "Sarvajit",
+      "ta": "சர்வசித்து",
+      "tanglish": "Sarvasiththu"
+    },
+    "tamilYear.21": {
+      "en": "Sarvadhari",
+      "ta": "சர்வதாரி",
+      "tanglish": "Sarvadhaari"
+    },
+    "tamilYear.22": {
+      "en": "Virodhi",
+      "ta": "விரோதி",
+      "tanglish": "Virodhi"
+    },
+    "tamilYear.23": {
+      "en": "Vikriti",
+      "ta": "விக்ருதி",
+      "tanglish": "Vikrudhi"
+    },
+    "tamilYear.24": {
+      "en": "Khara",
+      "ta": "கர",
+      "tanglish": "Kara"
+    },
+    "tamilYear.25": {
+      "en": "Nandana",
+      "ta": "நந்தன",
+      "tanglish": "Nandhana"
+    },
+    "tamilYear.26": {
+      "en": "Vijaya",
+      "ta": "விஜய",
+      "tanglish": "Vijaya"
+    },
+    "tamilYear.27": {
+      "en": "Jaya",
+      "ta": "ஜய",
+      "tanglish": "Jaya"
+    },
+    "tamilYear.28": {
+      "en": "Manmatha",
+      "ta": "மன்மத",
+      "tanglish": "Manmadha"
+    },
+    "tamilYear.29": {
+      "en": "Durmukhi",
+      "ta": "துன்முகி",
+      "tanglish": "Dhunmugi"
+    },
+    "tamilYear.30": {
+      "en": "Hevilambi",
+      "ta": "ஹேவிளம்பி",
+      "tanglish": "Hevilambi"
+    },
+    "tamilYear.31": {
+      "en": "Vilambi",
+      "ta": "விளம்பி",
+      "tanglish": "Vilambi"
+    },
+    "tamilYear.32": {
+      "en": "Vikari",
+      "ta": "விகாரி",
+      "tanglish": "Vigaari"
+    },
+    "tamilYear.33": {
+      "en": "Sharvari",
+      "ta": "சார்வரி",
+      "tanglish": "Saarvari"
+    },
+    "tamilYear.34": {
+      "en": "Plava",
+      "ta": "பிலவ",
+      "tanglish": "Pilava"
+    },
+    "tamilYear.35": {
+      "en": "Shubhakrit",
+      "ta": "சுபகிருது",
+      "tanglish": "Subakirudhu"
+    },
+    "tamilYear.36": {
+      "en": "Shobhakrit",
+      "ta": "சோபகிருது",
+      "tanglish": "Sobakirudhu"
+    },
+    "tamilYear.37": {
+      "en": "Krodhi",
+      "ta": "குரோதி",
+      "tanglish": "Kurodhi"
+    },
+    "tamilYear.38": {
+      "en": "Vishvavasu",
+      "ta": "விசுவாவசு",
+      "tanglish": "Visuvaavasu"
+    },
+    "tamilYear.39": {
+      "en": "Parabhava",
+      "ta": "பராபவ",
+      "tanglish": "Paraabava"
+    },
+    "tamilYear.40": {
+      "en": "Plavanga",
+      "ta": "பிலவங்க",
+      "tanglish": "Pilavanga"
+    },
+    "tamilYear.41": {
+      "en": "Kilaka",
+      "ta": "கீலக",
+      "tanglish": "Keelaga"
+    },
+    "tamilYear.42": {
+      "en": "Saumya",
+      "ta": "சௌமிய",
+      "tanglish": "Sowmiya"
+    },
+    "tamilYear.43": {
+      "en": "Sadharana",
+      "ta": "சாதாரண",
+      "tanglish": "Saadhaarana"
+    },
+    "tamilYear.44": {
+      "en": "Virodhikrit",
+      "ta": "விரோதகிருது",
+      "tanglish": "Virodhakirudhu"
+    },
+    "tamilYear.45": {
+      "en": "Paridhavi",
+      "ta": "பரிதாபி",
+      "tanglish": "Paridhaabi"
+    },
+    "tamilYear.46": {
+      "en": "Pramadicha",
+      "ta": "பிரமாதீச",
+      "tanglish": "Piramaadheesa"
+    },
+    "tamilYear.47": {
+      "en": "Ananda",
+      "ta": "ஆனந்த",
+      "tanglish": "Aanandha"
+    },
+    "tamilYear.48": {
+      "en": "Rakshasa",
+      "ta": "ராட்சச",
+      "tanglish": "Raatchasa"
+    },
+    "tamilYear.49": {
+      "en": "Nala",
+      "ta": "நள",
+      "tanglish": "Nala"
+    },
+    "tamilYear.50": {
+      "en": "Pingala",
+      "ta": "பிங்கள",
+      "tanglish": "Pingala"
+    },
+    "tamilYear.51": {
+      "en": "Kalayukti",
+      "ta": "காளயுக்தி",
+      "tanglish": "Kaalayukthi"
+    },
+    "tamilYear.52": {
+      "en": "Siddharthi",
+      "ta": "சித்தார்த்தி",
+      "tanglish": "Siddhaarththi"
+    },
+    "tamilYear.53": {
+      "en": "Raudri",
+      "ta": "ரௌத்திரி",
+      "tanglish": "Rowththiri"
+    },
+    "tamilYear.54": {
+      "en": "Durmati",
+      "ta": "துன்மதி",
+      "tanglish": "Dhunmadhi"
+    },
+    "tamilYear.55": {
+      "en": "Dundubhi",
+      "ta": "துந்துபி",
+      "tanglish": "Dhundhubi"
+    },
+    "tamilYear.56": {
+      "en": "Rudhirodgari",
+      "ta": "ருத்ரோத்காரி",
+      "tanglish": "Ruththirotkaari"
+    },
+    "tamilYear.57": {
+      "en": "Raktakshi",
+      "ta": "ரக்தாட்சி",
+      "tanglish": "Rakthaatchi"
+    },
+    "tamilYear.58": {
+      "en": "Krodhana",
+      "ta": "குரோதன",
+      "tanglish": "Kurodhana"
+    },
+    "tamilYear.59": {
+      "en": "Akshaya",
+      "ta": "அட்சய",
+      "tanglish": "Atchaya"
+    },
+    "ayanam.uttarayanam": {
+      "en": "Uttarayanam (northward course)",
+      "ta": "உத்தராயணம்",
+      "tanglish": "Uththaraayanam"
+    },
+    "ayanam.dakshinayanam": {
+      "en": "Dakshinayanam (southward course)",
+      "ta": "தட்சிணாயனம்",
+      "tanglish": "Dhatchinaayanam"
+    },
+    "ruthu.0": {
+      "en": "Vasantha (spring)",
+      "ta": "வசந்த ருது",
+      "tanglish": "Vasantha ruthu"
+    },
+    "ruthu.1": {
+      "en": "Grishma (summer)",
+      "ta": "கிரீஷ்ம ருது",
+      "tanglish": "Kireeshma ruthu"
+    },
+    "ruthu.2": {
+      "en": "Varsha (rains)",
+      "ta": "வர்ஷ ருது",
+      "tanglish": "Varsha ruthu"
+    },
+    "ruthu.3": {
+      "en": "Sarath (autumn)",
+      "ta": "சரத் ருது",
+      "tanglish": "Sarath ruthu"
+    },
+    "ruthu.4": {
+      "en": "Hemantha (early winter)",
+      "ta": "ஹேமந்த ருது",
+      "tanglish": "Hemantha ruthu"
+    },
+    "ruthu.5": {
+      "en": "Sisira (late winter)",
+      "ta": "சிசிர ருது",
+      "tanglish": "Sisira ruthu"
+    },
+    "dignity.exalted": {
+      "en": "Exalted (uchcham)",
+      "ta": "உச்சம்",
+      "tanglish": "Uchcham"
+    },
+    "dignity.debilitated": {
+      "en": "Debilitated (neecham)",
+      "ta": "நீசம்",
+      "tanglish": "Neecham"
+    },
+    "dignity.moolatrikona": {
+      "en": "Moolatrikona",
+      "ta": "மூலத்திரிகோணம்",
+      "tanglish": "Moolaththirigonam"
+    },
+    "dignity.ownSign": {
+      "en": "Own sign (aatchi)",
+      "ta": "ஆட்சி",
+      "tanglish": "Aatchi"
+    },
+    "dignity.friend": {
+      "en": "Friend's sign (natpu)",
+      "ta": "நட்பு",
+      "tanglish": "Natpu"
+    },
+    "dignity.neutral": {
+      "en": "Neutral sign (samam)",
+      "ta": "சமம்",
+      "tanglish": "Samam"
+    },
+    "dignity.enemy": {
+      "en": "Enemy's sign (pagai)",
+      "ta": "பகை",
+      "tanglish": "Pagai"
+    },
+    "dignity.none": {
+      "en": "—",
+      "ta": "—",
+      "tanglish": "—"
+    },
+    "ayanamsa.lahiri": {
+      "en": "Lahiri (Chitrapaksha)",
+      "ta": "லஹிரி (சித்ரபக்ஷ)",
+      "tanglish": "Lahiri (Chithrapaksha)"
+    },
+    "ayanamsa.trueChitrapaksha": {
+      "en": "True Chitrapaksha",
+      "ta": "உண்மைச் சித்ரபக்ஷ",
+      "tanglish": "Unmai Chithrapaksha"
+    },
+    "ayanamsa.krishnamurti": {
+      "en": "Krishnamurti (KP)",
+      "ta": "கிருஷ்ணமூர்த்தி (கே.பி.)",
+      "tanglish": "Krishnamoorthi (KP)"
+    },
+    "ayanamsa.raman": {
+      "en": "Raman",
+      "ta": "ராமன்",
+      "tanglish": "Raaman"
+    },
+    "ayanamsa.yukteshwar": {
+      "en": "Yukteshwar",
+      "ta": "யுக்தேஸ்வர்",
+      "tanglish": "Yuktheshwar"
+    },
+    "term.lagnam": {
+      "en": "Lagnam",
+      "ta": "லக்னம்",
+      "tanglish": "Lagnam"
+    }
+  }
+}
