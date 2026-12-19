@@ -435,5 +435,13 @@
   "rule.grade.strong": "strong",
   "rule.grade.moderate": "moderate",
   "rule.grade.mild": "mild",
-  "rule.grade.mixed": "mixed"
+  "rule.grade.mixed": "mixed",
+  "dosham.target.seventhLord": "The 7th lord",
+  "dosham.target.karaka.Venus": "Venus (spouse karaka)",
+  "dosham.target.karaka.Jupiter": "Jupiter (spouse karaka)",
+  "dosham.target.karaka.Mars": "Mars (spouse karaka)",
+  "dosham.kalathra.none": "The 7th house, the 7th lord and the spouse karaka are free of Saturn, Mars, Rahu, Ketu and the Sun.",
+  "dosham.punarphoo.mutualAspect": "Saturn ({satRasi}) and the Moon ({moonRasi}) aspect each other.",
+  "dosham.punarphoo.exchange": "Saturn is in the Moon's sign ({satRasi}) and the Moon is in Saturn's sign ({moonRasi}) – exchange.",
+  "dosham.punarphoo.none": "Saturn ({satRasi}) and the Moon ({moonRasi}) are not joined, in mutual aspect or in each other's signs."
 }

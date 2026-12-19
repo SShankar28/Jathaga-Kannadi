@@ -319,7 +319,9 @@
     "yogam.yogakaraka",
     "yogam.vr.harsha",
     "yogam.vr.sarala",
-    "yogam.vr.vimala"
+    "yogam.vr.vimala",
+    "dosham.kalathra",
+    "dosham.punarphoo"
   ],
   "terms": {
     "planet.Sun": {
@@ -1916,6 +1918,16 @@
       "en": "Vimala (12th lord)",
       "ta": "விமல யோகம் (12-ஆம் அதிபதி)",
       "tanglish": "Vimala yogam (12-aam adhibadhi)"
+    },
+    "dosham.kalathra": {
+      "en": "Kalathra dosham",
+      "ta": "களத்திர தோஷம்",
+      "tanglish": "Kalaththira dhosham"
+    },
+    "dosham.punarphoo": {
+      "en": "Punarphoo dosham",
+      "ta": "புனர்பூ தோஷம்",
+      "tanglish": "Punarpoo dhosham"
     }
   }
 }

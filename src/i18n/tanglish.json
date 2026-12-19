@@ -436,7 +436,15 @@
     "rule.grade.strong",
     "rule.grade.moderate",
     "rule.grade.mild",
-    "rule.grade.mixed"
+    "rule.grade.mixed",
+    "dosham.target.seventhLord",
+    "dosham.target.karaka.Venus",
+    "dosham.target.karaka.Jupiter",
+    "dosham.target.karaka.Mars",
+    "dosham.kalathra.none",
+    "dosham.punarphoo.mutualAspect",
+    "dosham.punarphoo.exchange",
+    "dosham.punarphoo.none"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -873,5 +881,13 @@
   "rule.grade.strong": "valuvaanadhu",
   "rule.grade.moderate": "mithamaanadhu",
   "rule.grade.mild": "lesaanadhu",
-  "rule.grade.mixed": "kalavaiyaanadhu"
+  "rule.grade.mixed": "kalavaiyaanadhu",
+  "dosham.target.seventhLord": "7-aam adhibadhi",
+  "dosham.target.karaka.Venus": "Sukkiran (kalaththira kaaragan)",
+  "dosham.target.karaka.Jupiter": "Guru (kalaththira kaaragan)",
+  "dosham.target.karaka.Mars": "Sevvaai (kalaththira kaaragan)",
+  "dosham.kalathra.none": "7-aam veedu, 7-aam adhibadhi, kalaththira kaaragan aagiyavai Sani, Sevvaai, Raagu, Kedhu, Sooriyan thodarbindri ullana.",
+  "dosham.punarphoo.mutualAspect": "Sani ({satRasi}), Chandhiran ({moonRasi}) oruvaraiyoruvar paarkkindranar.",
+  "dosham.punarphoo.exchange": "Sani Chandhiranin rasiyil ({satRasi}), Chandhiran Saniyin rasiyil ({moonRasi}) – parivarththanai.",
+  "dosham.punarphoo.none": "Sani ({satRasi}), Chandhiran ({moonRasi}) serkkai, parasbara paarvai, parivarththanai edhuvum illai."
 }

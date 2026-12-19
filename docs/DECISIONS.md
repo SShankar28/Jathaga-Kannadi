@@ -112,3 +112,10 @@ moolatrikona or in its own sign; **weak** if any is debilitated or combust; othe
 | E3  | Shadbala modifier = Shadbala ratio, limited to ×0.5–×1.5 (wired in when Shadbala is built).                                                                          |
 | E4  | `conjunct` = same rasi (no degree orb); `lordOf:N` always counts from the lagna; `ownSign` includes moolatrikona.                                                    |
 | E5  | "Affliction" penalties named in §6.2 are not applied yet – to be defined with the astrologer and the Kalathra dosham.                                                |
+
+## Phase 3 – Kalathra and Punarphoo (defaults, PENDING review)
+
+| #   | Dosham    | Default                                                                                                                                                                                                                                                                                                                                          |
+| --- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| S12 | Kalathra  | Saturn, Mars, Rahu, Ketu or the Sun joining (present) or aspecting (partial) the 7th house, the 7th lord or the spouse karaka (Venus for male, Jupiter for female charts; Mars for female off – decision 7). The 7th lord never afflicts its own house; a planet never afflicts itself. **Broad – flags many charts.** No cancellation list yet. |
+| S13 | Punarphoo | Saturn and the Moon in one rasi, in mutual aspect (7th from each other), or exchanged (Moon in Magaram/Kumbam with Saturn in Kadagam) → present. Saturn's one-way 3rd/10th aspect on the Moon is **not** counted.                                                                                                                                |

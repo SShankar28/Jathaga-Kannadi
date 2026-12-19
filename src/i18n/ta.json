@@ -436,7 +436,15 @@
     "rule.grade.strong",
     "rule.grade.moderate",
     "rule.grade.mild",
-    "rule.grade.mixed"
+    "rule.grade.mixed",
+    "dosham.target.seventhLord",
+    "dosham.target.karaka.Venus",
+    "dosham.target.karaka.Jupiter",
+    "dosham.target.karaka.Mars",
+    "dosham.kalathra.none",
+    "dosham.punarphoo.mutualAspect",
+    "dosham.punarphoo.exchange",
+    "dosham.punarphoo.none"
   ],
   "app.name": "ஜாதக கண்ணாடி",
   "app.tagline": "உங்கள் முழுமையான தமிழ் ஜாதகம் – இலவசம், தனிப்பட்டது, உங்கள் உலாவியிலேயே.",
@@ -873,5 +881,13 @@
   "rule.grade.strong": "வலுவானது",
   "rule.grade.moderate": "மிதமானது",
   "rule.grade.mild": "லேசானது",
-  "rule.grade.mixed": "கலவையானது"
+  "rule.grade.mixed": "கலவையானது",
+  "dosham.target.seventhLord": "7-ஆம் அதிபதி",
+  "dosham.target.karaka.Venus": "சுக்கிரன் (களத்திர காரகன்)",
+  "dosham.target.karaka.Jupiter": "குரு (களத்திர காரகன்)",
+  "dosham.target.karaka.Mars": "செவ்வாய் (களத்திர காரகன்)",
+  "dosham.kalathra.none": "7-ஆம் வீடு, 7-ஆம் அதிபதி, களத்திர காரகன் ஆகியவை சனி, செவ்வாய், ராகு, கேது, சூரியன் தொடர்பின்றி உள்ளன.",
+  "dosham.punarphoo.mutualAspect": "சனி ({satRasi}), சந்திரன் ({moonRasi}) ஒருவரையொருவர் பார்க்கின்றனர்.",
+  "dosham.punarphoo.exchange": "சனி சந்திரனின் ராசியில் ({satRasi}), சந்திரன் சனியின் ராசியில் ({moonRasi}) – பரிவர்த்தனை.",
+  "dosham.punarphoo.none": "சனி ({satRasi}), சந்திரன் ({moonRasi}) சேர்க்கை, பரஸ்பர பார்வை, பரிவர்த்தனை எதுவும் இல்லை."
 }

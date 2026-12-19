@@ -78,3 +78,9 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Grade thresholds and the "mixed" rule (E2)
 - [ ] Should conjunction need a degree orb? (E4)
 - [ ] Which afflictions should reduce a rule's weight, and by how much? (E5)
+
+## Kalathra and Punarphoo (Phase 3) – astrologer
+
+- [ ] `kalathra.json` – malefic list, targets, aspect = partial, own-lord exception; narrow the definition; cancellations (S12)
+- [ ] Mars as an extra karaka for female charts? (decision 7)
+- [ ] `punarphoo.json` – should Saturn's 3rd/10th aspect on the Moon count? Cancellations? (S13)
