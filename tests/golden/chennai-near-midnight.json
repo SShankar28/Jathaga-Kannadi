@@ -1,0 +1,65 @@
+{
+  "id": "chennai-near-midnight",
+  "description": "Near midnight",
+  "input": {
+    "gender": "female",
+    "local": {
+      "year": 2004,
+      "month": 2,
+      "day": 20,
+      "hour": 23,
+      "minute": 55
+    },
+    "place": {
+      "name": "Chennai",
+      "admin": "Tamil Nadu",
+      "country": "IN",
+      "latitude": 13.0878,
+      "longitude": 80.2785,
+      "timeZone": "Asia/Kolkata"
+    }
+  },
+  "enterInJhora": {
+    "date": "2004-02-20",
+    "time24h": "23:55:00",
+    "utcOffset": "+05:30",
+    "latitude": 13.0878,
+    "longitude": 80.2785,
+    "note": "Check that the UTC offset matches what you believe was legally in force; if not, tell the developer before filling in."
+  },
+  "expected": {
+    "ayanamsa": "TODO_FROM_JHORA",
+    "lagna": "TODO_FROM_JHORA",
+    "planets": {
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Ketu": "TODO_FROM_JHORA"
+    },
+    "mercuryRetrograde": "TODO_FROM_JHORA",
+    "panchangam": {
+      "vaaram": "TODO_FROM_JHORA",
+      "thithi": "TODO_FROM_JHORA",
+      "nakshatram": "TODO_FROM_JHORA",
+      "yogam": "TODO_FROM_JHORA",
+      "karanam": "TODO_FROM_JHORA",
+      "sunrise": "TODO_FROM_JHORA"
+    },
+    "dasaStarts": {
+      "Ketu": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA"
+    }
+  }
+}

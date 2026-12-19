@@ -1,0 +1,65 @@
+{
+  "id": "colombo-1997",
+  "description": "Colombo during the 1996–2006 UTC+6 period",
+  "input": {
+    "gender": "male",
+    "local": {
+      "year": 1997,
+      "month": 5,
+      "day": 18,
+      "hour": 9,
+      "minute": 5
+    },
+    "place": {
+      "name": "Colombo",
+      "admin": "Western Province",
+      "country": "LK",
+      "latitude": 6.9355,
+      "longitude": 79.8487,
+      "timeZone": "Asia/Colombo"
+    }
+  },
+  "enterInJhora": {
+    "date": "1997-05-18",
+    "time24h": "09:05:00",
+    "utcOffset": "+06:00",
+    "latitude": 6.9355,
+    "longitude": 79.8487,
+    "note": "Check that the UTC offset matches what you believe was legally in force; if not, tell the developer before filling in."
+  },
+  "expected": {
+    "ayanamsa": "TODO_FROM_JHORA",
+    "lagna": "TODO_FROM_JHORA",
+    "planets": {
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Ketu": "TODO_FROM_JHORA"
+    },
+    "mercuryRetrograde": "TODO_FROM_JHORA",
+    "panchangam": {
+      "vaaram": "TODO_FROM_JHORA",
+      "thithi": "TODO_FROM_JHORA",
+      "nakshatram": "TODO_FROM_JHORA",
+      "yogam": "TODO_FROM_JHORA",
+      "karanam": "TODO_FROM_JHORA",
+      "sunrise": "TODO_FROM_JHORA"
+    },
+    "dasaStarts": {
+      "Ketu": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA"
+    }
+  }
+}

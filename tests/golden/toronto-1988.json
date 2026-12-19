@@ -1,0 +1,65 @@
+{
+  "id": "toronto-1988",
+  "description": "Toronto in EDT, just before sunrise season change",
+  "input": {
+    "gender": "male",
+    "local": {
+      "year": 1988,
+      "month": 4,
+      "day": 15,
+      "hour": 6,
+      "minute": 5
+    },
+    "place": {
+      "name": "Toronto",
+      "admin": "Ontario",
+      "country": "CA",
+      "latitude": 43.6533,
+      "longitude": -79.3839,
+      "timeZone": "America/Toronto"
+    }
+  },
+  "enterInJhora": {
+    "date": "1988-04-15",
+    "time24h": "06:05:00",
+    "utcOffset": "−04:00",
+    "latitude": 43.6533,
+    "longitude": -79.3839,
+    "note": "Check that the UTC offset matches what you believe was legally in force; if not, tell the developer before filling in."
+  },
+  "expected": {
+    "ayanamsa": "TODO_FROM_JHORA",
+    "lagna": "TODO_FROM_JHORA",
+    "planets": {
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Ketu": "TODO_FROM_JHORA"
+    },
+    "mercuryRetrograde": "TODO_FROM_JHORA",
+    "panchangam": {
+      "vaaram": "TODO_FROM_JHORA",
+      "thithi": "TODO_FROM_JHORA",
+      "nakshatram": "TODO_FROM_JHORA",
+      "yogam": "TODO_FROM_JHORA",
+      "karanam": "TODO_FROM_JHORA",
+      "sunrise": "TODO_FROM_JHORA"
+    },
+    "dasaStarts": {
+      "Ketu": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA"
+    }
+  }
+}

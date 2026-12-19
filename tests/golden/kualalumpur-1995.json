@@ -1,0 +1,65 @@
+{
+  "id": "kualalumpur-1995",
+  "description": "Kuala Lumpur after the 1982 change (UTC+8)",
+  "input": {
+    "gender": "male",
+    "local": {
+      "year": 1995,
+      "month": 2,
+      "day": 11,
+      "hour": 11,
+      "minute": 15
+    },
+    "place": {
+      "name": "Kuala Lumpur",
+      "admin": "Kuala Lumpur",
+      "country": "MY",
+      "latitude": 3.1412,
+      "longitude": 101.6865,
+      "timeZone": "Asia/Kuala_Lumpur"
+    }
+  },
+  "enterInJhora": {
+    "date": "1995-02-11",
+    "time24h": "11:15:00",
+    "utcOffset": "+08:00",
+    "latitude": 3.1412,
+    "longitude": 101.6865,
+    "note": "Check that the UTC offset matches what you believe was legally in force; if not, tell the developer before filling in."
+  },
+  "expected": {
+    "ayanamsa": "TODO_FROM_JHORA",
+    "lagna": "TODO_FROM_JHORA",
+    "planets": {
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Ketu": "TODO_FROM_JHORA"
+    },
+    "mercuryRetrograde": "TODO_FROM_JHORA",
+    "panchangam": {
+      "vaaram": "TODO_FROM_JHORA",
+      "thithi": "TODO_FROM_JHORA",
+      "nakshatram": "TODO_FROM_JHORA",
+      "yogam": "TODO_FROM_JHORA",
+      "karanam": "TODO_FROM_JHORA",
+      "sunrise": "TODO_FROM_JHORA"
+    },
+    "dasaStarts": {
+      "Ketu": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA"
+    }
+  }
+}

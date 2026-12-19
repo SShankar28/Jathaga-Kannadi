@@ -1,0 +1,65 @@
+{
+  "id": "delhi-1964",
+  "description": "Delhi, IST",
+  "input": {
+    "gender": "female",
+    "local": {
+      "year": 1964,
+      "month": 10,
+      "day": 12,
+      "hour": 8,
+      "minute": 0
+    },
+    "place": {
+      "name": "New Delhi",
+      "admin": "Delhi",
+      "country": "IN",
+      "latitude": 28.6214,
+      "longitude": 77.2148,
+      "timeZone": "Asia/Kolkata"
+    }
+  },
+  "enterInJhora": {
+    "date": "1964-10-12",
+    "time24h": "08:00:00",
+    "utcOffset": "+05:30",
+    "latitude": 28.6214,
+    "longitude": 77.2148,
+    "note": "Check that the UTC offset matches what you believe was legally in force; if not, tell the developer before filling in."
+  },
+  "expected": {
+    "ayanamsa": "TODO_FROM_JHORA",
+    "lagna": "TODO_FROM_JHORA",
+    "planets": {
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Ketu": "TODO_FROM_JHORA"
+    },
+    "mercuryRetrograde": "TODO_FROM_JHORA",
+    "panchangam": {
+      "vaaram": "TODO_FROM_JHORA",
+      "thithi": "TODO_FROM_JHORA",
+      "nakshatram": "TODO_FROM_JHORA",
+      "yogam": "TODO_FROM_JHORA",
+      "karanam": "TODO_FROM_JHORA",
+      "sunrise": "TODO_FROM_JHORA"
+    },
+    "dasaStarts": {
+      "Ketu": "TODO_FROM_JHORA",
+      "Venus": "TODO_FROM_JHORA",
+      "Sun": "TODO_FROM_JHORA",
+      "Moon": "TODO_FROM_JHORA",
+      "Mars": "TODO_FROM_JHORA",
+      "Rahu": "TODO_FROM_JHORA",
+      "Jupiter": "TODO_FROM_JHORA",
+      "Saturn": "TODO_FROM_JHORA",
+      "Mercury": "TODO_FROM_JHORA"
+    }
+  }
+}
