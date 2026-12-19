@@ -6,6 +6,7 @@ import en from '../../src/i18n/en.json';
 import ta from '../../src/i18n/ta.json';
 import tanglish from '../../src/i18n/tanglish.json';
 import { computeDoshams } from '../../src/rules/doshams/detect';
+import type { EvalChart, EvalPlanet } from '../../src/rules/engine/evaluator';
 import { validateRuleFile } from '../../src/rules/engine/schema';
 import ageGap from '../../src/rules/predictions/ageGap.json';
 import { computeMarriageTiming, marriageConnections } from '../../src/rules/predictions/marriageTiming';
@@ -128,5 +129,47 @@ describe('predictions on the Chennai chart (Meenam lagna, Moon in Kanni / Chithi
     }
     for (let i = 1; i < m.windows.length; i++)
       expect(m.windows[i].startJdUt).toBeGreaterThan(m.windows[i - 1].startJdUt);
+  });
+});
+
+describe('every prediction rule fires on some chart and not on another (build spec §12)', () => {
+  it('600 random charts, both genders', async () => {
+    const { evaluateCondition } = await import('../../src/rules/engine/evaluator');
+    const { ChartView } = await import('../../src/rules/chartView');
+    const { dignityOf } = await import('../../src/engine/planets');
+    const { navamsaRasi } = await import('../../src/engine/divisional');
+    const { PERSONALITY_RULES, AGE_GAP_RULES } = await import('../../src/rules/predictions/predict');
+    const rules = [...PERSONALITY_RULES, ...SPOUSE_RULES, ...AGE_GAP_RULES];
+    const fired = new Map(rules.map((r) => [r.id, [false, false]]));
+    let seed = 42;
+    const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647) * 360;
+    const ids = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu'] as const;
+    for (let i = 0; i < 600; i++) {
+      const pos: Record<string, number> = Object.fromEntries(ids.map((id) => [id, rnd()]));
+      pos.Ketu = (pos.Rahu + 180) % 360;
+      const lagna = rnd();
+      const c = {
+        input: { gender: i % 2 ? 'male' : 'female' },
+        settings: { rahuKetuSpecialAspects: false },
+        lagna: { longitude: lagna, rasi: Math.floor(lagna / 30) },
+        planets: Object.entries(pos).map(([id, lon]) => ({
+          id,
+          longitude: lon,
+          rasi: Math.floor(lon / 30),
+          nakshatra: Math.floor((lon * 27) / 360),
+          pada: 1,
+          dignity: dignityOf(id as GrahaId, lon).dignity,
+          combust: false,
+          retrograde: false,
+          navamsaRasi: navamsaRasi(lon),
+        })),
+      } as EvalChart;
+      const v = new ChartView<EvalPlanet>(c);
+      for (const r of rules) fired.get(r.id)![evaluateCondition(v, r.when).ok ? 0 : 1] = true;
+    }
+    const never = [...fired].filter(([, [yes]]) => !yes).map(([id]) => id);
+    const always = [...fired].filter(([, [, no]]) => !no).map(([id]) => id);
+    expect(never, 'rules that never fire').toEqual([]);
+    expect(always, 'rules that always fire').toEqual([]);
   });
 });
