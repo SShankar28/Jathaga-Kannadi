@@ -7,7 +7,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && npm run validate:rules && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build:places": "tsx scripts/build-places.ts",
-    "porutham:sheet": "tsx scripts/porutham-sheet.ts"
+    "porutham:sheet": "tsx scripts/porutham-sheet.ts",
+    "validate:rules": "tsx scripts/validate-rules.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",

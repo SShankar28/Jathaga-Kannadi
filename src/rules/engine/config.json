@@ -1,0 +1,25 @@
+{
+  "_about": "Rule-engine weighting and grading (build spec §6.2). All values are defaults awaiting astrologer review.",
+  "reviewStatus": "pending",
+  "dignityFactor": {
+    "exalted": 1.5,
+    "moolatrikona": 1.3,
+    "ownSign": 1.25,
+    "friend": 1.1,
+    "neutral": 1,
+    "enemy": 0.85,
+    "debilitated": 0.6,
+    "none": 1
+  },
+  "combustFactor": 0.7,
+  "grade": {
+    "strong": 6,
+    "moderate": 3,
+    "_mixed": "Mixed when the weaker of two opposite values is at least this share of the stronger.",
+    "mixedRatio": 0.6
+  },
+  "opposites": {
+    "_about": "Pairs of effect values that cancel each other, per dimension. Filled in as prediction rules are added.",
+    "ageGap": [["older", "younger"]]
+  }
+}
