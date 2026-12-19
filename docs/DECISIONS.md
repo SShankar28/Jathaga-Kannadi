@@ -41,3 +41,19 @@ Change a decision here first, then in code.
 - **Houses**: whole-sign (Parashari) in Phase 1.
 - **Vaaram** changes at sunrise; the civil weekday is shown too.
 - **TypeScript pinned to ~6.0** because typescript-eslint does not yet support 6.1.
+
+## Phase 2 – porutham (defaults in use, all PENDING review)
+
+| #   | Item                       | Default                                                                                                                |
+| --- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| P1  | Dinam good counts          | Remainder after ÷9 is 2, 4, 6, 8 or 0 (counts 2, 4, 6, 8, 9, 11, 13, 15, 17, 18, 20, 22, 24, 26, 27); no medium counts |
+| P2  | Ganam                      | Same 1; Deva–Manushya 0.5; any Rakshasa mix 0 (no exceptions applied)                                                  |
+| P3  | Yoni                       | Same animal 1; the 7 enemy pairs 0; all others 0.5 (friend list empty)                                                 |
+| P4  | Rasi                       | Counts 1, 7, 9, 10, 11 → 1; 3, 4, 5 → 0.5; 2, 6, 8, 12 → 0                                                             |
+| P5  | Rasi Athipathi             | BPHS natural friendship both ways: same lord / mutual friends 1, any enemy 0, else 0.5                                 |
+| P6  | Vasiyam                    | Common Tamil vasya table; mutual 1, one way 0.5                                                                        |
+| P7  | Eka nakshatram (same star) | **No table** – lists left empty on purpose; a notice tells the user to consult an astrologer                           |
+| P8  | Verdict bands              | 8–10 Uthamam, 6–7.5 Madhyamam, below 6 not recommended                                                                 |
+| P9  | Which Moon is used         | Each person's Moon star and Moon rasi at birth                                                                         |
+
+Review aid: `npm run porutham:sheet` writes `docs/PORUTHAM_SHEET.md` and `docs/porutham-27x27.csv`.

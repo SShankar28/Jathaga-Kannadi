@@ -37,3 +37,12 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 
 - [x] `SOURCE_URL` set to the public repository
 - [ ] Privacy text matches behaviour (no storage except language, no network calls except own static files)
+
+## Porutham (Phase 2) – astrologer
+
+- [ ] `src/data/nakshatras.json` – ganam, yoni (animal and sex), rajju group and vedhai pairs for all 27 stars
+- [ ] `src/rules/porutham/tables.json` – Dinam, Ganam, Mahendram, Stree Deergham, Yoni, Rasi, Rasi Athipathi, Vasiyam (DECISIONS P1–P6)
+- [ ] Same-star (eka nakshatram) lists – to be supplied (P7)
+- [ ] Verdict bands (P8)
+- [ ] Go through `docs/PORUTHAM_SHEET.md` / `docs/porutham-27x27.csv` and mark any pair you disagree with
+- [ ] 10 real couples already matched by an astrologer, compared with the app
