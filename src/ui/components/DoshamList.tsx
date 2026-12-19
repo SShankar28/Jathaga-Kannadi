@@ -7,7 +7,16 @@ import { useState } from 'react';
 import type { DoshamResult, Finding } from '../../rules/doshams/detect';
 import { useI18n } from '../i18nContext';
 
-export function DoshamList({ results, idPrefix }: { results: DoshamResult[]; idPrefix: string }) {
+export function DoshamList({
+  results,
+  idPrefix,
+  print = false,
+}: {
+  results: DoshamResult[];
+  idPrefix: string;
+  /** Print view: only what was found, every card open, no tick box, plus a line naming the rest. */
+  print?: boolean;
+}) {
   const { t } = useI18n();
   const [showAll, setShowAll] = useState(false);
   const say = (f: Finding) =>
@@ -16,22 +25,25 @@ export function DoshamList({ results, idPrefix }: { results: DoshamResult[]; idP
       ...f.raw,
       ...Object.fromEntries(Object.entries(f.terms ?? {}).map(([k, v]) => [k, t(v)])),
     });
-  const shown = showAll ? results : results.filter((r) => r.status !== 'absent');
+  const shown = showAll && !print ? results : results.filter((r) => r.status !== 'absent');
+  const absent = results.filter((r) => r.status === 'absent');
 
   return (
     <div className="dosham-list">
-      <label className="toggle">
-        <input
-          type="checkbox"
-          id={`${idPrefix}-show-all`}
-          checked={showAll}
-          onChange={(e) => setShowAll(e.target.checked)}
-        />{' '}
-        {t('dosham.showAll')}
-      </label>
+      {!print && (
+        <label className="toggle">
+          <input
+            type="checkbox"
+            id={`${idPrefix}-show-all`}
+            checked={showAll}
+            onChange={(e) => setShowAll(e.target.checked)}
+          />{' '}
+          {t('dosham.showAll')}
+        </label>
+      )}
       {shown.length === 0 && <p>{t('dosham.noneFound')}</p>}
       {shown.map((r) => (
-        <details key={r.id} className={`dosham dosham-${r.status}`}>
+        <details key={r.id} open={print || undefined} className={`dosham dosham-${r.status}`}>
           <summary>
             <span className="dosham-name">{t(`dosham.${r.id}`)}</span>
             <span className={`status status-${r.status}`}>{t(`dosham.status.${r.status}`)}</span>
@@ -62,6 +74,11 @@ export function DoshamList({ results, idPrefix }: { results: DoshamResult[]; idP
           </div>
         </details>
       ))}
+      {print && absent.length > 0 && (
+        <p className="note">
+          {t('dosham.notPresentList', { list: absent.map((r) => t(`dosham.${r.id}`)).join(', ') })}
+        </p>
+      )}
     </div>
   );
 }

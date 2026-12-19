@@ -375,7 +375,11 @@
     "yogam.dhana.effect",
     "yogam.neechaBhanga.effect",
     "yogam.viparita.effect",
-    "yogam.kemadruma.effect"
+    "yogam.kemadruma.effect",
+    "print.hint",
+    "print.prepared",
+    "dosham.notPresentList",
+    "yogam.notPresentList"
   ],
   "app.name": "ஜாதக கண்ணாடி",
   "app.tagline": "உங்கள் முழுமையான தமிழ் ஜாதகம் – இலவசம், தனிப்பட்டது, உங்கள் உலாவியிலேயே.",
@@ -486,7 +490,7 @@
   "sens.moonPada": "சந்திரனின் நட்சத்திர பாதம்",
   "sens.navamsaLagna": "நவாம்ச லக்னம்",
   "report.startAgain": "மீண்டும் தொடங்கு",
-  "report.downloadPdf": "PDF பதிவிறக்கம் (கட்டம் 2-இல் வரும்)",
+  "report.downloadPdf": "PDF பதிவிறக்கு",
   "report.showDegrees": "பாகைகளைக் காட்டு",
   "report.showOuter": "யுரேனஸ், நெப்டியூன், புளூட்டோவைக் காட்டு",
   "report.moshierNote": "1800–2400 வரம்புக்கு வெளியே உள்ளமைந்த மோஷியர் மாதிரி பயன்படுத்தப்பட்டது (சற்றுக் குறைந்த துல்லியம்).",
@@ -751,5 +755,9 @@
   "yogam.dhana.effect": "பாரம்பரியமாகச் செல்வத்துடன் தொடர்புடையது.",
   "yogam.neechaBhanga.effect": "பாரம்பரியமாக, நீச பங்கம் பெற்ற கிரகம் ஆரம்பப் போராட்டத்திற்குப் பின் உயர்வைத் தரும் என்பர்.",
   "yogam.viparita.effect": "பாரம்பரியமாக, சிரமங்களிலிருந்து வரும் ஆதாயம்.",
-  "yogam.kemadruma.effect": "பாரம்பரியமாகத் தனிமை அல்லது பணச் சிரமக் காலங்களுடன் தொடர்புடையது. பெரும்பாலும் நிவர்த்தி பெறும்."
+  "yogam.kemadruma.effect": "பாரம்பரியமாகத் தனிமை அல்லது பணச் சிரமக் காலங்களுடன் தொடர்புடையது. பெரும்பாலும் நிவர்த்தி பெறும்.",
+  "print.hint": "அச்சு சாளரம் திறக்கும். PDF கோப்பு பெற “Save as PDF” என்பதை அச்சுப்பொறியாகத் தேர்ந்தெடுக்கவும்.",
+  "print.prepared": "{date} அன்று ஜாதக கண்ணாடி மூலம் தயாரிக்கப்பட்டது.",
+  "dosham.notPresentList": "சரிபார்த்து இல்லாதவை: {list}.",
+  "yogam.notPresentList": "சரிபார்த்து இல்லாதவை: {list}."
 }

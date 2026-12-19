@@ -375,7 +375,11 @@
     "yogam.dhana.effect",
     "yogam.neechaBhanga.effect",
     "yogam.viparita.effect",
-    "yogam.kemadruma.effect"
+    "yogam.kemadruma.effect",
+    "print.hint",
+    "print.prepared",
+    "dosham.notPresentList",
+    "yogam.notPresentList"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -486,7 +490,7 @@
   "sens.moonPada": "Chandhiranin natchaththira paadham",
   "sens.navamsaLagna": "navamsa lagnam",
   "report.startAgain": "Meendum thodangu",
-  "report.downloadPdf": "PDF padhivirakkam (kattam 2-il varum)",
+  "report.downloadPdf": "PDF download pannu",
   "report.showDegrees": "Paagaigalai kaattu",
   "report.showOuter": "Uranus, Neptune, Pluto-vai kaattu",
   "report.moshierNote": "1800–2400 varambukku veliye ullamaindha Moshier maadhiri payanpaduththappattadhu (satru kuraindha thulliyam).",
@@ -751,5 +755,9 @@
   "yogam.dhana.effect": "Paarambariyamaaga selvaththudan thodarbudaiyadhu.",
   "yogam.neechaBhanga.effect": "Paarambariyamaaga, neecha bangam petra kiragam aarambap poraattaththirkup pin uyarvai tharum enbar.",
   "yogam.viparita.effect": "Paarambariyamaaga, siramangalilirundhu varum aadhaayam.",
-  "yogam.kemadruma.effect": "Paarambariyamaaga thanimai alladhu pana sirama kaalangaludan thodarbudaiyadhu. Perumbaalum nivarththi perum."
+  "yogam.kemadruma.effect": "Paarambariyamaaga thanimai alladhu pana sirama kaalangaludan thodarbudaiyadhu. Perumbaalum nivarththi perum.",
+  "print.hint": "Print window thirakkum. PDF file kidaikka “Save as PDF”-ai printer-aaga therndhedukkavum.",
+  "print.prepared": "{date} andru Jathaga Kannadi moolam thayaarikkappattadhu.",
+  "dosham.notPresentList": "Saripaarththu illaadhavai: {list}.",
+  "yogam.notPresentList": "Saripaarththu illaadhavai: {list}."
 }

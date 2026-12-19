@@ -8,6 +8,9 @@ import { computeChart } from '../../engine/chart';
 import { runningPeriods } from '../../engine/dasa/vimshottari';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, PlanetId, Settings } from '../../engine/types';
+import { jathagamFileName } from '../../report/fileName';
+import { JathagamPrint } from '../../report/PrintView';
+import { usePrint } from '../../report/usePrint';
 import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
 import { DasaTable } from '../components/DasaTable';
@@ -59,6 +62,7 @@ export function JathagamReport({
   const [tab, setTab] = useState<Tab>('charts');
   const [showDegrees, setShowDegrees] = useState(false);
   const [showOuter, setShowOuter] = useState(false);
+  const { printing, print } = usePrint();
 
   const result = useMemo((): { chart: Chart } | { error: string } => {
     try {
@@ -194,13 +198,24 @@ export function JathagamReport({
       <Disclaimer />
 
       <div className="actions">
-        <button type="button" className="secondary" disabled title={t('report.downloadPdf')}>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => print(jathagamFileName(input.name, input.local))}
+          aria-describedby="pdf-hint"
+        >
           {t('report.downloadPdf')}
         </button>
         <button type="button" className="primary" onClick={onStartAgain}>
           {t('report.startAgain')}
         </button>
       </div>
+      <p className="note" id="pdf-hint">
+        {t('print.hint')}
+      </p>
+      {printing && (
+        <JathagamPrint chart={chart} nowJd={nowJd} cover={<SummaryCard chart={chart} nowJd={nowJd} />} />
+      )}
     </div>
   );
 }

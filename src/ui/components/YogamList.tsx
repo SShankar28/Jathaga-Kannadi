@@ -8,7 +8,16 @@ import type { Finding } from '../../rules/chartView';
 import type { YogamResult } from '../../rules/yogams/detect';
 import { useI18n } from '../i18nContext';
 
-export function YogamList({ results, idPrefix }: { results: YogamResult[]; idPrefix: string }) {
+export function YogamList({
+  results,
+  idPrefix,
+  print = false,
+}: {
+  results: YogamResult[];
+  idPrefix: string;
+  /** Print view: only what was found, every card open, no tick box, plus a line naming the rest. */
+  print?: boolean;
+}) {
   const { t } = useI18n();
   const [showAll, setShowAll] = useState(false);
   const say = (f: Finding) =>
@@ -17,19 +26,22 @@ export function YogamList({ results, idPrefix }: { results: YogamResult[]; idPre
       ...f.raw,
       ...Object.fromEntries(Object.entries(f.terms ?? {}).map(([k, v]) => [k, t(v)])),
     });
-  const shown = showAll ? results : results.filter((r) => r.status !== 'absent');
+  const shown = showAll && !print ? results : results.filter((r) => r.status !== 'absent');
+  const absent = results.filter((r) => r.status === 'absent');
 
   return (
     <div className="dosham-list yogam-list">
-      <label className="toggle">
-        <input
-          type="checkbox"
-          id={`${idPrefix}-yogam-show-all`}
-          checked={showAll}
-          onChange={(e) => setShowAll(e.target.checked)}
-        />{' '}
-        {t('yogam.showAll')}
-      </label>
+      {!print && (
+        <label className="toggle">
+          <input
+            type="checkbox"
+            id={`${idPrefix}-yogam-show-all`}
+            checked={showAll}
+            onChange={(e) => setShowAll(e.target.checked)}
+          />{' '}
+          {t('yogam.showAll')}
+        </label>
+      )}
       {shown.length === 0 && <p>{t('yogam.noneFound')}</p>}
       {shown.map((r) => (
         <details
@@ -92,6 +104,11 @@ export function YogamList({ results, idPrefix }: { results: YogamResult[]; idPre
           </div>
         </details>
       ))}
+      {print && absent.length > 0 && (
+        <p className="note">
+          {t('yogam.notPresentList', { list: absent.map((r) => t(`yogam.${r.id}`)).join(', ') })}
+        </p>
+      )}
     </div>
   );
 }

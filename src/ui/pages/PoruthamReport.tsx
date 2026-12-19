@@ -7,6 +7,9 @@ import { useMemo } from 'react';
 import { computeChart } from '../../engine/chart';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, Settings } from '../../engine/types';
+import { poruthamFileName } from '../../report/fileName';
+import { PrintFrame } from '../../report/PrintView';
+import { usePrint } from '../../report/usePrint';
 import { computeDoshams, hasSevvai, type DoshamResult } from '../../rules/doshams/detect';
 import { scorePorutham, type PoruthamResult } from '../../rules/porutham/scoring';
 import { DoshamList } from '../components/DoshamList';
@@ -51,6 +54,7 @@ export function PoruthamReport({
   onStartAgain,
 }: Props) {
   const { t } = useI18n();
+  const { printing, print } = usePrint();
   const computed = useMemo((): Computed => {
     try {
       const b = computeChart(bride, settings, eph);
@@ -79,10 +83,54 @@ export function PoruthamReport({
       </section>
     );
   }
-  const { result } = computed;
 
   return (
     <div className="report porutham-report">
+      <PoruthamBody computed={computed} />
+
+      <Disclaimer />
+
+      <div className="actions">
+        <button type="button" className="secondary" onClick={onEditBride}>
+          {t('porutham.editBride')}
+        </button>
+        <button type="button" className="secondary" onClick={onEditGroom}>
+          {t('porutham.editGroom')}
+        </button>
+        <button
+          type="button"
+          className="secondary"
+          onClick={() => print(poruthamFileName(bride.name, groom.name))}
+          aria-describedby="pdf-hint"
+        >
+          {t('report.downloadPdf')}
+        </button>
+        <button type="button" className="primary" onClick={onStartAgain}>
+          {t('porutham.again')}
+        </button>
+      </div>
+      <p className="note" id="pdf-hint">
+        {t('print.hint')}
+      </p>
+      {printing && (
+        <PrintFrame>
+          <div className="porutham-report">
+            <PoruthamBody computed={computed} print />
+          </div>
+        </PrintFrame>
+      )}
+    </div>
+  );
+}
+
+type Done = Exclude<Computed, { error: string }>;
+
+/** Everything between the title and the buttons: shared by the screen and the print view. */
+function PoruthamBody({ computed, print = false }: { computed: Done; print?: boolean }) {
+  const { t } = useI18n();
+  const { result } = computed;
+  return (
+    <>
       <h2>{t('porutham.resultTitle')}</h2>
 
       {result.criticalFailures.map((id) => (
@@ -147,44 +195,50 @@ export function PoruthamReport({
         <p className="note">{t('porutham.tablesPending')}</p>
       </section>
 
-      <section className="card" aria-labelledby="both-doshams-h">
-        <h3 id="both-doshams-h">{t('porutham.doshamsTitle')}</h3>
+      <section
+        className={print ? 'card print-section' : 'card'}
+        aria-labelledby={print ? undefined : 'both-doshams-h'}
+      >
+        <h3 id={print ? undefined : 'both-doshams-h'}>{t('porutham.doshamsTitle')}</h3>
         <p className="note">{t('dosham.intro')}</p>
         <SevvaiNote bride={computed.brideDoshams} groom={computed.groomDoshams} />
         <div className="porutham-people">
           <div>
             <h4>{t('porutham.bride')}</h4>
-            <DoshamList results={computed.brideDoshams} idPrefix="bride" />
+            <DoshamList
+              results={computed.brideDoshams}
+              idPrefix={print ? 'print-bride' : 'bride'}
+              print={print}
+            />
           </div>
           <div>
             <h4>{t('porutham.groom')}</h4>
-            <DoshamList results={computed.groomDoshams} idPrefix="groom" />
+            <DoshamList
+              results={computed.groomDoshams}
+              idPrefix={print ? 'print-groom' : 'groom'}
+              print={print}
+            />
           </div>
         </div>
       </section>
 
-      <details className="card">
-        <summary>{t('settings.title')}</summary>
-        <h3>{t('porutham.bride')}</h3>
-        <SettingsUsed chart={computed.bride} />
-        <h3>{t('porutham.groom')}</h3>
-        <SettingsUsed chart={computed.groom} />
-      </details>
-
-      <Disclaimer />
-
-      <div className="actions">
-        <button type="button" className="secondary" onClick={onEditBride}>
-          {t('porutham.editBride')}
-        </button>
-        <button type="button" className="secondary" onClick={onEditGroom}>
-          {t('porutham.editGroom')}
-        </button>
-        <button type="button" className="primary" onClick={onStartAgain}>
-          {t('porutham.again')}
-        </button>
-      </div>
-    </div>
+      {print ? (
+        <section className="print-section">
+          <h3>{t('porutham.bride')}</h3>
+          <SettingsUsed chart={computed.bride} />
+          <h3>{t('porutham.groom')}</h3>
+          <SettingsUsed chart={computed.groom} />
+        </section>
+      ) : (
+        <details className="card">
+          <summary>{t('settings.title')}</summary>
+          <h3>{t('porutham.bride')}</h3>
+          <SettingsUsed chart={computed.bride} />
+          <h3>{t('porutham.groom')}</h3>
+          <SettingsUsed chart={computed.groom} />
+        </details>
+      )}
+    </>
   );
 }
 

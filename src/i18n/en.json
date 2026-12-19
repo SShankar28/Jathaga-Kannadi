@@ -109,7 +109,7 @@
   "sens.moonPada": "Moon's nakshatra pada",
   "sens.navamsaLagna": "navamsa lagna",
   "report.startAgain": "Start again",
-  "report.downloadPdf": "Download PDF (coming in Phase 2)",
+  "report.downloadPdf": "Download PDF",
   "report.showDegrees": "Show degrees",
   "report.showOuter": "Show Uranus, Neptune, Pluto",
   "report.moshierNote": "Outside 1800–2400 the built-in Moshier model was used (slightly less precise).",
@@ -374,5 +374,9 @@
   "yogam.dhana.effect": "Traditionally associated with wealth.",
   "yogam.neechaBhanga.effect": "Traditionally, a debilitated planet whose weakness is cancelled can lead to a rise after early struggle.",
   "yogam.viparita.effect": "Traditionally, gains that come out of difficulties.",
-  "yogam.kemadruma.effect": "Traditionally associated with periods of loneliness or financial strain. It is often cancelled."
+  "yogam.kemadruma.effect": "Traditionally associated with periods of loneliness or financial strain. It is often cancelled.",
+  "print.hint": "The print window opens. Choose “Save as PDF” as the printer to get a PDF file.",
+  "print.prepared": "Prepared on {date} with Jathaga Kannadi.",
+  "dosham.notPresentList": "Checked and not present: {list}.",
+  "yogam.notPresentList": "Checked and not present: {list}."
 }

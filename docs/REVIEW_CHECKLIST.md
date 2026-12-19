@@ -66,3 +66,8 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] `neechaBhanga.json` – which conditions count (Y7)
 - [ ] `viparita.json`, `kemadruma.json` – cancellations (Y8, Y9)
 - [ ] Tamil wording of every "traditional meaning" line (`yogam.*.effect`)
+
+## PDF (Phase 2) – owner
+
+- [ ] Save a jathagam and a porutham PDF in Chrome, Safari and Firefox, each in Tamil, English and Tanglish; check Tamil letters, page breaks, footer and page numbers (R4)
+- [ ] File name uses the birth date – keep, or use today's date? (R2)
