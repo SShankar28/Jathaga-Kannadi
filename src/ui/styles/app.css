@@ -745,3 +745,38 @@ details.dosham > summary {
 .av-sav td.av-good {
   background: #e6f2e3;
 }
+
+/* ---------- Predictions ---------- */
+.predictions section {
+  margin-bottom: 1.5rem;
+}
+.pred-block p {
+  margin: 0.25rem 0;
+}
+.predictions .why {
+  font-size: 0.9em;
+  margin: 0.25rem 0 0.5rem;
+}
+.predictions .why summary {
+  cursor: pointer;
+  color: #7a3b1d;
+}
+.predictions .why ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+.predictions .muted {
+  color: #6b6257;
+}
+.pred-look > div {
+  margin-bottom: 0.5rem;
+}
+.pred-look dt {
+  font-weight: 600;
+}
+.pred-look dd {
+  margin: 0 0 0 0.5rem;
+}
+.pred-windows > li {
+  margin-bottom: 0.75rem;
+}

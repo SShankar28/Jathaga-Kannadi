@@ -16,6 +16,7 @@ import { computeYogams } from '../../rules/yogams/detect';
 import { DasaTable } from '../components/DasaTable';
 import { DoshamList } from '../components/DoshamList';
 import { KpView } from '../components/KpView';
+import { PredictionsView } from '../components/PredictionsView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
@@ -37,7 +38,7 @@ const TABS: { id: Tab; phase?: number }[] = [
   { id: 'strength' },
   { id: 'dasa' },
   { id: 'doshams' },
-  { id: 'predictions', phase: 3 },
+  { id: 'predictions' },
   { id: 'kp' },
   { id: 'gochara', phase: 4 },
 ];
@@ -189,6 +190,7 @@ export function JathagamReport({
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
+        {tab === 'predictions' && <PredictionsView chart={chart} eph={eph} />}
         {tab === 'kp' && <KpView chart={chart} eph={eph} />}
         {TABS.find((x) => x.id === tab)?.phase && (
           <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === tab)!.phase! })}</p>
@@ -224,6 +226,7 @@ export function JathagamReport({
           chart={chart}
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
+          predictions={<PredictionsView chart={chart} eph={eph} print />}
           kp={<KpView chart={chart} eph={eph} />}
           strength={<StrengthView chart={chart} eph={eph} />}
         />

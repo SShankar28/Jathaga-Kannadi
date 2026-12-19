@@ -98,3 +98,13 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Should Trikona/Ekadhipatya reductions (shodhana) be shown? (B1)
 - [ ] SAV threshold 28 (B2)
 - [ ] Bhava chart: Sripati, or another method (e.g. KP Placidus / equal from lagna)? Compare with JHora's bhava chalit (B3)
+
+## Predictions (Phase 3) – astrologer
+
+- [ ] Personality texts: `pred.rasiNature.*`, `pred.starNature.*`, `pred.planetInLagna.*`, `pred.lagnaLord.*` (P2)
+- [ ] Spouse factor weights in `src/rules/predictions/spouse.json` (P3)
+- [ ] Planet trait table `src/rules/predictions/tables/planetTraits.json` – each planet's complexion, build, height, features, character (P3)
+- [ ] Age-gap rules and bands `tables/ageGapBands.json` (P4)
+- [ ] Marriage timing `tables/marriageTiming.json`: karakas, both lords required, transit points, top 3 (P5)
+- [ ] Compare the windows of 3–5 charts whose marriage dates are known (with consent)
+- [ ] Native Tamil review of all `pred.*` strings
