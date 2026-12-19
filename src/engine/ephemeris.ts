@@ -28,6 +28,8 @@ export interface BodyPosition {
 }
 
 export type RiseSetKind = 'rise' | 'set';
+/** 'P' = Placidus, 'O' = Porphyry. */
+export type HouseSystem = 'P' | 'O';
 
 /** What the astro core needs from an astronomical engine. */
 export interface Ephemeris {
@@ -37,10 +39,17 @@ export interface Ephemeris {
   /** Sidereal ascendant longitude for a moment and place. */
   ascendant(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number;
   /**
-   * Sidereal Placidus cusps 1–12 (index 0 = cusp 1), or null where Placidus cannot be calculated
-   * (near the poles – Swiss Ephemeris would silently fall back to Porphyry, which we refuse).
+   * Sidereal house cusps 1–12 (index 0 = cusp 1): 'P' Placidus (KP), 'O' Porphyry (= Sripati bhava
+   * madhya). Null where the system cannot be calculated (Placidus near the poles – Swiss Ephemeris
+   * would silently fall back to Porphyry, which we refuse).
    */
-  placidusCusps(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number[] | null;
+  houseCusps(
+    jdUt: number,
+    latitude: number,
+    longitude: number,
+    ayanamsa: AyanamsaMode,
+    system: HouseSystem,
+  ): number[] | null;
   /** Next sunrise or sunset after jdUt, or null if the Sun does not rise/set (polar regions). */
   sunRiseSet(
     jdUt: number,
@@ -134,10 +143,16 @@ class SwissEphemerisAdapter implements Ephemeris {
     return norm360(houses.ascmc[0]);
   }
 
-  placidusCusps(jdUt: number, latitude: number, longitude: number, ayanamsa: AyanamsaMode): number[] | null {
+  houseCusps(
+    jdUt: number,
+    latitude: number,
+    longitude: number,
+    ayanamsa: AyanamsaMode,
+    system: HouseSystem,
+  ): number[] | null {
     const s = this.swe;
     s.set_sid_mode(ayanamsa, 0, 0);
-    const houses = s.houses_ex(jdUt, s.SEFLG_SIDEREAL, latitude, longitude, 'P');
+    const houses = s.houses_ex(jdUt, s.SEFLG_SIDEREAL, latitude, longitude, system);
     // On failure Swiss Ephemeris returns Porphyry cusps and sets an error message.
     if (s.getLastError()) return null;
     return Array.from(houses.cusps.slice(1, 13), norm360);

@@ -43,8 +43,8 @@ const point = (longitude: number): KpPoint => ({
   ...kpLords(longitude),
 });
 
-/** Placidus house (1–12) of a longitude: the cusp it is on or after, before the next cusp. */
-export function placidusHouse(longitude: number, cusps: number[]): number {
+/** House (1–12) of a longitude given 12 house starts: the start it is on or after, before the next. */
+export function houseFromStarts(longitude: number, cusps: number[]): number {
   for (let i = 0; i < 12; i++) {
     const start = cusps[i];
     const span = norm360(cusps[(i + 1) % 12] - start);
@@ -57,13 +57,13 @@ export function computeKpChart(chart: Chart, eph: Ephemeris): KpChart {
   const jd = chart.time.jdUt;
   const { latitude, longitude } = chart.input.place;
   const ayanamsaValue = eph.ayanamsaValue(jd, AYANAMSA.krishnamurti);
-  const cuspLongitudes = eph.placidusCusps(jd, latitude, longitude, AYANAMSA.krishnamurti);
+  const cuspLongitudes = eph.houseCusps(jd, latitude, longitude, AYANAMSA.krishnamurti, 'P');
   if (!cuspLongitudes) throw new PlacidusUnavailableError();
 
   const planets: KpPlanet[] = GRAHAS.map((id) => {
     const p = chart.planets.find((x) => x.id === id)!;
     const lon = norm360(p.tropicalLongitude - ayanamsaValue);
-    return { id, retrograde: p.retrograde, house: placidusHouse(lon, cuspLongitudes), ...point(lon) };
+    return { id, retrograde: p.retrograde, house: houseFromStarts(lon, cuspLongitudes), ...point(lon) };
   });
   const moon = planets.find((p) => p.id === 'Moon')!;
   return {

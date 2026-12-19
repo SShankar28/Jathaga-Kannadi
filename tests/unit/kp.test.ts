@@ -4,7 +4,7 @@ import { computeChart } from '../../src/engine/chart';
 import { angularDistance, norm360 } from '../../src/engine/math';
 import {
   computeKpChart,
-  placidusHouse,
+  houseFromStarts,
   PlacidusUnavailableError,
   type KpChart,
 } from '../../src/engine/kp/kpChart';
@@ -93,13 +93,13 @@ describe('kpLords', () => {
   });
 });
 
-describe('placidusHouse', () => {
+describe('houseFromStarts', () => {
   it('uses unequal cusps and wraps past 360°', () => {
     const cusps = [350, 20, 45, 75, 110, 145, 170, 200, 225, 255, 290, 325];
-    expect(placidusHouse(355, cusps)).toBe(1);
-    expect(placidusHouse(10, cusps)).toBe(1);
-    expect(placidusHouse(20, cusps)).toBe(2);
-    expect(placidusHouse(349.9, cusps)).toBe(12);
+    expect(houseFromStarts(355, cusps)).toBe(1);
+    expect(houseFromStarts(10, cusps)).toBe(1);
+    expect(houseFromStarts(20, cusps)).toBe(2);
+    expect(houseFromStarts(349.9, cusps)).toBe(12);
   });
 });
 
@@ -113,7 +113,7 @@ function fakeKp(pos: Record<GrahaId, number>): KpChart {
     planets: (Object.keys(pos) as GrahaId[]).map((id) => ({
       id,
       retrograde: false,
-      house: placidusHouse(pos[id], cusps),
+      house: houseFromStarts(pos[id], cusps),
       ...point(pos[id]),
     })),
     dasa: { birthLord: 'Ketu', balanceYears: 0, yearDays: 365.25, mahadasas: [] },
