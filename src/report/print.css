@@ -1,0 +1,178 @@
+/*
+ * print.css – A4 print layout for the print view (build spec §10).
+ * The print view exists only while printing; on screen it is never shown.
+ */
+@page {
+  size: A4;
+  margin: 15mm 15mm 20mm;
+  @bottom-right {
+    content: counter(page) ' / ' counter(pages);
+    font-size: 8pt;
+    color: #555;
+  }
+}
+
+@media screen {
+  .print-root {
+    display: none;
+  }
+}
+
+@media print {
+  body.printing {
+    background: #fff;
+  }
+  body.printing .app {
+    display: none !important;
+  }
+  .print-root {
+    font-size: 10pt;
+    line-height: 1.4;
+    color: #000;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-root h1 {
+    font-size: 18pt;
+    margin: 0 0 0.3rem;
+  }
+  .print-root h2 {
+    font-size: 13pt;
+    margin: 0 0 0.6rem;
+    border-bottom: 1px solid #999;
+    padding-bottom: 0.2rem;
+  }
+  .print-root h3 {
+    font-size: 11pt;
+    margin: 0.8rem 0 0.4rem;
+  }
+  .print-root .card {
+    border: 0;
+    padding: 0;
+    margin: 0 0 0.8rem;
+    box-shadow: none;
+    background: none;
+  }
+
+  /* Sections: each main section starts on a new page. */
+  .print-section {
+    break-before: page;
+  }
+  .print-section.first {
+    break-before: auto;
+  }
+  .print-root tr,
+  .print-root .si-chart,
+  .print-root details,
+  .print-root .print-keep {
+    break-inside: avoid;
+  }
+  .print-root h2,
+  .print-root h3,
+  .print-root h4 {
+    break-after: avoid;
+  }
+
+  /* Cover */
+  .print-brand {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    font-size: 12pt;
+    margin-bottom: 1.2rem;
+    color: #7a1f2b;
+  }
+  .print-brand .brand-ta {
+    font-weight: 600;
+    font-size: 15pt;
+  }
+  .print-cover dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.3rem 1rem;
+    margin: 1rem 0;
+  }
+  .print-cover dt {
+    color: #555;
+  }
+  .print-cover dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  /* Charts side by side */
+  .print-charts {
+    display: flex;
+    gap: 6mm;
+  }
+  .print-charts > figure {
+    flex: 1;
+    margin: 0;
+  }
+  .print-charts figcaption {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .print-charts .si-chart {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Tables */
+  .print-root table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .print-root th,
+  .print-root td {
+    border-bottom: 1px solid #ccc;
+    padding: 0.15rem 0.35rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .print-dasa tr.maha th,
+  .print-dasa tr.maha td {
+    font-weight: 600;
+    background: #f3ece4;
+    border-top: 1px solid #999;
+  }
+  .print-dasa tr.bhukti th {
+    padding-left: 1.2rem;
+    font-weight: 400;
+  }
+  .print-dasa tr.running th,
+  .print-dasa tr.running td {
+    background: #fff3c4;
+  }
+
+  /* Doshams / yogams: always open, no toggles */
+  .print-root details > summary {
+    list-style: none;
+  }
+  .print-root details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .print-root .toggle {
+    display: none;
+  }
+
+  /* Porutham */
+  .print-root .porutham-people {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+
+  /* Footer on every page */
+  .print-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: -12mm;
+    font-size: 7.5pt;
+    color: #555;
+    border-top: 1px solid #ccc;
+    padding-top: 1mm;
+  }
+}
