@@ -134,3 +134,10 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Saturn period naming and the 1.5-year joining of retrograde returns (G4); check past Saturn phase dates against JHora for 3 charts
 - [ ] Check the "Gochara" rows of the review sheet (past Saturn phases) against what really happened in 3–5 known lives
 - [ ] Native Tamil review of all `gochara.*` strings, especially the 108 results (G5)
+
+## Rasi palan – astrologer
+
+- [ ] Planet weights and status values for daily / monthly / yearly palan (P3); the tertile cut-offs (P4)
+- [ ] Should daily palan be read at sunrise (P2), and should a chandrashtamam day always be "Needs care"?
+- [ ] Compare a month of daily verdicts for 2–3 rasis with a trusted Tamil panchangam's rasi palan
+- [ ] Native Tamil review of all `palan.*` strings

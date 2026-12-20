@@ -868,3 +868,101 @@ details.dosham > summary {
 .go-timeline > li.life-current {
   font-weight: 600;
 }
+
+/* ---------- Rasi palan ---------- */
+.palan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+}
+.palan-controls input[type='date'],
+.palan-controls input[type='month'],
+.palan-controls input[type='number'] {
+  font: inherit;
+  padding: 0.2rem 0.4rem;
+}
+.palan-city {
+  flex: 1 1 18rem;
+  max-width: 28rem;
+}
+.palan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+.palan-rasi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d8cfc2;
+  border-left-width: 5px;
+  border-radius: 6px;
+  background: #fffdf9;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.palan-rasi.active {
+  outline: 2px solid #7a3e0f;
+}
+.palan-rasi.v-good,
+.palan-verdict.v-good {
+  border-left-color: #3f8f57;
+}
+.palan-rasi.v-mixed,
+.palan-verdict.v-mixed {
+  border-left-color: #b8a27a;
+}
+.palan-rasi.v-challenging,
+.palan-verdict.v-challenging {
+  border-left-color: #c2410c;
+}
+.palan-mark {
+  font-size: 0.85em;
+  color: #c2410c;
+}
+.palan-verdict {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid #d8cfc2;
+  border-left-width: 5px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.palan-detail {
+  margin: 1rem 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid #d8cfc2;
+  border-radius: 8px;
+  background: #fffdf9;
+}
+.palan-planets {
+  list-style: none;
+  padding: 0;
+}
+.palan-planets li {
+  padding: 0.4rem 0 0.4rem 0.6rem;
+  border-left: 4px solid #d8cfc2;
+  margin-bottom: 0.4rem;
+}
+.palan-planets li.go-good {
+  border-left-color: #3f8f57;
+}
+.palan-planets li.go-bad {
+  border-left-color: #c2410c;
+}
+.palan-planets li.go-goodObstructed,
+.palan-planets li.go-badRelieved {
+  border-left-color: #b8a27a;
+}
+.palan-chandra {
+  font-weight: 600;
+  color: #c2410c;
+}
+.palan-months {
+  columns: 2 14rem;
+}

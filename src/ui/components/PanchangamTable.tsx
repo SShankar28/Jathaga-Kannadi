@@ -1,21 +1,35 @@
 /**
- * PanchangamTable.tsx – the birth panchangam as a two-column table.
+ * PanchangamTable.tsx – a panchangam as a two-column table: the birth panchangam of a chart, or any
+ * day's panchangam (the daily rasi palan page) through PanchangamRows.
  */
 import type { ReactNode } from 'react';
-import type { Chart, ElementWithEnd } from '../../engine/types';
+import type { Chart, ElementWithEnd, LocalDateTime, Panchangam, TimeResolution } from '../../engine/types';
 import { thithiKey } from '../../i18n/t';
 import { formatCivilDate, formatJdTime } from '../format';
 import { useI18n } from '../i18nContext';
 
 export function PanchangamTable({ chart }: { chart: Chart }) {
+  return <PanchangamRows p={chart.panchangam} time={chart.time} civil={chart.input.local} />;
+}
+
+/** The panchangam `p` worked out at `time` (its jdUt is the moment; `civil` its local date). */
+export function PanchangamRows({
+  p,
+  time,
+  civil,
+  day,
+}: {
+  p: Panchangam;
+  time: TimeResolution;
+  civil: Pick<LocalDateTime, 'year' | 'month' | 'day'>;
+  /** A day's panchangam read at sunrise (rasi palan), not a birth: no birth wording, no nazhigai. */
+  day?: boolean;
+}) {
   const { t, lang } = useI18n();
-  const p = chart.panchangam;
-  const time = chart.time;
   const birth = time.jdUt;
-  const civil = chart.input.local;
   const at = (jd: number | null) => formatJdTime(lang, jd, time, birth);
   const ends = (e: ElementWithEnd) =>
-    `${t('panch.endsAt', { time: at(e.endsJdUt) })} · ${t('panch.elapsed', { pct: Math.round(e.elapsed * 100) })}`;
+    `${t('panch.endsAt', { time: at(e.endsJdUt) })} · ${t(day ? 'panch.elapsedSunrise' : 'panch.elapsed', { pct: Math.round(e.elapsed * 100) })}`;
   const range = (k: { startJdUt: number; endJdUt: number } | null) =>
     k ? t('panch.range', { start: at(k.startJdUt), end: at(k.endJdUt) }) : '—';
 
@@ -48,7 +62,7 @@ export function PanchangamTable({ chart }: { chart: Chart }) {
       </>,
     ],
     [
-      t('report.nakshatram'),
+      t(day ? 'panch.nakshatram' : 'report.nakshatram'),
       <>
         {t(`nakshatra.${p.nakshatram.index}`)} – {p.nakshatram.pada} ({t('col.starLord')}:{' '}
         {t(`planet.${p.nakshatram.lord}`)})<div className="note">{ends(p.nakshatram)}</div>
@@ -70,10 +84,14 @@ export function PanchangamTable({ chart }: { chart: Chart }) {
     ],
     [t('panch.sunrise'), at(p.sunriseJdUt)],
     [t('panch.sunset'), at(p.sunsetJdUt)],
-    [
-      t('panch.nazhigai'),
-      p.nazhigai ? t('panch.nazhigaiValue', { n: p.nazhigai.nazhigai, v: p.nazhigai.vinadi }) : '—',
-    ],
+    ...(day
+      ? []
+      : ([
+          [
+            t('panch.nazhigai'),
+            p.nazhigai ? t('panch.nazhigaiValue', { n: p.nazhigai.nazhigai, v: p.nazhigai.vinadi }) : '—',
+          ],
+        ] as [string, ReactNode][])),
     [t('panch.rahuKalam'), range(p.rahuKalam)],
     [t('panch.yamagandam'), range(p.yamagandam)],
     [t('panch.kuligai'), range(p.kuligai)],
