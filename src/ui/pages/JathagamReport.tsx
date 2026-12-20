@@ -19,6 +19,7 @@ import { VargaCharts } from '../components/VargaCharts';
 import { DoshamList } from '../components/DoshamList';
 import { KpView } from '../components/KpView';
 import { GocharaView } from '../components/GocharaView';
+import { GuidanceView } from '../components/GuidanceView';
 import { PredictionsView } from '../components/PredictionsView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
@@ -33,7 +34,16 @@ import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
 type Tab =
-  'charts' | 'panchangam' | 'planets' | 'strength' | 'dasa' | 'doshams' | 'predictions' | 'kp' | 'gochara';
+  | 'charts'
+  | 'panchangam'
+  | 'planets'
+  | 'strength'
+  | 'dasa'
+  | 'doshams'
+  | 'predictions'
+  | 'guidance'
+  | 'kp'
+  | 'gochara';
 const TABS: { id: Tab; phase?: number }[] = [
   { id: 'charts' },
   { id: 'panchangam' },
@@ -42,6 +52,7 @@ const TABS: { id: Tab; phase?: number }[] = [
   { id: 'dasa' },
   { id: 'doshams' },
   { id: 'predictions' },
+  { id: 'guidance' },
   { id: 'kp' },
   { id: 'gochara' },
 ];
@@ -197,6 +208,7 @@ export function JathagamReport({
           </>
         )}
         {tab === 'predictions' && <PredictionsView chart={chart} eph={eph} nowJd={nowJd} />}
+        {tab === 'guidance' && <GuidanceView chart={chart} eph={eph} nowJd={nowJd} />}
         {tab === 'kp' && <KpView chart={chart} eph={eph} />}
         {tab === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
         {TABS.find((x) => x.id === tab)?.phase && (
@@ -252,6 +264,7 @@ export function JathagamReport({
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
           predictions={<PredictionsView chart={chart} eph={eph} nowJd={nowJd} print />}
+          guidance={<GuidanceView chart={chart} eph={eph} nowJd={nowJd} print />}
           kp={<KpView chart={chart} eph={eph} />}
           gochara={<GocharaView chart={chart} eph={eph} nowJd={nowJd} print />}
           strength={<StrengthView chart={chart} eph={eph} />}

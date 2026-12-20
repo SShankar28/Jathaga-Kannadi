@@ -54,6 +54,7 @@ export function JathagamPrint({
   kp,
   strength,
   predictions,
+  guidance,
   gochara,
 }: {
   chart: Chart;
@@ -65,6 +66,7 @@ export function JathagamPrint({
   strength?: ReactNode;
   /** Predictions (needs the ephemeris for transits). */
   predictions?: ReactNode;
+  guidance?: ReactNode;
   /** Gochara on the print date (needs the ephemeris). */
   gochara?: ReactNode;
 }) {
@@ -132,6 +134,13 @@ export function JathagamPrint({
         <section className="print-section">
           <h2>{t('report.tab.predictions')}</h2>
           {predictions}
+        </section>
+      )}
+
+      {guidance && (
+        <section className="print-section">
+          <h2>{t('report.tab.guidance')}</h2>
+          {guidance}
         </section>
       )}
 

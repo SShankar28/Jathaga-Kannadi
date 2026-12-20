@@ -1,0 +1,60 @@
+{
+  "_about": "Tables for the guidance sections of the reading (dislikes, watch-outs and habits, health zones, remedies, job path, business, wealth, how you may meet, love and children). Each section's rules are in guidance.ts; the wording is in the i18n files under guide.*. Rasi numbers: 0 = Mesham … 11 = Meenam.",
+  "reviewStatus": "pending",
+  "source": "Owner's methodology document (Dec 2026), 'Interpretation rules by report section' parts 4–7 and 9–20. Where the document leaves a threshold open, the value chosen here is marked in `openChoices` for the astrologer to confirm.",
+  "strongDignities": ["exalted", "moolatrikona", "ownSign"],
+  "benefics": ["Jupiter", "Venus", "Mercury"],
+  "malefics": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
+  "dusthana": [6, 8, 12],
+  "dualSigns": [2, 5, 8, 11],
+  "fixedSigns": [1, 4, 7, 10],
+  "fireSigns": [0, 4, 8],
+  "airSigns": [2, 6, 10],
+  "dislikePlanets": [
+    { "id": "sunIn7", "planet": "Sun", "house": 7 },
+    { "id": "saturnIn6", "planet": "Saturn", "house": 6 },
+    { "id": "ketuIn2", "planet": "Ketu", "house": 2 },
+    { "id": "marsIn12", "planet": "Mars", "house": 12 }
+  ],
+  "dislikeCrowded8th": 3,
+  "remedyPlanets": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"],
+  "businessByPlanet": {
+    "Sun": ["govtContracts", "management"],
+    "Moon": ["food", "care"],
+    "Mars": ["technical", "contracting"],
+    "Mercury": ["trading", "itServices", "accounting"],
+    "Jupiter": ["tuition", "consultancy"],
+    "Venus": ["beauty", "design", "hospitality"],
+    "Saturn": ["technical", "contracting"],
+    "Rahu": ["electronics", "foreignTech"],
+    "Ketu": ["research", "precision"]
+  },
+  "businessHouseEmphasis": { "6": "service", "12": "importExport" },
+  "businessEmphasisPlanets": 2,
+  "businessTop": 5,
+  "severalPlanetsIn7": 2,
+  "wealthStages": [
+    { "key": "foundation", "fromAge": 0 },
+    { "key": "building", "fromAge": 25 },
+    { "key": "peak", "fromAge": 35 },
+    { "key": "accumulation", "fromAge": 50 },
+    { "key": "retirement", "fromAge": 60 }
+  ],
+  "aheadYears": 25,
+  "attractionAges": [15, 45],
+  "childrenAges": [21, 45],
+  "childrenMax": 3,
+  "openChoices": [
+    "Strong planet = exalted, moolatrikona or own sign, and not combust.",
+    "'Several planets in the 7th' (business path) = 2 or more.",
+    "'Strong 3rd and 11th' (business path) = the lords of both houses are strong.",
+    "6th/12th-house emphasis (business options) = 2 or more planets in that house.",
+    "Business options for the Sun, Rahu and Ketu, and the second option for each planet, are taken from the field table (part 9) as the document says ('reuse the field table').",
+    "Afflicted 5th (avoid speculation) = the 5th lord is in the 6th, 8th or 12th, debilitated or combust.",
+    "Afflicted key planet (remedies) = the lagna lord or the Moon is debilitated or combust.",
+    "Wealth summary line: Mars or Rahu in the 8th/12th → sudden gains and losses; else the 2nd or 11th lord in the 7th or 8th → through spouse or inheritance; else Saturn rules the 2nd or 11th → slow but lasting; else steady, self-made.",
+    "Wealth stages by age: foundation to 25, building 25–35, peak 35–50, accumulation 50–60, retirement from 60.",
+    "Children 'badly afflicted' = the 5th lord in the 6th, 8th or 12th and also debilitated or combust; Jupiter 'reasonably strong' = not debilitated and not combust. Strong influences on the 5th = Jupiter, Venus, Mercury or the Moon in or aspecting it, and the 5th lord strong. Gender lean is left out (the document allows this).",
+    "Attraction periods are listed from age 15 to 45; children periods from 21 to 45; business and wealth periods for the next 25 years."
+  ]
+}

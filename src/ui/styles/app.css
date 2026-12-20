@@ -987,3 +987,26 @@ details.dosham > summary {
   text-align: center;
   white-space: nowrap;
 }
+
+/* Guidance tab */
+.guidance section + section {
+  margin-top: 1.5rem;
+}
+.guide-periods {
+  padding-left: 1.2rem;
+}
+.guide-periods li {
+  margin: 0.2rem 0;
+}
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 0.8em;
+  background: var(--surface-2, #eee);
+}
+.tag.good {
+  background: #e3f3e6;
+  color: #1d5c2c;
+}

@@ -154,3 +154,9 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Compare the "All divisional charts" table with JHora (Parashari vargas) for 2 charts (W1)
 - [ ] Should any other variant (e.g. Parivritti drekkana, Jagannatha hora) be offered? (W2)
 - [ ] Native Tamil review of `varga.*` strings
+
+## Guidance tab (owner's methodology document)
+
+- [ ] Check each rule in src/rules/predictions/guidance.ts against the document, and confirm every item in guidance.json `openChoices`.
+- [ ] Native Tamil review of all `guide.*` texts.
+- [ ] Porutham: confirm the document's pass rules and verdict bands (DECISIONS M2–M4) with the astrologer.
