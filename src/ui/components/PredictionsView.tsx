@@ -1,9 +1,12 @@
 /**
  * PredictionsView.tsx – the Predictions tab as a life story (build spec §7.5 and owner request):
- * the dasa-by-dasa story (past, now, next stage, good periods), personality, life areas (studies and
- * kind of study, career and kind of work, wealth, family, parents, siblings, spiritual life), then
- * spouse appearance and character, age-gap range and Parashari marriage-age windows. Every reading shows its strength and a
- * "Why?" with the chart facts, strength adjustments and source. Wording never assumes marital status.
+ * the dasa-by-dasa story (past, now, next stage, good periods), personality with a detailed paragraph
+ * for each reading, nature and temperament (elements, doshas and body heat, guna, pace), the person's
+ * own appearance, life areas (studies and kind of study, career and kind of work, wealth, property,
+ * family, children, parents, siblings, health, travel abroad, spiritual life), then spouse appearance
+ * and character, age-gap range and Parashari marriage-age windows. Every reading shows its strength
+ * and a "Why?" with the chart facts, strength adjustments and source. Wording never assumes marital
+ * status.
  */
 import { useMemo } from 'react';
 import type { Ephemeris } from '../../engine/ephemeris';
@@ -15,6 +18,7 @@ import { AREAS, computeLife, type AreaReading, type FieldReading } from '../../r
 import { computeTimeline, periodsForArea, type TimelinePeriod } from '../../rules/predictions/lifeTimeline';
 import { computeMarriageTiming, type Connection } from '../../rules/predictions/marriageTiming';
 import { computePredictions, LOOK_PLANET } from '../../rules/predictions/predict';
+import { computeTemperament, type Tally } from '../../rules/predictions/temperament';
 import { formatJdDate } from '../format';
 import { useI18n } from '../i18nContext';
 
@@ -36,6 +40,7 @@ export function PredictionsView({
   const { t } = useI18n();
   const pred = useMemo(() => computePredictions(chart), [chart]);
   const life = useMemo(() => computeLife(chart), [chart]);
+  const temper = useMemo(() => computeTemperament(chart), [chart]);
   const story = useMemo(() => computeTimeline(chart, nowJd), [chart, nowJd]);
   const timing = useMemo(() => computeMarriageTiming(chart, eph, computeDoshams(chart)), [chart, eph]);
   const say = (f: Finding) =>
@@ -76,6 +81,59 @@ export function PredictionsView({
   };
   const lookWhy = (values: ValueTotal[]) =>
     why(values.flatMap((v) => v.matches.map((m) => matchWhy(m, spouseLabel(m)))));
+  /** The detailed paragraph for one personality value, or null when there is none. */
+  const detailKey = (dim: string, v: ValueTotal): string | null => {
+    const n = v.value.replace(/^\D+/, '');
+    if (dim === 'lagna') return `pred.lagnaDetail.${n}`;
+    if (dim === 'mind') return `pred.moonDetail.${n}`;
+    if (dim === 'star') return `pred.starDetail.${n}`;
+    if (dim === 'lagnaLord') return `pred.lagnaLordDetail.${v.value}`;
+    // Planets: the detail is about a planet sitting on the lagna, not only aspecting it.
+    if (dim === 'planets' && v.matches.some((m) => m.rule.id.startsWith('PERS-IN1-')))
+      return `pred.planetInLagnaDetail.${v.value}`;
+    return null;
+  };
+  const tallyBlock = (tl: Tally) => (
+    <div className="pred-block temper" key={tl.kind}>
+      <h4>{t(`temp.${tl.kind}.title`)}</h4>
+      <p>
+        <strong>{t('temp.lead', { lead: tl.lead.map((v) => t(`temp.value.${v}`)).join(' + ') })}</strong>
+        <span className="muted">
+          {' · '}
+          {tl.ranked
+            .map((r) =>
+              t('temp.balance', { value: t(`temp.value.${r.value}`), level: t(`temp.level.${r.level}`) }),
+            )
+            .join(' · ')}
+        </span>
+      </p>
+      {tl.lead.map((v) => (
+        <p key={v}>{t(`temp.detail.${v}`)}</p>
+      ))}
+      {tl.kind === 'dosha' && <p className="muted">{t('temp.dosha.note')}</p>}
+      {why(
+        tl.contributions.map((c, i) => (
+          <li key={i}>
+            {t('temp.why.line', {
+              why: say(c.why),
+              adds: Object.entries(c.adds)
+                .map(([v, w]) => `${t(`temp.value.${v}`)} +${Math.round(w * 100) / 100}`)
+                .join(', '),
+            })}
+          </li>
+        )),
+      )}
+    </div>
+  );
+  const selfLook = (dim: string) => pred.self.look.dimensions.find((d) => d.dimension === dim);
+  const selfFeatures = (selfLook('features')?.values ?? []).filter((v) => v.net >= 2).slice(0, 3);
+  const selfInfluences = pred.self.factors.dimensions.find((d) => d.dimension === 'planet')?.values ?? [];
+  const lookValue = (dim: string) => {
+    const d = selfLook(dim);
+    return d?.leading && d.grade !== 'mixed'
+      ? t(`pred.look.${dim}.${d.leading.value}`)
+      : t('rule.grade.mixed');
+  };
   const themes = (hs: number[]) => hs.map((h) => t(`life.house.${h}`)).join('; ');
   const quality = (p: TimelinePeriod) => t(`life.quality.${p.quality}`);
   const ageOf = (x: number) => Math.floor(x);
@@ -291,13 +349,72 @@ export function PredictionsView({
                 {v.matches
                   .filter((m, i, all) => all.findIndex((x) => x.rule.textKey === m.rule.textKey) === i)
                   .map((m) => (
-                    <p key={m.rule.id}>{t(m.rule.textKey)}</p>
+                    <p key={m.rule.id}>
+                      <strong>{t(m.rule.textKey)}</strong>
+                    </p>
                   ))}
+                {detailKey(d.dimension, v) && <p className="pred-detail">{t(detailKey(d.dimension, v)!)}</p>}
                 {why(v.matches.map((m) => matchWhy(m)))}
               </div>
             ))}
           </div>
         ))}
+      </section>
+
+      <section aria-labelledby="pred-temper">
+        <h3 id="pred-temper">{t('temp.title')}</h3>
+        <p className="note">{t('temp.intro')}</p>
+        {tallyBlock(temper.element)}
+        {tallyBlock(temper.dosha)}
+        {tallyBlock(temper.guna)}
+        {tallyBlock(temper.mode)}
+      </section>
+
+      <section aria-labelledby="pred-self">
+        <h3 id="pred-self">{t('pred.self.title')}</h3>
+        <p className="note">{t('pred.self.note')}</p>
+        <p>
+          {t('pred.self.influences', {
+            list: selfInfluences
+              .slice(0, 4)
+              .map((v) => `${planet(v.value)} (${Math.round(v.total * 10) / 10})`)
+              .join(', '),
+          })}
+        </p>
+        <p>
+          <strong>
+            {t('pred.self.summary', {
+              complexion: lookValue('complexion'),
+              build: lookValue('build'),
+              height: lookValue('height'),
+            })}
+          </strong>
+        </p>
+        <p className="pred-detail">{t('pred.self.explain')}</p>
+        <dl className="pred-look">
+          {LOOK_ORDER.map((dim) => {
+            const d = selfLook(dim);
+            if (!d?.leading) return null;
+            return (
+              <div key={dim}>
+                <dt>{t(`pred.dim.${dim}`)}</dt>
+                <dd>
+                  {t(`pred.look.${dim}.${d.leading.value}`)} <span className="muted">({grade(d)})</span>
+                  {lookWhy(d.values)}
+                </dd>
+              </div>
+            );
+          })}
+          {selfFeatures.length > 0 && (
+            <div>
+              <dt>{t('pred.dim.features')}</dt>
+              <dd>
+                {selfFeatures.map((v) => t(`pred.trait.${v.value}`)).join(', ')}
+                {lookWhy(selfFeatures)}
+              </dd>
+            </div>
+          )}
+        </dl>
       </section>
 
       <section aria-labelledby="pred-areas">

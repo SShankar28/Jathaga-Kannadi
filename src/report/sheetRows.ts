@@ -17,17 +17,30 @@ import type { RuleMatch } from '../rules/engine/evaluator';
 import { kpMarriage } from '../rules/kp/marriage';
 import { computeLife } from '../rules/predictions/life';
 import { computeTimeline } from '../rules/predictions/lifeTimeline';
+import { computeTemperament } from '../rules/predictions/temperament';
 import { computeMarriageTiming } from '../rules/predictions/marriageTiming';
 import { computePredictions, LOOK_DIMENSIONS } from '../rules/predictions/predict';
 import { computeYogams } from '../rules/yogams/detect';
 
 export type SheetSection =
-  'story' | 'doshams' | 'yogams' | 'personality' | 'life' | 'spouse' | 'ageGap' | 'timing' | 'kp';
+  | 'story'
+  | 'doshams'
+  | 'yogams'
+  | 'personality'
+  | 'nature'
+  | 'self'
+  | 'life'
+  | 'spouse'
+  | 'ageGap'
+  | 'timing'
+  | 'kp';
 export const SHEET_SECTIONS: SheetSection[] = [
   'story',
   'doshams',
   'yogams',
   'personality',
+  'nature',
+  'self',
   'life',
   'spouse',
   'ageGap',
@@ -133,6 +146,34 @@ export function buildValidationSheet(
         [msg(v.matches[0].rule.textKey), ...v.matches.flatMap((m) => m.facts)],
         ids(v.matches),
       );
+
+  // Nature and temperament – the lead of each tally and its levels.
+  const temper = computeTemperament(chart);
+  for (const tl of [temper.element, temper.dosha, temper.guna, temper.mode])
+    add(
+      'nature',
+      msg(`temp.${tl.kind}.title`),
+      tl.ranked.map((r) =>
+        msg('temp.balance', { terms: { value: `temp.value.${r.value}`, level: `temp.level.${r.level}` } }),
+      ),
+      'predictions/tables/temperament.json',
+    );
+
+  // The person's own appearance.
+  for (const dim of LOOK_DIMENSIONS) {
+    const d = pred.self.look.dimensions.find((x) => x.dimension === dim);
+    if (!d?.leading) continue;
+    add(
+      'self',
+      msg(`pred.dim.${dim}`),
+      [
+        msg('sheet.graded', {
+          terms: { value: `pred.look.${dim}.${d.leading.value}`, grade: `rule.grade.${d.grade}` },
+        }),
+      ],
+      `predictions/self.json + tables/planetTraits.json (${ids(d.leading.matches)})`,
+    );
+  }
 
   // Life areas, with the kinds of study and work.
   const life = computeLife(chart);

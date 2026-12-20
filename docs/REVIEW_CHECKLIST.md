@@ -124,3 +124,5 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Check the "Life story by dasa" rows of the review sheet against what really happened in the past periods of 3–5 known lives
 - [ ] Native Tamil review of all `life.*`, `pred.area.*`, `pred.field.*` strings
 - [ ] New areas – property, children, health (6th/8th lord rules), travel abroad indicators and weights (L7, L8)
+- [ ] Temperament weights and the sign-dosha table (L10); appearance factors (L11)
+- [ ] Read every detailed paragraph (`pred.*Detail.*`, `temp.detail.*`) in all three languages for accuracy and tone (L12)

@@ -833,3 +833,13 @@ details.dosham > summary {
 .life-periods li.life-current {
   font-weight: 600;
 }
+
+/* ---------- Detailed readings, temperament ---------- */
+.pred-detail {
+  line-height: 1.6;
+  margin: 0.25rem 0 0.5rem;
+}
+.temper {
+  border-left: 3px solid #e3d8c6;
+  padding-left: 0.75rem;
+}
