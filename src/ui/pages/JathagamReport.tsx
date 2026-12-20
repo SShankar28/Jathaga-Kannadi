@@ -148,6 +148,16 @@ export function JathagamReport({
           {chart.sensitivity.moonNearStarEdge && t('report.moonNearStarEdge')}
         </p>
       )}
+      {timeUnknown &&
+        (chart.sensitivity.moonRasiChangesThatDay || chart.sensitivity.moonStarChangesThatDay) && (
+          <p className="warning">
+            {t(
+              chart.sensitivity.moonRasiChangesThatDay
+                ? 'report.moonRasiChangesThatDay'
+                : 'report.moonStarChangesThatDay',
+            )}
+          </p>
+        )}
       {timeUnknown && chart.sensitivity.moonNearStarEdge && (
         <p className="warning soft">{t('report.moonNearStarEdge')}</p>
       )}

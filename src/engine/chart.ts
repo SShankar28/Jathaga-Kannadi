@@ -84,7 +84,17 @@ function birthTimeSensitivity(
     // Moon within 1° of a nakshatra edge (the birth star and the whole dasa sequence would change).
     lagnaNearEdge: lagnaDegree < EDGE.lagnaDegrees || lagnaDegree > 30 - EDGE.lagnaDegrees,
     moonNearStarEdge: inStar < EDGE.moonDegrees || inStar > NAKSHATRA_SPAN - EDGE.moonDegrees,
+    moonStarChangesThatDay: false,
+    moonRasiChangesThatDay: false,
   };
+  if (input.timeSource === 'unknown') {
+    // The clock time is a stand-in (noon), so check the Moon across the whole local day.
+    const dayStart = jd - (input.local.hour * 60 + input.local.minute) / 1440;
+    const moonAt = (x: number) => eph.body(x, 'Moon', settings.ayanamsa, settings.nodeType).siderealLongitude;
+    const [a, b] = [moonAt(dayStart), moonAt(dayStart + 1)];
+    result.moonStarChangesThatDay = nakshatraOf(a).index !== nakshatraOf(b).index;
+    result.moonRasiChangesThatDay = Math.floor(a / 30) !== Math.floor(b / 30);
+  }
   const moonPada = padaKey(moonLon);
   for (const shifted of [jd - FIVE_MINUTES, jd + FIVE_MINUTES]) {
     const l = computeLagna(eph, shifted, input.place.latitude, input.place.longitude, settings.ayanamsa);

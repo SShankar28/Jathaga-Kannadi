@@ -260,6 +260,9 @@ export interface Sensitivity {
   lagnaNearEdge: boolean;
   /** Moon within 1° of a nakshatra edge. */
   moonNearStarEdge: boolean;
+  /** Birth time unknown: does the Moon change nakshatra / rasi between 00:00 and 24:00 that day? */
+  moonStarChangesThatDay: boolean;
+  moonRasiChangesThatDay: boolean;
 }
 
 export interface Chart {
