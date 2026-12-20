@@ -7,6 +7,9 @@
  * lord, with its lord, Darakaraka, navamsa 7th, with the karaka). Each matched factor is then read
  * through tables/planetTraits.json for complexion, build, height and features – by turning it into a
  * rule of those dimensions with the same weight and facts, so the engine grades them the usual way.
+ *
+ * The person's own appearance works the same way from self.json: the lords of the lagna sign and of
+ * the navamsa lagna, planets in the lagna and planets aspecting it.
  */
 import type { Chart, PlanetId } from '../../engine/types';
 import {
@@ -19,6 +22,7 @@ import {
 import type { Rule } from '../engine/types';
 import ageGapRules from './ageGap.json';
 import personalityRules from './personality.json';
+import selfRules from './self.json';
 import spouseRules from './spouse.json';
 import bands from './tables/ageGapBands.json';
 import traits from './tables/planetTraits.json';
@@ -27,6 +31,7 @@ import traits from './tables/planetTraits.json';
 export const PERSONALITY_RULES = personalityRules as unknown as Rule[];
 export const SPOUSE_RULES = spouseRules as unknown as Rule[];
 export const AGE_GAP_RULES = ageGapRules as unknown as Rule[];
+export const SELF_RULES = selfRules as unknown as Rule[];
 
 type TraitRow = {
   complexion: string;
@@ -41,20 +46,21 @@ export const LOOK_DIMENSIONS = ['complexion', 'build', 'height'] as const;
 /** Which planet each derived appearance rule came from (rule id → planet), for the "Why?" text. */
 export const LOOK_PLANET = new Map<string, PlanetId>();
 
-/** Each spouse factor rule, re-aimed at one appearance dimension through the planet trait table. */
-function lookRules(): Rule[] {
-  return SPOUSE_RULES.flatMap((r) => {
+/** Each factor rule, re-aimed at one appearance dimension through the planet trait table. */
+function lookRules(factors: Rule[], topic: string): Rule[] {
+  return factors.flatMap((r) => {
     const planet = String(r.effect.planet);
     const row = TRAITS[planet];
     const one = (dim: string, value: string): Rule => {
       const id = `${r.id}.${dim}.${value}`;
       LOOK_PLANET.set(id, planet as PlanetId);
-      return { ...r, id, topic: 'spouse.look', effect: { [dim]: value, weight: r.effect.weight } };
+      return { ...r, id, topic, effect: { [dim]: value, weight: r.effect.weight } };
     };
     return [...LOOK_DIMENSIONS.map((d) => one(d, row[d])), ...row.features.map((f) => one('features', f))];
   });
 }
-const LOOK_RULES = lookRules();
+const LOOK_RULES = lookRules(SPOUSE_RULES, 'spouse.look');
+const SELF_LOOK_RULES = lookRules(SELF_RULES, 'self.look');
 
 export interface CharacterReading {
   planet: PlanetId;
@@ -74,6 +80,8 @@ export interface AgeGapReading {
 
 export interface Predictions {
   personality: TopicResult;
+  /** The person's own appearance: the planets that colour the lagna, and the look they give. */
+  self: { factors: TopicResult; look: TopicResult };
   spouse: {
     factors: TopicResult;
     look: TopicResult;
@@ -100,6 +108,10 @@ export function computePredictions(chart: Chart): Predictions {
     .map((v) => ({ planet: v.value as PlanetId, traits: TRAITS[v.value].character, influence: v }));
   return {
     personality: evaluateTopic(chart, PERSONALITY_RULES, 'personality'),
+    self: {
+      factors: evaluateTopic(chart, SELF_RULES, 'self.factor'),
+      look: evaluateTopic(chart, SELF_LOOK_RULES, 'self.look'),
+    },
     spouse: {
       factors,
       look: evaluateTopic(chart, LOOK_RULES, 'spouse.look'),

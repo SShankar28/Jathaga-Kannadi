@@ -1,0 +1,76 @@
+{
+  "_about": "Nature and temperament tallies (temperament.ts). Each factor adds its weight to the element, dosha, guna or pace it carries; a value's share of the total gives its level. All weights await astrologer review.",
+  "reviewStatus": "pending",
+  "source": "Planet doshas and gunas: BPHS ch. 3 (Rahu as Saturn, Ketu as Mars). Sign elements and modes: BPHS ch. 4. Sign doshas (fire pitta, earth vata, air mixed, water kapha): common practice (verify).",
+  "signElement": [
+    "fire",
+    "earth",
+    "air",
+    "water",
+    "fire",
+    "earth",
+    "air",
+    "water",
+    "fire",
+    "earth",
+    "air",
+    "water"
+  ],
+  "signMode": [
+    "movable",
+    "fixed",
+    "dual",
+    "movable",
+    "fixed",
+    "dual",
+    "movable",
+    "fixed",
+    "dual",
+    "movable",
+    "fixed",
+    "dual"
+  ],
+  "elementDosha": {
+    "fire": ["pitta"],
+    "earth": ["vata"],
+    "air": ["vata", "pitta", "kapha"],
+    "water": ["kapha"]
+  },
+  "planetDosha": {
+    "Sun": ["pitta"],
+    "Moon": ["vata", "kapha"],
+    "Mars": ["pitta"],
+    "Mercury": ["vata", "pitta", "kapha"],
+    "Jupiter": ["kapha"],
+    "Venus": ["vata", "kapha"],
+    "Saturn": ["vata"],
+    "Rahu": ["vata"],
+    "Ketu": ["pitta"]
+  },
+  "planetGuna": {
+    "Sun": "sattva",
+    "Moon": "sattva",
+    "Jupiter": "sattva",
+    "Mercury": "rajas",
+    "Venus": "rajas",
+    "Mars": "tamas",
+    "Saturn": "tamas",
+    "Rahu": "tamas",
+    "Ketu": "tamas"
+  },
+  "_weights": "element: the signs of the lagna, Moon, Sun, lagna lord and the other planets. dosha: lagna sign, Moon sign, lagna lord, planets in the lagna. guna: lagna lord, Moon-sign lord, planets in and aspecting the lagna. pace: lagna, Moon and Sun signs.",
+  "weights": {
+    "element": { "lagna": 3, "moon": 2, "sun": 1.5, "lagnaLord": 1, "other": 1 },
+    "dosha": { "lagna": 3, "moon": 2, "lagnaLord": 2, "inLagna": 2 },
+    "guna": { "lagnaLord": 3, "moonLord": 2, "inLagna": 2, "aspectsLagna": 1 },
+    "mode": { "lagna": 2, "moon": 2, "sun": 1 }
+  },
+  "_levels": "Share of the total: at least 'strong' is strong, at least 'moderate' is moderate, else light. A second value at least 'secondRatio' of the first is named with it (e.g. vata-pitta).",
+  "levels": {
+    "element": { "strong": 0.35, "moderate": 0.2 },
+    "dosha": { "strong": 0.45, "moderate": 0.25 },
+    "guna": { "strong": 0.45, "moderate": 0.25 },
+    "mode": { "strong": 0.45, "moderate": 0.25 }
+  },
+  "secondRatio": 0.75
+}

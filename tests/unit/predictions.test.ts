@@ -138,9 +138,17 @@ describe('every prediction rule fires on some chart and not on another (build sp
     const { ChartView } = await import('../../src/rules/chartView');
     const { dignityOf } = await import('../../src/engine/planets');
     const { navamsaRasi } = await import('../../src/engine/divisional');
-    const { PERSONALITY_RULES, AGE_GAP_RULES } = await import('../../src/rules/predictions/predict');
+    const { PERSONALITY_RULES, AGE_GAP_RULES, SELF_RULES } =
+      await import('../../src/rules/predictions/predict');
     const { LIFE_RULES, FIELD_RULES } = await import('../../src/rules/predictions/life');
-    const rules = [...PERSONALITY_RULES, ...SPOUSE_RULES, ...AGE_GAP_RULES, ...LIFE_RULES, ...FIELD_RULES];
+    const rules = [
+      ...PERSONALITY_RULES,
+      ...SPOUSE_RULES,
+      ...AGE_GAP_RULES,
+      ...LIFE_RULES,
+      ...FIELD_RULES,
+      ...SELF_RULES,
+    ];
     const fired = new Map(rules.map((r) => [r.id, [false, false]]));
     let seed = 42;
     const rnd = () => ((seed = (seed * 48271) % 2147483647) / 2147483647) * 360;
@@ -260,5 +268,70 @@ describe('life areas and the dasa life story (Chennai, Meenam lagna) – hand-ch
     expect(matched('foreign')).toEqual(['LIFE-foreign-L4-AWAY']);
     // One factor of weight 1 is below the "moderate" grade, so only a slight indication.
     expect(l.areas.find((a) => a.id === 'foreign')!.verdict).toBe('slightGood');
+  });
+});
+
+describe('nature, temperament, appearance and detailed texts', () => {
+  it('every detailed paragraph exists in all three languages', () => {
+    const keys = [
+      ...Array.from({ length: 12 }, (_, i) => `pred.lagnaDetail.${i}`),
+      ...Array.from({ length: 12 }, (_, i) => `pred.moonDetail.${i}`),
+      ...Array.from({ length: 27 }, (_, i) => `pred.starDetail.${i}`),
+      ...['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn', 'Rahu', 'Ketu'].map(
+        (p) => `pred.planetInLagnaDetail.${p}`,
+      ),
+      ...['kendra', 'trikona', 'dusthana', 'other'].map((x) => `pred.lagnaLordDetail.${x}`),
+      ...[
+        'fire',
+        'earth',
+        'air',
+        'water',
+        'vata',
+        'pitta',
+        'kapha',
+        'sattva',
+        'rajas',
+        'tamas',
+        'movable',
+        'fixed',
+        'dual',
+      ].flatMap((v) => [`temp.detail.${v}`, `temp.value.${v}`]),
+    ];
+    for (const d of Object.values(LANGS)) for (const k of keys) expect(d[k], k).toBeTypeOf('string');
+  });
+
+  it('self.json is valid and its texts exist', async () => {
+    const { SELF_RULES } = await import('../../src/rules/predictions/predict');
+    expect(validateRuleFile(SELF_RULES, 'self.json')).toEqual([]);
+    for (const r of SELF_RULES)
+      for (const d of Object.values(LANGS)) expect(d[r.textKey], r.textKey).toBeTypeOf('string');
+  });
+
+  it('Chennai temperament, by hand: air 4.5 + earth 4 lead; kapha; sattva; dual', async () => {
+    const { computeTemperament } = await import('../../src/rules/predictions/temperament');
+    const t = computeTemperament(await chennai());
+    const score = (tl: { ranked: { value: string; score: number }[] }) =>
+      Object.fromEntries(tl.ranked.map((r) => [r.value, r.score]));
+    // Lagna Meenam (water 3), Moon Kanni (earth 2), Sun Kumbham (air 1.5), lagna lord Jupiter in Mithunam
+    // (air 1), Mars and Venus in Makaram (earth 1 + 1), Mercury in Kumbham (air 1), Jupiter (air 1),
+    // Saturn in Dhanusu (fire 1).
+    expect(score(t.element)).toEqual({ air: 4.5, earth: 4, water: 3, fire: 1 });
+    expect(t.element.lead).toEqual(['air', 'earth']);
+    // Lagna water → kapha 3, Moon earth → vata 2, lagna lord Jupiter → kapha 2; nothing in the lagna.
+    expect(score(t.dosha)).toEqual({ kapha: 5, vata: 2, pitta: 0 });
+    expect(t.dosha.lead).toEqual(['kapha']);
+    // Jupiter sattva 3, Moon-sign lord Mercury rajas 2, Moon aspects the lagna sattva 1.
+    expect(score(t.guna)).toEqual({ sattva: 4, rajas: 2, tamas: 0 });
+    // Lagna and Moon in dual signs (2 + 2), Sun in a fixed sign (1).
+    expect(score(t.mode)).toEqual({ dual: 4, fixed: 1, movable: 0 });
+  });
+
+  it('Chennai appearance: Jupiter (lagna lord) leads, then the Sun (navamsa lagna lord)', async () => {
+    const { computePredictions } = await import('../../src/rules/predictions/predict');
+    const p = computePredictions(await chennai());
+    const planets = p.self.factors.dimensions
+      .find((d) => d.dimension === 'planet')!
+      .values.map((v) => v.value);
+    expect(planets.slice(0, 2)).toEqual(['Jupiter', 'Sun']);
   });
 });

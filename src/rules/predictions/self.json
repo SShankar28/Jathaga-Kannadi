@@ -1,0 +1,466 @@
+[
+  {
+    "id": "SELF-LAGNA-Sun",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [4]
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Sun",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [4]
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Moon",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [3]
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Moon",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [3]
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Mars",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [0, 7]
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Mars",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [0, 7]
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Mercury",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [2, 5]
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Mercury",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [2, 5]
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Jupiter",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [8, 11]
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Jupiter",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [8, 11]
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Venus",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [1, 6]
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Venus",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [1, 6]
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-LAGNA-Saturn",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "inRasi": [9, 10]
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.lagnaSign"
+  },
+  {
+    "id": "SELF-NAVL-Saturn",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Lagna",
+      "navamsaRasi": [9, 10]
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 2
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.navLagna"
+  },
+  {
+    "id": "SELF-IN1-Sun",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Sun",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Sun"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Sun",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Sun",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Sun",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Sun"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Moon",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Moon",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Moon",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Moon",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Moon",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Moon", "combust:Moon"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Mars",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Mars",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Mars",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Mars",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Mars",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mars", "combust:Mars"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Mercury",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Mercury",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Mercury",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Mercury",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Mercury",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Mercury", "combust:Mercury"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Jupiter",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Jupiter",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Jupiter",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Jupiter",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Jupiter",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Jupiter", "combust:Jupiter"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Venus",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Venus",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Venus",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Venus",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Venus",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Venus", "combust:Venus"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Saturn",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Saturn",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 3
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-ASP1-Saturn",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Saturn",
+      "aspectsHouse": 1
+    },
+    "effect": {
+      "planet": "Saturn",
+      "weight": 1.5
+    },
+    "strengthModifiers": ["dignity:Saturn", "combust:Saturn"],
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.aspects1"
+  },
+  {
+    "id": "SELF-IN1-Rahu",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Rahu",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Rahu",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  },
+  {
+    "id": "SELF-IN1-Ketu",
+    "topic": "self.factor",
+    "when": {
+      "planet": "Ketu",
+      "inHouse": 1
+    },
+    "effect": {
+      "planet": "Ketu",
+      "weight": 3
+    },
+    "source": "Brihat Jataka ch. 2 / Saravali – the body from the lagna, its navamsa and planets on it; planet descriptions BPHS ch. 3 (verify)",
+    "reviewStatus": "pending",
+    "textKey": "pred.self.factor.in1"
+  }
+]
