@@ -161,3 +161,11 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Native Tamil review of all `guide.*` texts.
 - [ ] Porutham: confirm the document's pass rules and verdict bands (DECISIONS M2–M4) with the astrologer.
 - [ ] Good days: compare a month of results with a printed panchangam (thithi, star, Rahu kalam) and confirm the checks in goodDays.json.
+
+## Matching beyond the star porutham (owner's methodology document)
+
+- [ ] Overlay rules: which planets count for a natural fit, and whether the 4th/8th Moon and 5° Mars orbs are right.
+- [ ] Ezharai Sani overlap: should a shared period be flagged even when only the first or last phase overlaps?
+- [ ] Style-fit wording for each pair of Moon elements.
+- [ ] "What a partner may like": add the lagna and 7th-house reading the document describes, or keep Venus and Moon only.
+- [ ] Tamil and Tanglish wording of the new paragraphs in the Predictions, Guidance and matching pages (native-speaker review).

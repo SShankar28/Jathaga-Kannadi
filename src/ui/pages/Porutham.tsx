@@ -16,10 +16,12 @@ interface Props {
   onSettingsChange: (s: Settings) => void;
   ayanamsaNames: Record<number, string>;
   eph: Ephemeris | null;
+  /** Today, for the timing-fit check. */
+  nowJd: number;
   onStartAgain: () => void;
 }
 
-export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, onStartAgain }: Props) {
+export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, nowJd, onStartAgain }: Props) {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>('bride');
   const [bride, setBride] = useState<BirthInput | null>(null);
@@ -39,6 +41,7 @@ export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, onSta
         groom={groom}
         settings={settings}
         eph={eph}
+        nowJd={nowJd}
         onEditBride={() => go('bride')}
         onEditGroom={() => go('groom')}
         onStartAgain={onStartAgain}

@@ -131,6 +131,7 @@ export function App() {
             onSettingsChange={setSettings}
             ayanamsaNames={ayanamsaNames}
             eph={eph}
+            nowJd={nowJd}
             onStartAgain={startAgain}
           />
         )}

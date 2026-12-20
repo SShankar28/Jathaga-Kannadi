@@ -1,7 +1,8 @@
 /**
  * PoruthamReport.tsx – the 10-porutham result: red Rajju/Vedhai banners first, both people's Moon
  * placements, total and verdict, the table with a "Why?" line per porutham, the same-star notice,
- * settings used and the disclaimer.
+ * both people's doshams, the checks beyond the star match (overlays, Ezharai Sani timing, Moon-element
+ * style, what each may like; src/rules/porutham/beyond.ts), settings used and the disclaimer.
  */
 import { useMemo } from 'react';
 import { computeChart } from '../../engine/chart';
@@ -11,11 +12,12 @@ import { poruthamFileName } from '../../report/fileName';
 import { PrintFrame } from '../../report/PrintView';
 import { usePrint } from '../../report/usePrint';
 import { computeDoshams, hasSevvai, type DoshamResult } from '../../rules/doshams/detect';
+import { overlays, partnerLikes, saturnOverlap, styleFit, type Overlay } from '../../rules/porutham/beyond';
 import { scorePorutham, type PoruthamResult } from '../../rules/porutham/scoring';
 import { DoshamList } from '../components/DoshamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { SettingsUsed } from '../components/SettingsUsed';
-import { formatLocalInput } from '../format';
+import { formatJdDate, formatLocalInput } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
@@ -24,6 +26,7 @@ interface Props {
   groom: BirthInput;
   settings: Settings;
   eph: Ephemeris;
+  nowJd: number;
   onEditBride: () => void;
   onEditGroom: () => void;
   onStartAgain: () => void;
@@ -36,6 +39,8 @@ type Computed =
       result: PoruthamResult;
       brideDoshams: DoshamResult[];
       groomDoshams: DoshamResult[];
+      overlays: Overlay[];
+      saturn: [number, number][];
     }
   | { error: string };
 
@@ -49,6 +54,7 @@ export function PoruthamReport({
   groom,
   settings,
   eph,
+  nowJd,
   onEditBride,
   onEditGroom,
   onStartAgain,
@@ -65,11 +71,13 @@ export function PoruthamReport({
         result: scorePorutham(moonOf(b), moonOf(g)),
         brideDoshams: computeDoshams(b),
         groomDoshams: computeDoshams(g),
+        overlays: overlays(b, g),
+        saturn: saturnOverlap(b, g, eph, nowJd),
       };
     } catch (e) {
       return { error: e instanceof Error && e.message.includes('.') ? e.message : 'error.calculation' };
     }
-  }, [bride, groom, settings, eph]);
+  }, [bride, groom, settings, eph, nowJd]);
 
   if ('error' in computed) {
     return (
@@ -223,6 +231,8 @@ function PoruthamBody({ computed, print = false }: { computed: Done; print?: boo
         </div>
       </section>
 
+      <Beyond computed={computed} print={print} />
+
       {print ? (
         <section className="print-section">
           <h3>{t('porutham.bride')}</h3>
@@ -277,4 +287,69 @@ function SevvaiNote({ bride, groom }: { bride: DoshamResult[]; groom: DoshamResu
   if (b && g) return <p className="warning soft">{t('porutham.sevvaiBoth')}</p>;
   if (b || g) return <p className="warning soft">{t('porutham.sevvaiOne')}</p>;
   return null;
+}
+
+/** Matching beyond the star porutham, written as short paragraphs. */
+function Beyond({ computed, print }: { computed: Done; print: boolean }) {
+  const { t } = useI18n();
+  const { bride, groom } = computed;
+  const style = styleFit(bride, groom);
+  const timeUnknown = bride.input.timeSource === 'unknown' || groom.input.timeSource === 'unknown';
+  const date = (jd: number) => formatJdDate(jd, bride.time);
+  const likes = (roleKey: string, chart: Chart) => {
+    const l = partnerLikes(chart);
+    return (
+      <div>
+        <h4>{t(roleKey)}</h4>
+        <p className="pred-detail">
+          {t(`match.likes.venus.${l.venus}`)} {t(`match.needs.moon.${l.moon}`)}
+        </p>
+      </div>
+    );
+  };
+  return (
+    <section
+      className={print ? 'card print-section' : 'card'}
+      aria-labelledby={print ? undefined : 'beyond-h'}
+    >
+      <h3 id={print ? undefined : 'beyond-h'}>{t('match.beyond.title')}</h3>
+      <p className="note">{t('match.beyond.intro')}</p>
+
+      <h4>{t('match.overlay.title')}</h4>
+      <p className="pred-detail">
+        {computed.overlays.length
+          ? computed.overlays.map((o) => t(`match.overlay.${o}`)).join(' ')
+          : t('match.overlay.none')}{' '}
+        {timeUnknown && t('match.overlay.timeNote')}
+      </p>
+
+      <h4>{t('match.saturn.title')}</h4>
+      <p className="pred-detail">
+        {computed.saturn.length
+          ? t('match.saturn.overlap', {
+              spans: computed.saturn
+                .map(([a, b]) => t('pred.timing.dates', { start: date(a), end: date(b) }))
+                .join('; '),
+            })
+          : t('match.saturn.apart')}
+      </p>
+
+      <h4>{t('match.style.title')}</h4>
+      <p className="pred-detail">
+        {'same' in style
+          ? t('match.style.same', { element: t(`temp.value.${style.same}`) })
+          : t(`match.style.${style.pair}`)}
+      </p>
+
+      <h4>{t('match.likes.title')}</h4>
+      <div className="porutham-people">
+        {likes('porutham.bride', bride)}
+        {likes('porutham.groom', groom)}
+      </div>
+      <p className="note">{t('match.likes.respect')}</p>
+      <p>
+        <strong>{t('match.closing')}</strong>
+      </p>
+    </section>
+  );
 }
