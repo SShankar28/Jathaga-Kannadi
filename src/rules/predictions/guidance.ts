@@ -6,7 +6,7 @@
  * (a labelled range and the attraction periods) and children (promise, a labelled range, timing).
  *
  * Pure: chart facts in, i18n keys and dated periods out. Tables and every open threshold are in
- * guidance.json (reviewStatus: pending). Transits (Saturn, Jupiter) come in through `eph`.
+ * tables/guidance.json (reviewStatus: pending). Transits (Saturn, Jupiter) come in through `eph`.
  */
 import type { Ephemeris } from '../../engine/ephemeris';
 import { rasiLord } from '../../engine/nakshatra';
@@ -14,7 +14,7 @@ import type { Chart, DasaPeriod, GrahaId, PlanetPosition } from '../../engine/ty
 import { saturnPeriods } from '../gochara/gochara';
 import { staysIn } from '../gochara/rasiPalan';
 import { computeYogams } from '../yogams/detect';
-import g from './guidance.json';
+import g from './tables/guidance.json';
 
 const YEAR = 365.25;
 const STRONG = g.strongDignities as string[];
