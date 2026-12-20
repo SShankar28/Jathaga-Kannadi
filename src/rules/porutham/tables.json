@@ -1,7 +1,7 @@
 {
   "_about": "Scoring tables for the 10 Tamil poruthams. Counts go FROM the bride's star/rasi TO the groom's, counting the bride's own star/rasi as 1. Star attributes (ganam, yoni, rajju, vedhai) are in src/data/nakshatras.json.",
   "reviewStatus": "pending",
-  "source": "Standard Tamil porutham tables as commonly published in Tamil almanacs; build spec §7.6. Every table below needs the owner's / astrologer's confirmation.",
+  "source": "Standard Tamil porutham tables as commonly published in Tamil almanacs; build spec §7.6. Every table below needs the owner's / astrologer's confirmation. Pass rules, Vasya table and verdict follow the owner's methodology document (Dec 2026), chosen by the owner.",
   "dinam": {
     "goodCounts": [2, 4, 6, 8, 9, 11, 13, 15, 17, 18, 20, 22, 24, 26, 27],
     "mediumCounts": [],
@@ -9,11 +9,13 @@
   },
   "ganam": {
     "same": 1,
-    "devaManushya": 0.5,
+    "devaManushya": 1,
     "withRakshasa": 0,
-    "note": "Some traditions accept a Rakshasa groom with a Deva/Manushya bride; not applied by default."
+    "note": "Same ganam, or Deva with Manushya → match (1). A Rakshasa partner with a non-Rakshasa partner → 0 (methodology doc)."
   },
-  "mahendram": { "goodCounts": [4, 7, 10, 13, 16, 19, 22, 25] },
+  "mahendram": {
+    "goodCounts": [4, 7, 10, 13, 16, 19, 22, 25]
+  },
   "streeDeergham": {
     "goodAbove": 13,
     "mediumFrom": 7,
@@ -30,7 +32,8 @@
       ["cow", "tiger"]
     ],
     "friendPairs": [],
-    "note": "Same animal → 1; enemy pair → 0; any other pair → 0.5 unless listed in friendPairs (→ 1)."
+    "note": "Same animal → 1 (best); enemy pair → 0; any other pair → otherScore (1: the methodology doc counts any non-enemy pair as a match).",
+    "otherScore": 1
   },
   "rasi": {
     "scoreByCount": {
@@ -45,9 +48,9 @@
       "9": 1,
       "10": 1,
       "11": 1,
-      "12": 0
+      "12": 1
     },
-    "note": "Counts 6/8 (shashtashtakam) and 2/12 (dwirdwadasam) fail. Counts above 6 are good (7 best); 3, 4, 5 medium. Same rasi with a different star → good."
+    "note": "Counts 7 (best), 9, 10, 11, 12 match, and 1 with different stars. 6/8 (shashtashtakam) fail; 2 fails; 3–5 weak (0.5). Methodology doc."
   },
   "rasiAthipathi": {
     "note": "Natural friendship from src/data/planets.json, checked both ways: same lord or friends both ways → 1; any enemy → 0; otherwise → 0.5."
@@ -60,14 +63,15 @@
       "3": [7, 8],
       "4": [6],
       "5": [1, 11],
-      "6": [9],
+      "6": [9, 5],
       "7": [3],
       "8": [11],
       "9": [0, 10],
-      "10": [0],
+      "10": [11],
       "11": [9]
     },
-    "note": "Rasi → the rasis it holds vasiyam over (0 = Mesham). Mutual → 1; one way → 0.5; none → 0."
+    "note": "Rasi → the rasis it attracts (0 = Mesham), per the methodology doc. Either way (or both) → match (1); none → 0.",
+    "oneWay": 1
   },
   "ekaNakshatram": {
     "allowed": [],
@@ -76,8 +80,19 @@
     "note": "Same-star rules differ widely between traditions, so these lists are intentionally empty until the owner supplies them. Until then a same-star pair shows a notice asking the user to consult an astrologer."
   },
   "bands": [
-    { "min": 8, "key": "uthamam" },
-    { "min": 6, "key": "madhyamam" },
-    { "min": 0, "key": "notRecommended" }
-  ]
+    {
+      "min": 7,
+      "key": "uthamam"
+    },
+    {
+      "min": 5,
+      "key": "madhyamam"
+    },
+    {
+      "min": 0,
+      "key": "adhamam"
+    }
+  ],
+  "bandsNote": "Bands count the poruthams that fully match (score 1): 7 or more uthamam, 5–6 madhyamam, 4 or fewer adhamam. If Rajju or Vedhai fails the verdict is \"not recommended\" whatever the count (methodology doc).",
+  "mainFive": ["dinam", "ganam", "yoni", "rasi", "rajju"]
 }

@@ -12,7 +12,7 @@
  *    So the first mahadasa "started" before birth, at birth − elapsed fraction × years.
  *  - Bhukti of lord B inside mahadasa of lord M: M years × B years / 120, starting with M itself.
  *  - Antharam: the same proportion applied inside each bhukti, starting with the bhukti lord.
- * Year length: 365.25 days by default (setting; pending confirmation, see DECISIONS.md).
+ * Year length: 365.2425 days by default (setting; owner's methodology document, see DECISIONS.md).
  */
 import { VIMSHOTTARI_ORDER, VIMSHOTTARI_YEARS, nakshatraOf } from '../nakshatra';
 import type { DasaPeriod, GrahaId, VimshottariDasa } from '../types';

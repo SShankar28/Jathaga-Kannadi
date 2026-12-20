@@ -58,12 +58,16 @@ export interface PoruthamRow {
   critical: boolean;
 }
 
-export type Band = 'uthamam' | 'madhyamam' | 'notRecommended';
+export type Band = 'uthamam' | 'madhyamam' | 'adhamam' | 'notRecommended';
 export type EkaNakshatram = 'allowed' | 'medium' | 'notAllowed' | 'unknown';
 
 export interface PoruthamResult {
   rows: PoruthamRow[];
   total: number;
+  /** Poruthams that fully match (score 1) – the verdict is based on this count. */
+  passes: number;
+  /** Of the five many families weigh most (Dinam, Ganam, Yoni, Rasi, Rajju), how many match. */
+  mainFivePasses: number;
   band: Band;
   criticalFailures: PoruthamId[];
   /** Set when both have the same star; the traditional same-star rules then apply. */
@@ -172,7 +176,7 @@ function yoni(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   else if (pairIn(tables.yoni.enemyPairs)) [score, reasonKey] = [0, 'porutham.reason.enemyYoni'];
   else if (pairIn(tables.yoni.friendPairs as string[][]))
     [score, reasonKey] = [1, 'porutham.reason.friendYoni'];
-  else [score, reasonKey] = [0.5, 'porutham.reason.neutralYoni'];
+  else [score, reasonKey] = [tables.yoni.otherScore as Score, 'porutham.reason.neutralYoni'];
   return {
     id: 'yoni',
     score,
@@ -189,7 +193,7 @@ function rasi(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   const reasonKey =
     count === 6 || count === 8
       ? 'porutham.reason.shashtashtakam'
-      : count === 2 || count === 12
+      : count === 2
         ? 'porutham.reason.dwirdwadasam'
         : reason(score);
   return {
@@ -241,7 +245,8 @@ function vasiyam(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   let score: Score;
   let reasonKey: string;
   if (brideOverGroom && groomOverBride) [score, reasonKey] = [1, 'porutham.reason.vasiyamMutual'];
-  else if (brideOverGroom || groomOverBride) [score, reasonKey] = [0.5, 'porutham.reason.vasiyamOneWay'];
+  else if (brideOverGroom || groomOverBride)
+    [score, reasonKey] = [tables.vasiyam.oneWay as Score, 'porutham.reason.vasiyamOneWay'];
   else [score, reasonKey] = [0, 'porutham.reason.vasiyamNone'];
   return {
     id: 'vasiyam',
@@ -285,8 +290,10 @@ function reason(score: Score): string {
       : 'porutham.reason.notGood';
 }
 
-export function bandOf(total: number): Band {
-  return tables.bands.find((b) => total >= b.min)!.key as Band;
+/** Verdict from the number of fully matching poruthams; any Rajju or Vedhai failure overrides it. */
+export function bandOf(passes: number, critical = false): Band {
+  if (critical) return 'notRecommended';
+  return tables.bands.find((b) => passes >= b.min)!.key as Band;
 }
 
 function ekaNakshatram(s: number): EkaNakshatram {
@@ -311,11 +318,16 @@ export function scorePorutham(bride: MoonPlacement, groom: MoonPlacement): Porut
     vedhai,
   ].map((f) => f(bride, groom));
   const total = rows.reduce((s, r) => s + r.score, 0);
+  const passes = rows.filter((r) => r.score === 1).length;
+  const mainFivePasses = rows.filter((r) => r.score === 1 && tables.mainFive.includes(r.id)).length;
+  const criticalFailures = rows.filter((r) => r.critical).map((r) => r.id);
   return {
     rows,
     total,
-    band: bandOf(total),
-    criticalFailures: rows.filter((r) => r.critical).map((r) => r.id),
+    passes,
+    mainFivePasses,
+    band: bandOf(passes, criticalFailures.length > 0),
+    criticalFailures,
     ekaNakshatram: bride.star === groom.star ? ekaNakshatram(bride.star) : null,
   };
 }

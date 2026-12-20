@@ -83,7 +83,7 @@ export interface Settings {
   rahuKetuSpecialAspects: boolean;
   sunriseMode: SunriseMode;
   tamilMonthDayOneRule: TamilMonthDayOneRule;
-  /** Length of a dasa year in days (default 365.25). */
+  /** Length of a dasa year in days (default 365.2425). */
   dasaYearDays: number;
   /** Show Uranus, Neptune, Pluto in tables (hidden by default). */
   showOuterPlanets: boolean;

@@ -51,25 +51,25 @@ describe('porutham', () => {
     expect(row(0, 5, 'streeDeergham').score).toBe(0); // count 6
   });
 
-  it('ganam: same 1, Deva–Manushya 0.5, with Rakshasa 0', () => {
+  it('ganam: same 1, Deva–Manushya 1, with Rakshasa 0', () => {
     expect(row(0, 4, 'ganam').score).toBe(1); // Deva–Deva
-    expect(row(0, 1, 'ganam').score).toBe(0.5); // Deva–Manushya
+    expect(row(0, 1, 'ganam').score).toBe(1); // Deva–Manushya
     expect(row(0, 2, 'ganam').score).toBe(0); // Deva–Rakshasa
   });
 
-  it('yoni: same animal 1, enemy pair 0, otherwise 0.5', () => {
+  it('yoni: same animal 1, enemy pair 0, any other pair 1', () => {
     expect(row(0, 23, 'yoni').score).toBe(1); // horse–horse
     expect(row(0, 14, 'yoni').score).toBe(0); // horse–buffalo
-    expect(row(0, 1, 'yoni').score).toBe(0.5); // horse–elephant
+    expect(row(0, 1, 'yoni').score).toBe(1); // horse–elephant
   });
 
-  it('rasi porutham fails at 6/8 and 2/12', () => {
+  it('rasi porutham fails at 6/8 and 2, matches at 12 (methodology doc)', () => {
     const r = (b: number, g: number) =>
       scorePorutham({ star: 0, rasi: b }, { star: 0, rasi: g }).rows.find((x) => x.id === 'rasi')!;
     expect(r(0, 5).score).toBe(0);
     expect(r(0, 7).score).toBe(0);
     expect(r(0, 1).score).toBe(0);
-    expect(r(0, 11).score).toBe(0);
+    expect(r(0, 11).score).toBe(1);
     expect(r(0, 6).score).toBe(1);
     expect(r(0, 5).reasonKey).toBe('porutham.reason.shashtashtakam');
   });
@@ -86,9 +86,11 @@ describe('porutham', () => {
 
   it('bands and eka nakshatram', () => {
     expect(bandOf(10)).toBe('uthamam');
-    expect(bandOf(8)).toBe('uthamam');
-    expect(bandOf(7.5)).toBe('madhyamam');
-    expect(bandOf(5.5)).toBe('notRecommended');
+    expect(bandOf(7)).toBe('uthamam');
+    expect(bandOf(6)).toBe('madhyamam');
+    expect(bandOf(5)).toBe('madhyamam');
+    expect(bandOf(4)).toBe('adhamam');
+    expect(bandOf(9, true)).toBe('notRecommended');
     expect(scorePorutham(place(3), place(3)).ekaNakshatram).toBe('unknown');
     expect(scorePorutham(place(3), place(4)).ekaNakshatram).toBeNull();
   });
@@ -104,5 +106,20 @@ describe('porutham', () => {
       }
     expect(lines.length).toBe(729);
     expect(lines.join('\n')).toMatchSnapshot();
+  });
+
+  it('vasiyam follows the methodology table, one way is enough', () => {
+    const v = (b: number, g: number) =>
+      scorePorutham({ star: 0, rasi: b }, { star: 0, rasi: g }).rows.find((x) => x.id === 'vasiyam')!.score;
+    expect(v(6, 5)).toBe(1); // Thulam → Kanni
+    expect(v(10, 11)).toBe(1); // Kumbam → Meenam
+    expect(v(10, 0)).toBe(0); // Kumbam – Mesham: neither way
+    expect(v(1, 0)).toBe(0); // Rishabam – Mesham: neither way
+  });
+
+  it('passes and main five', () => {
+    const r = scorePorutham({ star: 0, rasi: 0 }, { star: 13, rasi: 6 });
+    expect(r.passes).toBe(r.rows.filter((x) => x.score === 1).length);
+    expect(r.mainFivePasses).toBeLessThanOrEqual(5);
   });
 });

@@ -147,7 +147,8 @@ function PoruthamBody({ computed, print = false }: { computed: Done; print?: boo
       <section className="card porutham-score" aria-live="polite">
         <div>
           <span className="label">{t('porutham.totalLabel')}</span>
-          <span className="big-number">{t('porutham.total', { total: result.total })}</span>
+          <span className="big-number">{t('porutham.passes', { n: result.passes })}</span>
+          <span className="muted">{t('porutham.mainFive', { n: result.mainFivePasses })}</span>
         </div>
         <div>
           <span className="label">{t('porutham.verdict')}</span>
