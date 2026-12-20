@@ -6,6 +6,7 @@
  * offset that will be used → Calculate.
  */
 import { useMemo, useState } from 'react';
+import { IANAZone } from 'luxon';
 import { formatOffset, resolveBirthTime } from '../../engine/time';
 import type { BirthInput, Gender, OverlapChoice, Place, Settings } from '../../engine/types';
 import {
@@ -18,7 +19,7 @@ import {
 } from '../../engine/validate';
 import { PlaceSearch } from '../components/PlaceSearch';
 import { SettingsPanel } from '../components/SettingsPanel';
-import { formatLocalInput } from '../format';
+import { formatLocalInput, formatUtcGmt } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
@@ -100,6 +101,14 @@ const num = (s: string) => (s.trim() === '' ? undefined : Number(s));
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 const pad2 = (n: number) => String(n).padStart(2, '0');
 
+/** Every time zone with its UTC offset on the given date (or today), sorted by offset then name. */
+function zonesWithOffsets(atMs: number): { zone: string; offset: number }[] {
+  return allTimeZones()
+    .map((zone) => ({ zone, offset: IANAZone.create(zone).offset(atMs) }))
+    .filter((z) => Number.isFinite(z.offset))
+    .sort((a, b) => a.offset - b.offset || a.zone.localeCompare(b.zone));
+}
+
 function allTimeZones(): string[] {
   try {
     return Intl.supportedValuesOf('timeZone');
@@ -137,7 +146,14 @@ export function JathagamForm({
   const [timeError, setTimeError] = useState<string | null>(null);
   const [overlap, setOverlap] = useState<{ input: BirthInput; offsets: [number, number] } | null>(null);
   const [confirming, setConfirming] = useState<BirthInput | null>(null);
-  const zones = useMemo(() => allTimeZones(), []);
+  // Offsets as they were on the birth date (zones change their offsets over the years), else today
+  // (read once when the form opens).
+  const [openedMs] = useState(() => Date.now());
+  const zoneDate =
+    f.year !== '' && f.month !== '' && f.day !== ''
+      ? Date.UTC(Number(f.year), Number(f.month) - 1, Number(f.day), 12)
+      : openedMs;
+  const zones = useMemo(() => zonesWithOffsets(zoneDate), [zoneDate]);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }));
 
   const requiredFilled =
@@ -407,8 +423,8 @@ export function JathagamForm({
               <select value={f.timeZone} onChange={(e) => set('timeZone', e.target.value)}>
                 <option value="">{t('form.select')}</option>
                 {zones.map((z) => (
-                  <option key={z} value={z}>
-                    {z}
+                  <option key={z.zone} value={z.zone}>
+                    {formatUtcGmt(z.offset)} · {z.zone.replace(/_/g, ' ')}
                   </option>
                 ))}
               </select>

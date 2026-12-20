@@ -9,7 +9,7 @@ import type { Ephemeris } from '../engine/ephemeris';
 import type { Chart } from '../engine/types';
 import type { Finding } from '../rules/chartView';
 import { SettingsUsed } from '../ui/components/SettingsUsed';
-import { formatJdDate, formatLocalInput } from '../ui/format';
+import { formatJdDate, formatLocalInput, formatUtcGmt } from '../ui/format';
 import { useI18n } from '../ui/i18nContext';
 import { PrintFrame } from './PrintView';
 import { buildValidationSheet, SHEET_SECTIONS } from './sheetRows';
@@ -42,7 +42,8 @@ export function ValidationSheet({ chart, eph, nowJd }: { chart: Chart; eph: Ephe
           </dd>
           <dt>{t('sheet.place')}</dt>
           <dd>
-            {p.name} ({p.latitude.toFixed(4)}°, {p.longitude.toFixed(4)}°, {p.timeZone})
+            {p.name} ({p.latitude.toFixed(4)}°, {p.longitude.toFixed(4)}°,{' '}
+            {formatUtcGmt(chart.time.offsetMinutes)} · {p.timeZone})
           </dd>
         </dl>
         <SettingsUsed chart={chart} />

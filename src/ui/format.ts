@@ -2,7 +2,7 @@
  * format.ts – turns engine numbers (Julian Days, degrees, offsets) into display text.
  * Dates/times are always shown in the birth place's zone (or the manual offset).
  */
-import { localDateTimeOf } from '../engine/time';
+import { formatOffset, localDateTimeOf } from '../engine/time';
 import type { LocalDateTime, TimeResolution } from '../engine/types';
 import { t, type Lang } from '../i18n/t';
 
@@ -44,6 +44,12 @@ export function formatJdTime(
 export function formatJdDate(jd: number, time: TimeResolution): string {
   const dt = localDateTimeOf(jd, time);
   return `${pad(dt.day)}-${pad(dt.month)}-${dt.year}`;
+}
+
+/** A UTC offset in both common styles, e.g. "UTC+05:30 (GMT+05:30)". */
+export function formatUtcGmt(minutes: number): string {
+  const utc = formatOffset(minutes);
+  return `${utc} (${utc.replace('UTC', 'GMT')})`;
 }
 
 /** Degree within a rasi as 03° 45′ 12″. */

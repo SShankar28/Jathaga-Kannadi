@@ -4,9 +4,8 @@
  */
 import { ayanamsaLabelKey } from '../../engine/ayanamsa';
 import { formatDms } from '../../engine/math';
-import { formatOffset } from '../../engine/time';
 import type { Chart } from '../../engine/types';
-import { formatCoordinates } from '../format';
+import { formatCoordinates, formatUtcGmt } from '../format';
 import { useI18n } from '../i18nContext';
 
 export function SettingsUsed({ chart }: { chart: Chart }) {
@@ -32,7 +31,7 @@ export function SettingsUsed({ chart }: { chart: Chart }) {
     [t('form.node'), t(`node.${s.nodeType}`)],
     [
       t('settings.zone'),
-      t('settings.zoneValue', { zone: tm.zoneId, offset: formatOffset(tm.offsetMinutes) }) +
+      t('settings.zoneValue', { zone: tm.zoneId, offset: formatUtcGmt(tm.offsetMinutes) }) +
         (zoneFlags.length ? ` (${zoneFlags.join(', ')})` : ''),
     ],
     [t('settings.coordinates'), formatCoordinates(chart.input.place.latitude, chart.input.place.longitude)],

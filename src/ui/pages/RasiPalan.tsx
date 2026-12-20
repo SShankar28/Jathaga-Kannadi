@@ -24,7 +24,7 @@ import {
 } from '../../rules/gochara/rasiPalan';
 import { PanchangamRows } from '../components/PanchangamTable';
 import { PlaceSearch } from '../components/PlaceSearch';
-import { formatCivilDate, formatClock } from '../format';
+import { formatCivilDate, formatClock, formatUtcGmt } from '../format';
 import { useI18n } from '../i18nContext';
 
 const S = DEFAULT_SETTINGS;
@@ -132,7 +132,9 @@ export function RasiPalan({
               {t('palan.keepCity', { city: city.name })}
             </button>
           )}
-          <p className="muted">{t('palan.cityNote', { city: city.name, zone: city.timeZone })}</p>
+          <p className="muted">
+            {t('palan.cityNote', { city: city.name, zone: formatUtcGmt(today.offset) })}
+          </p>
         </div>
       </div>
 
