@@ -13,6 +13,8 @@ export function PlanetTable({ chart, showOuter }: { chart: Chart; showOuter: boo
   );
   const yesNo = (b: boolean) => (b ? t('common.yes') : '—');
   const L = chart.lagna;
+  // Birth time unknown: nothing that depends on the lagna (its row, houses, aspects by house).
+  const noLagna = chart.input.timeSource === 'unknown';
   return (
     <div className="table-scroll">
       <table className="data">
@@ -24,31 +26,33 @@ export function PlanetTable({ chart, showOuter }: { chart: Chart; showOuter: boo
             <th>{t('col.nakshatraPada')}</th>
             <th>{t('col.rasiLord')}</th>
             <th>{t('col.starLord')}</th>
-            <th>{t('col.house')}</th>
+            {!noLagna && <th>{t('col.house')}</th>}
             <th>{t('col.dignity')}</th>
             <th>{t('col.retro')}</th>
             <th>{t('col.combust')}</th>
             <th>{t('col.navamsa')}</th>
-            <th>{t('col.aspects')}</th>
+            {!noLagna && <th>{t('col.aspects')}</th>}
           </tr>
         </thead>
         <tbody>
-          <tr className="lagna-row">
-            <th scope="row">{t('term.lagnam')}</th>
-            <td>{t(`rasiShort.${L.rasi}`)}</td>
-            <td className="num">{formatDegree(L.degreeInRasi)}</td>
-            <td>
-              {t(`nakshatra.${L.nakshatra}`)} – {L.pada}
-            </td>
-            <td>{t(`planet.${L.rasiLord}`)}</td>
-            <td>{t(`planet.${L.nakshatraLord}`)}</td>
-            <td className="num">1</td>
-            <td>—</td>
-            <td>—</td>
-            <td>—</td>
-            <td>{t(`rasiShort.${L.navamsaRasi}`)}</td>
-            <td>—</td>
-          </tr>
+          {!noLagna && (
+            <tr className="lagna-row">
+              <th scope="row">{t('term.lagnam')}</th>
+              <td>{t(`rasiShort.${L.rasi}`)}</td>
+              <td className="num">{formatDegree(L.degreeInRasi)}</td>
+              <td>
+                {t(`nakshatra.${L.nakshatra}`)} – {L.pada}
+              </td>
+              <td>{t(`planet.${L.rasiLord}`)}</td>
+              <td>{t(`planet.${L.nakshatraLord}`)}</td>
+              <td className="num">1</td>
+              <td>—</td>
+              <td>—</td>
+              <td>—</td>
+              <td>{t(`rasiShort.${L.navamsaRasi}`)}</td>
+              <td>—</td>
+            </tr>
+          )}
           {rows.map((p) => (
             <tr key={p.id}>
               <th scope="row">{t(`planet.${p.id}`)}</th>
@@ -59,7 +63,7 @@ export function PlanetTable({ chart, showOuter }: { chart: Chart; showOuter: boo
               </td>
               <td>{t(`planet.${p.rasiLord}`)}</td>
               <td>{t(`planet.${p.nakshatraLord}`)}</td>
-              <td className="num">{p.house}</td>
+              {!noLagna && <td className="num">{p.house}</td>}
               <td>
                 {t(`dignity.${p.dignity}`)}
                 {p.deepExaltation ? ' ★' : ''}
@@ -67,7 +71,7 @@ export function PlanetTable({ chart, showOuter }: { chart: Chart; showOuter: boo
               <td>{yesNo(p.retrograde)}</td>
               <td>{yesNo(p.combust)}</td>
               <td>{t(`rasiShort.${p.navamsaRasi}`)}</td>
-              <td className="num">{p.aspectsHouses.join(', ') || '—'}</td>
+              {!noLagna && <td className="num">{p.aspectsHouses.join(', ') || '—'}</td>}
             </tr>
           ))}
         </tbody>

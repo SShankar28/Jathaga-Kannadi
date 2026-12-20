@@ -44,6 +44,8 @@ type Tab =
   | 'guidance'
   | 'kp'
   | 'gochara';
+/** Tabs that need only the Moon, shown when the birth time is unknown. */
+const MOON_TABS: Tab[] = ['planets', 'dasa', 'gochara'];
 const TABS: { id: Tab; phase?: number }[] = [
   { id: 'charts' },
   { id: 'panchangam' },
@@ -108,39 +110,58 @@ export function JathagamReport({
   }
   const chart = result.chart;
   const hidden = showOuter ? [] : OUTER;
+  // Birth time unknown (owner's methodology document): only Moon-based results.
+  const timeUnknown = chart.input.timeSource === 'unknown';
+  const tabs = TABS.filter(({ id }) => !timeUnknown || MOON_TABS.includes(id));
+  const shown: Tab = tabs.some((x) => x.id === tab) ? tab : tabs[0].id;
 
   return (
     <div className="report">
       <SummaryCard chart={chart} nowJd={nowJd} />
 
-      {(chart.sensitivity.lagnaRasi || chart.sensitivity.moonPada || chart.sensitivity.navamsaLagna) && (
-        <p className="warning soft">
-          <strong>{t('report.sensitive')}</strong>{' '}
-          {t('report.sensitiveDetail', {
-            items: (['lagnaRasi', 'moonPada', 'navamsaLagna'] as const)
-              .filter((k) => chart.sensitivity[k])
-              .map((k) => t(`sens.${k}`))
-              .join(', '),
-          })}
-        </p>
-      )}
+      {!timeUnknown &&
+        (chart.sensitivity.lagnaRasi || chart.sensitivity.moonPada || chart.sensitivity.navamsaLagna) && (
+          <p className="warning soft">
+            <strong>{t('report.sensitive')}</strong>{' '}
+            {t('report.sensitiveDetail', {
+              items: (['lagnaRasi', 'moonPada', 'navamsaLagna'] as const)
+                .filter((k) => chart.sensitivity[k])
+                .map((k) => t(`sens.${k}`))
+                .join(', '),
+            })}
+          </p>
+        )}
       {chart.time.warnings.map((w) => (
         <p key={w} className="warning soft">
           {t(w)}
         </p>
       ))}
       {chart.ephemerisSource === 'moshier' && <p className="note">{t('report.moshierNote')}</p>}
+      {timeUnknown && (
+        <p className="warning">
+          <strong>{t('report.timeUnknown')}</strong> {t('report.timeUnknownDetail')}
+        </p>
+      )}
+      {!timeUnknown && (chart.sensitivity.lagnaNearEdge || chart.sensitivity.moonNearStarEdge) && (
+        <p className="warning soft">
+          {chart.sensitivity.lagnaNearEdge && t('report.lagnaNearEdge')}{' '}
+          {chart.sensitivity.moonNearStarEdge && t('report.moonNearStarEdge')}
+        </p>
+      )}
+      {timeUnknown && chart.sensitivity.moonNearStarEdge && (
+        <p className="warning soft">{t('report.moonNearStarEdge')}</p>
+      )}
 
       <div className="tabs" role="tablist" aria-label={t('report.titleNoName')}>
-        {TABS.map(({ id }) => (
+        {tabs.map(({ id }) => (
           <button
             key={id}
             type="button"
             role="tab"
             id={`tab-${id}`}
-            aria-selected={tab === id}
+            aria-selected={shown === id}
             aria-controls={`panel-${id}`}
-            className={tab === id ? 'active' : undefined}
+            className={shown === id ? 'active' : undefined}
             onClick={() => setTab(id)}
           >
             {t(`report.tab.${id}`)}
@@ -148,8 +169,13 @@ export function JathagamReport({
         ))}
       </div>
 
-      <section className="card tab-panel" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
-        {tab === 'charts' && (
+      <section
+        className="card tab-panel"
+        role="tabpanel"
+        id={`panel-${shown}`}
+        aria-labelledby={`tab-${shown}`}
+      >
+        {shown === 'charts' && (
           <>
             <div className="toggles">
               <label>
@@ -184,8 +210,8 @@ export function JathagamReport({
             <VargaCharts chart={chart} eph={eph} hidden={hidden} />
           </>
         )}
-        {tab === 'panchangam' && <PanchangamTable chart={chart} />}
-        {tab === 'planets' && (
+        {shown === 'panchangam' && <PanchangamTable chart={chart} />}
+        {shown === 'planets' && (
           <>
             <div className="toggles">
               <label>
@@ -196,9 +222,9 @@ export function JathagamReport({
             <PlanetTable chart={chart} showOuter={showOuter} />
           </>
         )}
-        {tab === 'strength' && <StrengthView chart={chart} eph={eph} />}
-        {tab === 'dasa' && <DasaSystems chart={chart} nowJd={nowJd} />}
-        {tab === 'doshams' && (
+        {shown === 'strength' && <StrengthView chart={chart} eph={eph} />}
+        {shown === 'dasa' && <DasaSystems chart={chart} nowJd={nowJd} />}
+        {shown === 'doshams' && (
           <>
             <p className="note">{t('dosham.intro')}</p>
             <DoshamList results={computeDoshams(chart)} idPrefix="native" />
@@ -207,12 +233,12 @@ export function JathagamReport({
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
-        {tab === 'predictions' && <PredictionsView chart={chart} eph={eph} nowJd={nowJd} />}
-        {tab === 'guidance' && <GuidanceView chart={chart} eph={eph} nowJd={nowJd} />}
-        {tab === 'kp' && <KpView chart={chart} eph={eph} />}
-        {tab === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
-        {TABS.find((x) => x.id === tab)?.phase && (
-          <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === tab)!.phase! })}</p>
+        {shown === 'predictions' && <PredictionsView chart={chart} eph={eph} nowJd={nowJd} />}
+        {shown === 'guidance' && <GuidanceView chart={chart} eph={eph} nowJd={nowJd} />}
+        {shown === 'kp' && <KpView chart={chart} eph={eph} />}
+        {shown === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
+        {TABS.find((x) => x.id === shown)?.phase && (
+          <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === shown)!.phase! })}</p>
         )}
       </section>
 
@@ -263,11 +289,13 @@ export function JathagamReport({
           chart={chart}
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
-          predictions={<PredictionsView chart={chart} eph={eph} nowJd={nowJd} print />}
-          guidance={<GuidanceView chart={chart} eph={eph} nowJd={nowJd} print />}
-          kp={<KpView chart={chart} eph={eph} />}
+          predictions={
+            timeUnknown ? undefined : <PredictionsView chart={chart} eph={eph} nowJd={nowJd} print />
+          }
+          guidance={timeUnknown ? undefined : <GuidanceView chart={chart} eph={eph} nowJd={nowJd} print />}
+          kp={timeUnknown ? undefined : <KpView chart={chart} eph={eph} />}
           gochara={<GocharaView chart={chart} eph={eph} nowJd={nowJd} print />}
-          strength={<StrengthView chart={chart} eph={eph} />}
+          strength={timeUnknown ? undefined : <StrengthView chart={chart} eph={eph} />}
         />
       )}
     </div>
@@ -290,10 +318,12 @@ function SummaryCard({ chart, nowJd }: { chart: Chart; nowJd: number }) {
             {date}, {time}, {placeLabel(chart.input.place)} · {t(`form.${chart.input.gender}`)}
           </dd>
         </div>
-        <div>
-          <dt>{t('report.lagnam')}</dt>
-          <dd>{t(`rasi.${chart.lagna.rasi}`)}</dd>
-        </div>
+        {chart.input.timeSource !== 'unknown' && (
+          <div>
+            <dt>{t('report.lagnam')}</dt>
+            <dd>{t(`rasi.${chart.lagna.rasi}`)}</dd>
+          </div>
+        )}
         <div>
           <dt>{t('report.rasi')}</dt>
           <dd>{t(`rasi.${moon.rasi}`)}</dd>

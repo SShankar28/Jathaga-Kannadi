@@ -1642,5 +1642,16 @@
   "good.taraName.mitra": "Mitra (friend)",
   "good.taraName.paramaMitra": "Parama Mitra (best friend)",
   "good.checks": "Checks: thithi 2–13 of the waxing Moon (not 4, 8, 9); the day's Moon not in the 8th sign from anyone's Moon (chandrashtamam); tara not Vipat, Pratyak or Naidhana and not the birth star itself; your planned time outside Rahu kalam.",
-  "good.confirm": "Confirm the chosen day with a local panchangam or an astrologer."
+  "good.confirm": "Confirm the chosen day with a local panchangam or an astrologer.",
+  "form.timeSource": "Where does the birth time come from?",
+  "form.timeSource.certificate": "Birth certificate or hospital record",
+  "form.timeSource.family": "Family memory",
+  "form.timeSource.unknown": "Unknown",
+  "form.timeSource.unknownHelp": "You may leave the time empty (noon is used). Only Moon-based results are then shown: rasi, star, dasa and transits. The lagnam and everything that depends on it are hidden.",
+  "report.timeUnknown": "Birth time unknown.",
+  "report.timeUnknownDetail": "Only Moon-based results are shown (rasi, star, dasa, transits). If the Moon changed star on the birth day, even these may differ.",
+  "report.lagnaNearEdge": "The lagnam is within 4° of a sign edge (about 16 minutes of clock time): a small error in the birth time would change the lagnam and every house.",
+  "report.moonNearStarEdge": "The Moon is within 1° of a nakshatra edge: a time error could change the birth star and the whole dasa sequence.",
+  "gochara.moonOnly": "Read from your Moon sign {rasi}.",
+  "porutham.consent": "Both people know about this and agree to their birth details being used."
 }

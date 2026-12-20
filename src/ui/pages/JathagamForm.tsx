@@ -8,7 +8,7 @@
 import { useMemo, useState } from 'react';
 import { IANAZone } from 'luxon';
 import { formatOffset, resolveBirthTime } from '../../engine/time';
-import type { BirthInput, Gender, OverlapChoice, Place, Settings } from '../../engine/types';
+import type { BirthInput, Gender, OverlapChoice, Place, Settings, TimeSource } from '../../engine/types';
 import {
   MAX_YEAR,
   MIN_YEAR,
@@ -53,6 +53,7 @@ interface FormState {
   longitude: string;
   timeZone: string;
   offsetText: string;
+  timeSource: TimeSource | '';
 }
 
 function fromInput(i: BirthInput | null): FormState {
@@ -73,6 +74,7 @@ function fromInput(i: BirthInput | null): FormState {
       longitude: '',
       timeZone: '',
       offsetText: '',
+      timeSource: '',
     };
   }
   const h = i.local.hour;
@@ -94,6 +96,7 @@ function fromInput(i: BirthInput | null): FormState {
     timeZone: manual ? i.place.timeZone : '',
     offsetText:
       i.manualOffsetMinutes === undefined ? '' : formatOffset(i.manualOffsetMinutes).replace('UTC', ''),
+    timeSource: i.timeSource ?? '',
   };
 }
 
@@ -156,14 +159,15 @@ export function JathagamForm({
   const zones = useMemo(() => zonesWithOffsets(zoneDate), [zoneDate]);
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => setF((s) => ({ ...s, [k]: v }));
 
+  // With an unknown birth time the clock fields may stay empty: noon is used, and only Moon-based
+  // results are shown.
+  const noTime = f.timeSource === 'unknown' && f.hour12 === '' && f.minute === '' && f.ampm === '';
   const requiredFilled =
     f.gender !== '' &&
     f.day !== '' &&
     f.month !== '' &&
     f.year !== '' &&
-    f.hour12 !== '' &&
-    f.minute !== '' &&
-    f.ampm !== '' &&
+    (noTime || (f.hour12 !== '' && f.minute !== '' && f.ampm !== '')) &&
     (f.useManual ? f.latitude !== '' && f.longitude !== '' && f.timeZone !== '' : f.place !== null);
 
   function buildInput(): BirthInput | null {
@@ -173,9 +177,9 @@ export function JathagamForm({
       day: num(f.day),
       month: num(f.month),
       year: num(f.year),
-      hour12: num(f.hour12),
-      minute: num(f.minute),
-      ampm: f.ampm || undefined,
+      hour12: noTime ? 12 : num(f.hour12),
+      minute: noTime ? 0 : num(f.minute),
+      ampm: noTime ? 'PM' : f.ampm || undefined,
       placeSelected: f.place !== null,
       manual: f.useManual
         ? { latitude: num(f.latitude), longitude: num(f.longitude), timeZone: f.timeZone }
@@ -199,11 +203,12 @@ export function JathagamForm({
         year: Number(f.year),
         month: Number(f.month),
         day: Number(f.day),
-        hour: to24Hour(Number(f.hour12), f.ampm as 'AM' | 'PM'),
-        minute: Number(f.minute),
+        hour: noTime ? 12 : to24Hour(Number(f.hour12), f.ampm as 'AM' | 'PM'),
+        minute: noTime ? 0 : Number(f.minute),
       },
       place,
       manualOffsetMinutes: offset ?? undefined,
+      timeSource: f.timeSource || undefined,
     };
   }
 
@@ -372,6 +377,24 @@ export function JathagamForm({
         </div>
         <p className="help">{t('form.timeHelp')}</p>
         {err('time')}
+      </fieldset>
+
+      <fieldset className="field">
+        <legend>{t('form.timeSource')}</legend>
+        <div className="radio-row">
+          {(['certificate', 'family', 'unknown'] as const).map((s) => (
+            <label key={s} className="radio">
+              <input
+                type="radio"
+                name="timeSource"
+                checked={f.timeSource === s}
+                onChange={() => set('timeSource', s)}
+              />
+              {t(`form.timeSource.${s}`)}
+            </label>
+          ))}
+        </div>
+        {f.timeSource === 'unknown' && <p className="help">{t('form.timeSource.unknownHelp')}</p>}
       </fieldset>
 
       <fieldset className="field">

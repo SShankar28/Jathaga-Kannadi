@@ -15,6 +15,8 @@ import { balanceParts, DasaTable } from './DasaTable';
 
 type System = 'vimshottari' | 'yogini' | 'ashtottari' | 'chara';
 const SYSTEMS: System[] = ['vimshottari', 'yogini', 'ashtottari', 'chara'];
+/** Dasas that need only the Moon (Ashtottari's applicability and Chara dasa need the lagna). */
+const MOON_SYSTEMS: System[] = ['vimshottari', 'yogini'];
 
 export function DasaSystems({ chart, nowJd }: { chart: Chart; nowJd: number }) {
   const { t } = useI18n();
@@ -22,7 +24,7 @@ export function DasaSystems({ chart, nowJd }: { chart: Chart; nowJd: number }) {
   return (
     <>
       <div className="tabs dasa-systems" role="tablist" aria-label={t('dasa.system')}>
-        {SYSTEMS.map((s) => (
+        {SYSTEMS.filter((s) => chart.input.timeSource !== 'unknown' || MOON_SYSTEMS.includes(s)).map((s) => (
           <button
             key={s}
             type="button"

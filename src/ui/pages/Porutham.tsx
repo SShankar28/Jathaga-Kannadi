@@ -24,6 +24,8 @@ export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, onSta
   const [step, setStep] = useState<Step>('bride');
   const [bride, setBride] = useState<BirthInput | null>(null);
   const [groom, setGroom] = useState<BirthInput | null>(null);
+  // Owner's methodology document: the other person must know and agree to their details being used.
+  const [consent, setConsent] = useState(false);
   const go = (s: Step) => {
     setStep(s);
     window.scrollTo(0, 0);
@@ -51,26 +53,32 @@ export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, onSta
         <h2>{t('porutham.title')}</h2>
         <p>{t('porutham.intro')}</p>
         <p className="note">{t('porutham.step', { n: isBride ? 1 : 2 })}</p>
+        <label className="check">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{' '}
+          {t('porutham.consent')}
+        </label>
       </section>
-      <JathagamForm
-        key={step}
-        initial={isBride ? bride : groom}
-        settings={settings}
-        onSettingsChange={onSettingsChange}
-        ayanamsaNames={ayanamsaNames}
-        titleKey={isBride ? 'porutham.brideDetails' : 'porutham.groomDetails'}
-        fixedGender={isBride ? 'female' : 'male'}
-        confirmLabelKey={isBride ? 'porutham.next' : 'porutham.check'}
-        onConfirm={(input) => {
-          if (isBride) {
-            setBride(input);
-            go(groom ? 'result' : 'groom');
-          } else {
-            setGroom(input);
-            go('result');
-          }
-        }}
-      />
+      {consent && (
+        <JathagamForm
+          key={step}
+          initial={isBride ? bride : groom}
+          settings={settings}
+          onSettingsChange={onSettingsChange}
+          ayanamsaNames={ayanamsaNames}
+          titleKey={isBride ? 'porutham.brideDetails' : 'porutham.groomDetails'}
+          fixedGender={isBride ? 'female' : 'male'}
+          confirmLabelKey={isBride ? 'porutham.next' : 'porutham.check'}
+          onConfirm={(input) => {
+            if (isBride) {
+              setBride(input);
+              go(groom ? 'result' : 'groom');
+            } else {
+              setGroom(input);
+              go('result');
+            }
+          }}
+        />
+      )}
     </>
   );
 }

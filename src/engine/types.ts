@@ -50,7 +50,10 @@ export interface BirthInput {
   overlapChoice?: OverlapChoice;
   /** Advanced: a manual UTC offset in minutes (e.g. +330 for IST). Overrides the timezone database. */
   manualOffsetMinutes?: number;
+  /** Where the birth time comes from. 'unknown' → only Moon-based results are shown. */
+  timeSource?: TimeSource;
 }
+export type TimeSource = 'certificate' | 'family' | 'unknown';
 
 // ---------------------------------------------------------------------------
 // Settings
@@ -253,6 +256,10 @@ export interface Sensitivity {
   lagnaRasi: boolean;
   moonPada: boolean;
   navamsaLagna: boolean;
+  /** Lagna within 4° of a sign edge (owner's methodology document). */
+  lagnaNearEdge: boolean;
+  /** Moon within 1° of a nakshatra edge. */
+  moonNearStarEdge: boolean;
 }
 
 export interface Chart {

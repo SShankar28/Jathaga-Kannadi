@@ -1643,7 +1643,18 @@
     "good.taraName.mitra",
     "good.taraName.paramaMitra",
     "good.checks",
-    "good.confirm"
+    "good.confirm",
+    "form.timeSource",
+    "form.timeSource.certificate",
+    "form.timeSource.family",
+    "form.timeSource.unknown",
+    "form.timeSource.unknownHelp",
+    "report.timeUnknown",
+    "report.timeUnknownDetail",
+    "report.lagnaNearEdge",
+    "report.moonNearStarEdge",
+    "gochara.moonOnly",
+    "porutham.consent"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -3287,5 +3298,16 @@
   "good.taraName.mitra": "Mithra (natpu)",
   "good.taraName.paramaMitra": "Parama Mithra (sirandha natpu)",
   "good.checks": "Sodhanaigal: valarpirai thithi 2–13 (4, 8, 9 thavira); yaarudaiya raasikkum 8-aam raasiyil Chandhiran illai (Chandhiraashtamam); thaarai Vipath, Prathyak, Naidhana alla, jenma natchaththiramum alla; thittamitta neram Raagu kaalaththirku veliye.",
-  "good.confirm": "Therndheduththa naalai ulloor panchaangam alladhu jodhidaridam urudhi seyyungal."
+  "good.confirm": "Therndheduththa naalai ulloor panchaangam alladhu jodhidaridam urudhi seyyungal.",
+  "form.timeSource": "Pirandha neram engirundhu theriyum?",
+  "form.timeSource.certificate": "Pirappu saandridhazh alladhu maruththuvamanai padhivu",
+  "form.timeSource.family": "Kudumbaththinar ninaivu",
+  "form.timeSource.unknown": "Theriyaadhu",
+  "form.timeSource.unknownHelp": "Nerathai verumaiyaaga vidalaam (nanbagal payanpaduththappadum). Appodhu Chandhiranai adippadaiyaaga kondavai mattum kaattappadum: raasi, natchaththiram, dhasai, gochaaram. Lagnamum adhai saarndhavaiyum maraikkappadum.",
+  "report.timeUnknown": "Pirandha neram theriyaadhu.",
+  "report.timeUnknownDetail": "Chandhiranai adippadaiyaaga kondavai mattum kaattappadugindrana (raasi, natchaththiram, dhasai, gochaaram). Andru Chandhiran natchaththiram maariyirundhaal ivaiyum maaralaam.",
+  "report.lagnaNearEdge": "Lagnam raasi ellaiyilirundhu 4°-kkul ulladhu (sumaar 16 nimidam): pirandha neraththil siru pizhai irundhaal lagnamum ellaa veedugalum maarum.",
+  "report.moonNearStarEdge": "Chandhiran natchaththira ellaiyilirundhu 1°-kkul ulladhu: nera pizhai jenma natchaththiraththaiyum muzhu dhasaa varisaiyaiyum maatralaam.",
+  "gochara.moonOnly": "Ungal raasi {rasi}-ilirundhu paarkkappadugiradhu.",
+  "porutham.consent": "Iruvarukkum idhu theriyum; thangal pirappu vivarangalai payanpaduththa iruvarum sammadhikkindranar."
 }

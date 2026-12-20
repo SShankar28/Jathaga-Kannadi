@@ -71,6 +71,7 @@ export function JathagamPrint({
   gochara?: ReactNode;
 }) {
   const { t } = useI18n();
+  const timeUnknown = chart.input.timeSource === 'unknown';
   return (
     <PrintFrame>
       <section className="print-section first print-cover">
@@ -80,34 +81,38 @@ export function JathagamPrint({
 
       <section className="print-section">
         <h2>{t('report.tab.charts')}</h2>
-        <div className="print-charts">
-          <figure>
-            <SouthIndianChart
-              titleKey="chart.rasi"
-              squares={chart.rasiChart}
-              planets={chart.planets}
-              showDegrees={false}
-              hidden={OUTER}
-            />
-          </figure>
-          <figure>
-            <SouthIndianChart
-              titleKey="chart.navamsa"
-              squares={chart.navamsaChart}
-              planets={chart.planets}
-              showDegrees={false}
-              hidden={OUTER}
-            />
-          </figure>
-        </div>
+        {!timeUnknown && (
+          <div className="print-charts">
+            <figure>
+              <SouthIndianChart
+                titleKey="chart.rasi"
+                squares={chart.rasiChart}
+                planets={chart.planets}
+                showDegrees={false}
+                hidden={OUTER}
+              />
+            </figure>
+            <figure>
+              <SouthIndianChart
+                titleKey="chart.navamsa"
+                squares={chart.navamsaChart}
+                planets={chart.planets}
+                showDegrees={false}
+                hidden={OUTER}
+              />
+            </figure>
+          </div>
+        )}
         <h3>{t('report.tab.planets')}</h3>
         <PlanetTable chart={chart} showOuter={false} />
       </section>
 
-      <section className="print-section">
-        <h2>{t('report.tab.panchangam')}</h2>
-        <PanchangamTable chart={chart} />
-      </section>
+      {!timeUnknown && (
+        <section className="print-section">
+          <h2>{t('report.tab.panchangam')}</h2>
+          <PanchangamTable chart={chart} />
+        </section>
+      )}
 
       {strength && (
         <section className="print-section">
@@ -121,14 +126,16 @@ export function JathagamPrint({
         <PrintDasa chart={chart} nowJd={nowJd} />
       </section>
 
-      <section className="print-section">
-        <h2>{t('report.tab.doshams')}</h2>
-        <p className="note">{t('dosham.intro')}</p>
-        <DoshamList results={computeDoshams(chart)} idPrefix="print" print />
-        <h3>{t('yogam.title')}</h3>
-        <p className="note">{t('yogam.intro')}</p>
-        <YogamList results={computeYogams(chart)} idPrefix="print" print />
-      </section>
+      {!timeUnknown && (
+        <section className="print-section">
+          <h2>{t('report.tab.doshams')}</h2>
+          <p className="note">{t('dosham.intro')}</p>
+          <DoshamList results={computeDoshams(chart)} idPrefix="print" print />
+          <h3>{t('yogam.title')}</h3>
+          <p className="note">{t('yogam.intro')}</p>
+          <YogamList results={computeYogams(chart)} idPrefix="print" print />
+        </section>
+      )}
 
       {predictions && (
         <section className="print-section">

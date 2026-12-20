@@ -59,6 +59,7 @@ export function GocharaView({
   const when = (p: SaturnPeriod) => (partAt(p) ? 'now' : p.endJdUt <= jd ? 'past' : 'future');
   const periodName = (p: SaturnPeriod) => t(`gochara.kind.${p.kind}`);
   const moon = chart.planets.find((p) => p.id === 'Moon')!;
+  const noLagna = chart.input.timeSource === 'unknown';
   const byId = (id: GrahaId) => transits.find((p) => p.id === id)!;
 
   const sat = byId('Saturn');
@@ -121,7 +122,9 @@ export function GocharaView({
         </p>
       )}
       <p className="muted">
-        {t('gochara.moonLine', { rasi: rasi(moon.rasi), lagna: rasi(chart.lagna.rasi) })}
+        {noLagna
+          ? t('gochara.moonOnly', { rasi: rasi(moon.rasi) })
+          : t('gochara.moonLine', { rasi: rasi(moon.rasi), lagna: rasi(chart.lagna.rasi) })}
       </p>
 
       <section aria-labelledby="go-sani">
@@ -205,7 +208,7 @@ export function GocharaView({
                 <th>{t('gochara.col.planet')}</th>
                 <th>{t('gochara.col.rasi')}</th>
                 <th>{t('gochara.col.fromMoon')}</th>
-                <th>{t('gochara.col.fromLagna')}</th>
+                {!noLagna && <th>{t('gochara.col.fromLagna')}</th>}
                 <th>{t('gochara.col.result')}</th>
                 <th>{t('gochara.col.until')}</th>
               </tr>
@@ -219,7 +222,7 @@ export function GocharaView({
                   </td>
                   <td>{rasi(p.rasi)}</td>
                   <td>{p.fromMoon}</td>
-                  <td>{p.fromLagna}</td>
+                  {!noLagna && <td>{p.fromLagna}</td>}
                   <td>
                     <strong>{status(p)}</strong> – {effect(p.id, p.fromMoon)}
                     {(p.vedha || !print) && why(details(p))}

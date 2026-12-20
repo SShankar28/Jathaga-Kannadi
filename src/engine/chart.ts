@@ -9,7 +9,7 @@
 import { computeVimshottari } from './dasa/vimshottari';
 import type { Ephemeris } from './ephemeris';
 import { computeLagna, navamsaChartSquares, rasiChartSquares } from './lagna';
-import { nakshatraOf } from './nakshatra';
+import { nakshatraOf, NAKSHATRA_SPAN } from './nakshatra';
 import { computePanchangam } from './panchangam';
 import { computePlanets } from './planets';
 import { resolveBirthTime } from './time';
@@ -59,6 +59,7 @@ export function computeChart(input: BirthInput, settings: Settings, eph: Ephemer
       lagna.rasi,
       lagna.navamsaRasi,
       moon.longitude,
+      lagna.degreeInRasi,
     ),
   };
 }
@@ -72,8 +73,18 @@ function birthTimeSensitivity(
   lagnaRasi: number,
   navamsaLagna: number,
   moonLon: number,
+  lagnaDegree: number,
 ): Sensitivity {
-  const result: Sensitivity = { lagnaRasi: false, moonPada: false, navamsaLagna: false };
+  const inStar = moonLon % NAKSHATRA_SPAN;
+  const result: Sensitivity = {
+    lagnaRasi: false,
+    moonPada: false,
+    navamsaLagna: false,
+    // Owner's methodology document: lagna within 4° of a sign edge (about 16 minutes of clock time);
+    // Moon within 1° of a nakshatra edge (the birth star and the whole dasa sequence would change).
+    lagnaNearEdge: lagnaDegree < EDGE.lagnaDegrees || lagnaDegree > 30 - EDGE.lagnaDegrees,
+    moonNearStarEdge: inStar < EDGE.moonDegrees || inStar > NAKSHATRA_SPAN - EDGE.moonDegrees,
+  };
   const moonPada = padaKey(moonLon);
   for (const shifted of [jd - FIVE_MINUTES, jd + FIVE_MINUTES]) {
     const l = computeLagna(eph, shifted, input.place.latitude, input.place.longitude, settings.ayanamsa);
@@ -84,6 +95,8 @@ function birthTimeSensitivity(
   }
   return result;
 }
+
+const EDGE = { lagnaDegrees: 4, moonDegrees: 1 };
 
 function padaKey(lon: number): number {
   const n = nakshatraOf(lon);
