@@ -1,0 +1,36 @@
+{
+  "_about": "Gochara (transit) settings. 'good' maps each favourable house from the natal Moon to its vedha house: another planet transiting the vedha house obstructs the good result; a planet in a good house likewise relieves a bad transit in its vedha house (vipareeta vedha). Pairs in 'noVedha' never obstruct each other.",
+  "reviewStatus": "pending",
+  "source": "Phaladeepika ch. 26 (gochara phala, vedha); Rahu and Ketu follow Saturn. Saturn phases: common Tamil practice (Ezharai Sani 12-1-2, Ashtama 8, Arthashtama 4, Kandaka 4-7-10).",
+  "good": {
+    "Sun": { "3": 9, "6": 12, "10": 4, "11": 5 },
+    "Moon": { "1": 5, "3": 9, "6": 12, "7": 2, "10": 4, "11": 8 },
+    "Mars": { "3": 12, "6": 9, "11": 5 },
+    "Mercury": { "2": 5, "4": 3, "6": 9, "8": 1, "10": 8, "11": 12 },
+    "Jupiter": { "2": 12, "5": 4, "7": 3, "9": 10, "11": 8 },
+    "Venus": { "1": 8, "2": 7, "3": 1, "4": 10, "5": 9, "8": 5, "9": 11, "11": 6, "12": 3 },
+    "Saturn": { "3": 12, "6": 9, "11": 5 },
+    "Rahu": { "3": 12, "6": 9, "11": 5 },
+    "Ketu": { "3": 12, "6": 9, "11": 5 }
+  },
+  "noVedha": [
+    ["Sun", "Saturn"],
+    ["Moon", "Mercury"]
+  ],
+  "_saturn": "House of Saturn from the natal Moon → its named phase.",
+  "saturn": {
+    "12": { "kind": "ezharai", "phase": "viraya" },
+    "1": { "kind": "ezharai", "phase": "janma" },
+    "2": { "kind": "ezharai", "phase": "paadha" },
+    "4": { "kind": "arthashtama" },
+    "7": { "kind": "kandaka" },
+    "10": { "kind": "kandaka" },
+    "8": { "kind": "ashtama" }
+  },
+  "_mergeGapYears": "Stays in the same phase closer than this (retrograde dips) are shown as one period.",
+  "mergeGapYears": 1.5,
+  "lifeYears": 100,
+  "upcomingYears": 3,
+  "_ashtakavarga": "A planet's own bindus in the sign it transits (Rahu/Ketu: Sarvashtakavarga of the sign) strengthen or weaken its results.",
+  "ashtakavarga": { "strong": 5, "weak": 3, "savStrong": 28, "savWeak": 24 }
+}
