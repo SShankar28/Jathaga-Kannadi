@@ -1,0 +1,35 @@
+{
+  "reviewStatus": "pending",
+  "source": "Developer default (docs/DECISIONS.md P1–P4): status values and planet weights for the daily, monthly and yearly rasi palan, built on the Phaladeepika ch. 26 good-house and vedha table in gochara.json.",
+  "statusValue": { "good": 1, "goodObstructed": 0.25, "badRelieved": -0.25, "bad": -1 },
+  "weights": {
+    "daily": {
+      "Moon": 3,
+      "Sun": 1,
+      "Mars": 1,
+      "Mercury": 1,
+      "Venus": 1,
+      "Jupiter": 1,
+      "Saturn": 1,
+      "Rahu": 0.5,
+      "Ketu": 0.5
+    },
+    "monthly": {
+      "Sun": 1.5,
+      "Mars": 1,
+      "Mercury": 1,
+      "Venus": 1,
+      "Jupiter": 1.5,
+      "Saturn": 1.5,
+      "Rahu": 0.5,
+      "Ketu": 0.5
+    },
+    "yearly": { "Jupiter": 3, "Saturn": 3, "Rahu": 1.5, "Ketu": 1.5 }
+  },
+  "verdictNote": "Most houses are bad houses for most planets, so scores lean negative. Cut-offs are the tertiles of scores for all 12 rasis sampled over 2000–2026 (daily 400 days, monthly 60 months, yearly 30 years), so about a third fall in each band.",
+  "verdict": {
+    "daily": { "good": -0.05, "challenging": -0.35 },
+    "monthly": { "good": -0.15, "challenging": -0.4 },
+    "yearly": { "good": -0.25, "challenging": -0.55 }
+  }
+}
