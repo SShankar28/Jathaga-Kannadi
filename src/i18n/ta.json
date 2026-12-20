@@ -1263,7 +1263,6 @@
     "palan.overview.monthly",
     "palan.overview.yearly",
     "palan.note",
-    "palan.back",
     "palan.loading",
     "palan.chandrashtamam.mark",
     "panch.elapsedSunrise",
@@ -1273,7 +1272,9 @@
     "palan.span.all.monthly",
     "palan.span.all.yearly",
     "palan.span.until",
-    "palan.span.from"
+    "palan.span.from",
+    "palan.home",
+    "palan.keepCity"
   ],
   "app.name": "ஜாதக கண்ணாடி",
   "app.tagline": "உங்கள் முழுமையான தமிழ் ஜாதகம் – இலவசம், தனிப்பட்டது, உங்கள் உலாவியிலேயே.",
@@ -2537,7 +2538,6 @@
   "palan.overview.monthly": "{month} மாதத்தில் 12 ராசிகளும்",
   "palan.overview.yearly": "{year} வருடத்தில் 12 ராசிகளும்",
   "palan.note": "கணக்கிடும் முறை: ஒவ்வொரு கிரகமும் ராசியிலிருந்து எந்த வீட்டில் உள்ளது என்பது பலதீபிகை அத். 26-இன் நல்ல வீடுகள், வேதை விதிகளால் (கோசாரப் பகுதியின் அதே விதிகள்) மதிப்பிடப்படுகிறது; தினசரி பலன் தேர்ந்தெடுத்த நகரத்தின் சூரிய உதயத்தில். இது ஒரு ராசி முழுவதற்குமான பொது வழிகாட்டுதல் – உங்கள் சொந்தத் தசையும் ஜாதகமும் அதிக முக்கியம். விதிகள் ஜோதிடர் சரிபார்ப்புக்குக் காத்திருக்கின்றன.",
-  "palan.back": "அனைத்து ராசிகளுக்கும் திரும்ப",
   "palan.loading": "பலன் கணக்கிடப்படுகிறது…",
   "palan.chandrashtamam.mark": "சந்திராஷ்டமம்",
   "panch.elapsedSunrise": "சூரிய உதயத்தில் {pct}% கடந்தது",
@@ -2547,5 +2547,7 @@
   "palan.span.all.monthly": "மாதம் முழுவதும்",
   "palan.span.all.yearly": "வருடம் முழுவதும்",
   "palan.span.until": "{date} வரை",
-  "palan.span.from": "{date} முதல்"
+  "palan.span.from": "{date} முதல்",
+  "palan.home": "← முகப்பு",
+  "palan.keepCity": "{city} போதும்"
 }

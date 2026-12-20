@@ -1262,7 +1262,6 @@
   "palan.overview.monthly": "All 12 rasis in {month}",
   "palan.overview.yearly": "All 12 rasis in {year}",
   "palan.note": "How this is worked out: each planet's house counted from the rasi, judged by the good houses and vedha of Phaladeepika ch. 26 (the same rules as the Gochara tab); daily palan at sunrise in the chosen city. General guidance for a whole rasi – your own dasa and chart matter more. Rules await astrologer review.",
-  "palan.back": "Back to all rasis",
   "palan.loading": "Working out the palan…",
   "palan.chandrashtamam.mark": "Chandrashtamam",
   "panch.elapsedSunrise": "{pct}% elapsed at sunrise",
@@ -1272,5 +1271,7 @@
   "palan.span.all.monthly": "all month",
   "palan.span.all.yearly": "all year",
   "palan.span.until": "until {date}",
-  "palan.span.from": "from {date}"
+  "palan.span.from": "from {date}",
+  "palan.home": "← Home",
+  "palan.keepCity": "Keep {city}"
 }

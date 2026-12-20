@@ -44,11 +44,21 @@ function timeIn(place: Place, year: number, month: number, day: number, hour = 1
   return resolveBirthTime({ gender: 'male', local: { year, month, day, hour, minute: 0 }, place });
 }
 
-export function RasiPalan({ eph, nowJd }: { eph: Ephemeris | null; nowJd: number }) {
+export function RasiPalan({
+  eph,
+  nowJd,
+  onHome,
+}: {
+  eph: Ephemeris | null;
+  nowJd: number;
+  onHome: () => void;
+}) {
   const { t } = useI18n();
   const [kind, setKind] = useState<PalanKind>('daily');
   const [rasi, setRasi] = useState<number | null>(null);
   const [city, setCity] = useState<Place>(CHENNAI);
+  // While choosing a new city, the palan keeps using the last one.
+  const [choosingCity, setChoosingCity] = useState(false);
   const base = useMemo(() => timeIn(city, 2000, 1, 1), [city]);
   const today = localDateTimeOf(nowJd, base);
   const [day, setDay] = useState(today.toISODate()!);
@@ -57,7 +67,12 @@ export function RasiPalan({ eph, nowJd }: { eph: Ephemeris | null; nowJd: number
 
   return (
     <section className="palan">
-      <h2>{t('palan.title')}</h2>
+      <div className="palan-top">
+        <h2>{t('palan.title')}</h2>
+        <button type="button" className="secondary" onClick={onHome}>
+          {t('palan.home')}
+        </button>
+      </div>
       <p className="note">{t('palan.intro')}</p>
 
       <div className="tabs" role="tablist" aria-label={t('palan.title')}>
@@ -105,7 +120,18 @@ export function RasiPalan({ eph, nowJd }: { eph: Ephemeris | null; nowJd: number
         )}
         <div className="palan-city">
           <span>{t('palan.city')}</span>
-          <PlaceSearch value={city} onSelect={(p) => p && setCity(p)} />
+          <PlaceSearch
+            value={choosingCity ? null : city}
+            onSelect={(p) => {
+              if (p) setCity(p);
+              setChoosingCity(p === null);
+            }}
+          />
+          {choosingCity && (
+            <button type="button" className="link" onClick={() => setChoosingCity(false)}>
+              {t('palan.keepCity', { city: city.name })}
+            </button>
+          )}
           <p className="muted">{t('palan.cityNote', { city: city.name, zone: city.timeZone })}</p>
         </div>
       </div>
@@ -119,6 +145,11 @@ export function RasiPalan({ eph, nowJd }: { eph: Ephemeris | null; nowJd: number
       )}
 
       <p className="note">{t('palan.note')}</p>
+      <p className="palan-home">
+        <button type="button" className="secondary" onClick={onHome}>
+          {t('palan.home')}
+        </button>
+      </p>
     </section>
   );
 }

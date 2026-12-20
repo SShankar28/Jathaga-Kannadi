@@ -966,3 +966,13 @@ details.dosham > summary {
 .palan-months {
   columns: 2 14rem;
 }
+.palan-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.palan-home {
+  margin-top: 1.5rem;
+}

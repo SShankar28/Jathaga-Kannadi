@@ -1263,7 +1263,6 @@
     "palan.overview.monthly",
     "palan.overview.yearly",
     "palan.note",
-    "palan.back",
     "palan.loading",
     "palan.chandrashtamam.mark",
     "panch.elapsedSunrise",
@@ -1273,7 +1272,9 @@
     "palan.span.all.monthly",
     "palan.span.all.yearly",
     "palan.span.until",
-    "palan.span.from"
+    "palan.span.from",
+    "palan.home",
+    "palan.keepCity"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -2537,7 +2538,6 @@
   "palan.overview.monthly": "{month} maadhaththil 12 raasigalum",
   "palan.overview.yearly": "{year} varudaththil 12 raasigalum",
   "palan.note": "Kanakkidum murai: ovvoru kiragamum raasiyilirundhu endha veettil ulladhu enbadhu Paladheepigai adh. 26-in nalla veedugal, vedhai vidhigalaal (Kosaara paguthiyin adhe vidhigal) madhippidappadugiradhu; dhinasari palan therndheduththa nagaraththin sooriya udhayaththil. Idhu oru raasi muzhuvadharkumaana podhu vazhikaattudhal – ungal sondha dhasaiyum jaadhagamum adhiga mukkiyam. Vidhigal jodhidar saripaarppukku kaaththirukkindrana.",
-  "palan.back": "Anaiththu raasigalukkum thirumba",
   "palan.loading": "Palan kanakkidappadugiradhu…",
   "palan.chandrashtamam.mark": "Chandhiraashtamam",
   "panch.elapsedSunrise": "Sooriya udhayaththil {pct}% kadandhadhu",
@@ -2547,5 +2547,7 @@
   "palan.span.all.monthly": "maadham muzhuvadhum",
   "palan.span.all.yearly": "varudam muzhuvadhum",
   "palan.span.until": "{date} varai",
-  "palan.span.from": "{date} mudhal"
+  "palan.span.from": "{date} mudhal",
+  "palan.home": "← Mugappu",
+  "palan.keepCity": "{city} podhum"
 }

@@ -82,7 +82,7 @@ export function App() {
         {page === 'home' && (
           <Home onJathagam={() => go('form')} onPorutham={() => go('porutham')} onPalan={() => go('palan')} />
         )}
-        {page === 'palan' && <RasiPalan eph={eph} nowJd={nowJd} />}
+        {page === 'palan' && <RasiPalan eph={eph} nowJd={nowJd} onHome={() => go('home')} />}
         {page === 'form' && (
           <JathagamForm
             initial={input}
