@@ -1,11 +1,13 @@
 /**
- * PlaceSearch.tsx – type-ahead over the bundled city list (English and Tamil names).
+ * PlaceSearch.tsx – type-ahead over the bundled place lists (English and Tamil names): the main list,
+ * plus the slice of the extended world list (villages included) that matches what is typed.
  * The user must pick a result; free text alone is not accepted. Keyboard: ↑/↓ to move, Enter to pick.
  */
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import type { Place } from '../../engine/types';
 import { useI18n } from '../i18nContext';
-import { loadPlaces, placeLabel, searchPlaces, type PlaceEntry } from '../places';
+import { loadPlaces, loadShard, placeLabel, searchPlaces, type PlaceEntry } from '../places';
+import { looseKey, shardOf } from '../placeKey';
 
 interface Props {
   value: Place | null;
@@ -20,6 +22,20 @@ export function PlaceSearch({ value, onSelect, error }: Props) {
   const [places, setPlaces] = useState<PlaceEntry[] | null>(null);
   const [status, setStatus] = useState<'idle' | 'loading' | 'failed'>('idle');
   const [active, setActive] = useState(0);
+  // The extended-list slice for the current query, keyed by slice id so a late answer is ignored.
+  const [more, setMore] = useState<{ id: string; rows: PlaceEntry[] } | null>(null);
+  const shardId = looseKey(query).length >= 3 ? shardOf(looseKey(query)) : null;
+  useEffect(() => {
+    if (!shardId || more?.id === shardId) return;
+    let live = true;
+    loadShard(query).then(
+      (rows) => live && setMore({ id: shardId, rows: rows ?? [] }),
+      () => live && setMore({ id: shardId, rows: [] }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [shardId, query, more?.id]);
 
   const ensureLoaded = () => {
     if (places || status === 'loading') return;
@@ -44,7 +60,7 @@ export function PlaceSearch({ value, onSelect, error }: Props) {
     );
   }
 
-  const results = places ? searchPlaces(places, query) : [];
+  const results = places ? searchPlaces(places, query, 15, more && more.id === shardId ? more.rows : []) : [];
   const pick = (p: PlaceEntry) => {
     onSelect({
       name: p.name,
