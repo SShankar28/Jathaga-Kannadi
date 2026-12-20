@@ -126,3 +126,11 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] New areas – property, children, health (6th/8th lord rules), travel abroad indicators and weights (L7, L8)
 - [ ] Temperament weights and the sign-dosha table (L10); appearance factors (L11)
 - [ ] Read every detailed paragraph (`pred.*Detail.*`, `temp.detail.*`) in all three languages for accuracy and tone (L12)
+
+## Gochara – astrologer
+
+- [ ] Good and vedha house table, Rahu/Ketu using Saturn's houses, vipareeta vedha (G2)
+- [ ] Ashtakavarga support thresholds (G3)
+- [ ] Saturn period naming and the 1.5-year joining of retrograde returns (G4); check past Saturn phase dates against JHora for 3 charts
+- [ ] Check the "Gochara" rows of the review sheet (past Saturn phases) against what really happened in 3–5 known lives
+- [ ] Native Tamil review of all `gochara.*` strings, especially the 108 results (G5)

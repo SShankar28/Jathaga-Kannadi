@@ -14,6 +14,7 @@ import type { Chart } from '../engine/types';
 import type { Finding } from '../rules/chartView';
 import { computeDoshams, type DoshamId } from '../rules/doshams/detect';
 import type { RuleMatch } from '../rules/engine/evaluator';
+import { computeGochara, saturnPeriods } from '../rules/gochara/gochara';
 import { kpMarriage } from '../rules/kp/marriage';
 import { computeLife } from '../rules/predictions/life';
 import { computeTimeline } from '../rules/predictions/lifeTimeline';
@@ -33,7 +34,8 @@ export type SheetSection =
   | 'spouse'
   | 'ageGap'
   | 'timing'
-  | 'kp';
+  | 'kp'
+  | 'gochara';
 export const SHEET_SECTIONS: SheetSection[] = [
   'story',
   'doshams',
@@ -46,6 +48,7 @@ export const SHEET_SECTIONS: SheetSection[] = [
   'ageGap',
   'timing',
   'kp',
+  'gochara',
 ];
 
 export interface SheetRow {
@@ -311,5 +314,39 @@ export function buildValidationSheet(
     add('kp', msg('kp.marriage.title'), [msg('kp.error.placidus')], 'kp/marriage.json');
   }
 
+  // Gochara – Saturn phases up to ten years ahead (past ones can be checked), and the slow planets today.
+  const ageAt = (jd: number) => Math.floor((jd - chart.time.jdUt) / 365.25);
+  for (const p of saturnPeriods(chart, eph).filter((x) => x.startJdUt < nowJd + 10 * 365.25)) {
+    add(
+      'gochara',
+      msg(`gochara.kind.${p.kind}`),
+      [
+        msg('sheet.gochara.dates', {
+          raw: { start: date(p.startJdUt), end: date(p.endJdUt) },
+          nums: { from: ageAt(p.startJdUt), to: ageAt(p.endJdUt) },
+        }),
+        ...p.parts.map((x) => {
+          const when = { start: date(x.startJdUt), end: date(x.endJdUt) };
+          return x.phase
+            ? msg('gochara.timeline.part', { terms: { phase: `gochara.phase.${x.phase}` }, raw: when })
+            : msg('sheet.gochara.stay', { nums: { house: x.house }, raw: when });
+        }),
+      ],
+      'gochara/gochara.json',
+    );
+  }
+  for (const g of computeGochara(chart, eph, nowJd).filter((x) =>
+    ['Saturn', 'Jupiter', 'Rahu', 'Ketu'].includes(x.id),
+  ))
+    add(
+      'gochara',
+      msg('sheet.gochara.now', { terms: { planet: `planet.${g.id}` }, raw: { date: date(nowJd) } }),
+      [
+        msg('sheet.gochara.house', { nums: { house: g.fromMoon } }),
+        msg(`gochara.status.${g.status}`),
+        msg(`gochara.res.${g.id}.${g.fromMoon}`),
+      ],
+      'gochara/gochara.json',
+    );
   return rows.map((r, i) => ({ ...r, n: i + 1 }));
 }

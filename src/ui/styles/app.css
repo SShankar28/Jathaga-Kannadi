@@ -843,3 +843,28 @@ details.dosham > summary {
   border-left: 3px solid #e3d8c6;
   padding-left: 0.75rem;
 }
+
+/* ---------- Gochara ---------- */
+.gochara-date input {
+  font: inherit;
+  padding: 0.2rem 0.4rem;
+}
+.gochara tr.go-good td:first-child {
+  border-left: 4px solid #3f8f57;
+}
+.gochara tr.go-bad td:first-child {
+  border-left: 4px solid #c2410c;
+}
+.gochara tr.go-goodObstructed td:first-child,
+.gochara tr.go-badRelieved td:first-child {
+  border-left: 4px solid #b8a27a;
+}
+.go-timeline > li {
+  margin-bottom: 0.4rem;
+}
+.go-timeline > li.life-past {
+  color: #5b544c;
+}
+.go-timeline > li.life-current {
+  font-weight: 600;
+}

@@ -1,7 +1,7 @@
 /**
  * PrintView.tsx – the full jathagam as it is printed / saved as PDF (build spec §10), in the
  * selected language: cover, Rasi and Navamsa charts, panchangam, planets, dasa (mahadasa + bhukti),
- * Ashtakavarga and bhava chart, doshams and yogams, predictions, KP, then settings used and the full disclaimer. A footer with the short disclaimer
+ * Ashtakavarga and bhava chart, doshams and yogams, predictions, KP, gochara, then settings used and the full disclaimer. A footer with the short disclaimer
  * and the site address repeats on every page.
  */
 import type { ReactNode } from 'react';
@@ -54,6 +54,7 @@ export function JathagamPrint({
   kp,
   strength,
   predictions,
+  gochara,
 }: {
   chart: Chart;
   nowJd: number;
@@ -64,6 +65,8 @@ export function JathagamPrint({
   strength?: ReactNode;
   /** Predictions (needs the ephemeris for transits). */
   predictions?: ReactNode;
+  /** Gochara on the print date (needs the ephemeris). */
+  gochara?: ReactNode;
 }) {
   const { t } = useI18n();
   return (
@@ -136,6 +139,13 @@ export function JathagamPrint({
         <section className="print-section">
           <h2>{t('report.tab.kp')}</h2>
           {kp}
+        </section>
+      )}
+
+      {gochara && (
+        <section className="print-section">
+          <h2>{t('report.tab.gochara')}</h2>
+          {gochara}
         </section>
       )}
 
