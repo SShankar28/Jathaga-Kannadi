@@ -141,3 +141,10 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Should daily palan be read at sunrise (P2), and should a chandrashtamam day always be "Needs care"?
 - [ ] Compare a month of daily verdicts for 2–3 rasis with a trusted Tamil panchangam's rasi palan
 - [ ] Native Tamil review of all `palan.*` strings
+
+## Other dasas – astrologer
+
+- [ ] Compare Yogini, Ashtottari and Chara (K.N. Rao) dates with JHora for 3 charts, including one with Rahu or Ketu ruling Kumbham/Viruchigam (D1–D4)
+- [ ] Chara dasa: the +1 / −1 exaltation adjustment and the dual-lord rules (D4); the antardasa order (D5)
+- [ ] Ashtottari applicability wording (D2)
+- [ ] Native Tamil review of `dasa.*` and `yogini.*` strings

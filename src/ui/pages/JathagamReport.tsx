@@ -14,7 +14,7 @@ import { usePrint } from '../../report/usePrint';
 import { ValidationSheet } from '../../report/ValidationSheet';
 import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
-import { DasaTable } from '../components/DasaTable';
+import { DasaSystems } from '../components/OtherDasas';
 import { DoshamList } from '../components/DoshamList';
 import { KpView } from '../components/KpView';
 import { GocharaView } from '../components/GocharaView';
@@ -184,7 +184,7 @@ export function JathagamReport({
           </>
         )}
         {tab === 'strength' && <StrengthView chart={chart} eph={eph} />}
-        {tab === 'dasa' && <DasaTable chart={chart} nowJd={nowJd} />}
+        {tab === 'dasa' && <DasaSystems chart={chart} nowJd={nowJd} />}
         {tab === 'doshams' && (
           <>
             <p className="note">{t('dosham.intro')}</p>
