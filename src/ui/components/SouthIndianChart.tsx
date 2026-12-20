@@ -30,24 +30,28 @@ export const RASI_CELL: [number, number][] = [
 const CELL = 100;
 
 interface Props {
-  titleKey: 'chart.rasi' | 'chart.navamsa';
+  titleKey: 'chart.rasi' | 'chart.navamsa' | 'varga';
+  /** Shown in the centre instead of t(titleKey) (divisional charts: "D10"). */
+  title?: string;
   squares: ChartSquares;
   planets: PlanetPosition[];
   showDegrees: boolean;
   hidden: PlanetId[];
 }
 
-export function SouthIndianChart({ titleKey, squares, planets, showDegrees, hidden }: Props) {
+export function SouthIndianChart({ titleKey, title, squares, planets, showDegrees, hidden }: Props) {
   const { t } = useI18n();
   const byId = new Map(planets.map((p) => [p.id, p]));
-  const isNavamsa = titleKey === 'chart.navamsa';
+  // Degrees are meaningful in the Rasi chart only (divisional positions have no degree of their own).
+  const isNavamsa = titleKey !== 'chart.rasi';
+  const heading = title ?? t(titleKey);
 
   return (
-    <svg className="si-chart" viewBox={`0 0 ${CELL * 4} ${CELL * 4}`} role="group" aria-label={t(titleKey)}>
+    <svg className="si-chart" viewBox={`0 0 ${CELL * 4} ${CELL * 4}`} role="group" aria-label={heading}>
       <rect x="0.5" y="0.5" width={CELL * 4 - 1} height={CELL * 4 - 1} className="si-frame" />
       <rect x={CELL} y={CELL} width={CELL * 2} height={CELL * 2} className="si-centre" />
       <text x={CELL * 2} y={CELL * 2 + 6} className="si-title" textAnchor="middle">
-        {t(titleKey)}
+        {heading}
       </text>
 
       {RASI_CELL.map(([col, row], rasi) => {

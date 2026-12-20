@@ -15,6 +15,7 @@ import { ValidationSheet } from '../../report/ValidationSheet';
 import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
 import { DasaSystems } from '../components/OtherDasas';
+import { VargaCharts } from '../components/VargaCharts';
 import { DoshamList } from '../components/DoshamList';
 import { KpView } from '../components/KpView';
 import { GocharaView } from '../components/GocharaView';
@@ -169,6 +170,7 @@ export function JathagamReport({
                 hidden={hidden}
               />
             </div>
+            <VargaCharts chart={chart} eph={eph} hidden={hidden} />
           </>
         )}
         {tab === 'panchangam' && <PanchangamTable chart={chart} />}

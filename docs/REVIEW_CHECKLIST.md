@@ -148,3 +148,9 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Chara dasa: the +1 / −1 exaltation adjustment and the dual-lord rules (D4); the antardasa order (D5)
 - [ ] Ashtottari applicability wording (D2)
 - [ ] Native Tamil review of `dasa.*` and `yogini.*` strings
+
+## Divisional charts – astrologer
+
+- [ ] Compare the "All divisional charts" table with JHora (Parashari vargas) for 2 charts (W1)
+- [ ] Should any other variant (e.g. Parivritti drekkana, Jagannatha hora) be offered? (W2)
+- [ ] Native Tamil review of `varga.*` strings

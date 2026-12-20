@@ -979,3 +979,11 @@ details.dosham > summary {
 .dasa-systems {
   margin-bottom: 0.75rem;
 }
+.vargas {
+  margin-top: 1.5rem;
+}
+.varga-table td,
+.varga-table th[scope='col'] {
+  text-align: center;
+  white-space: nowrap;
+}
