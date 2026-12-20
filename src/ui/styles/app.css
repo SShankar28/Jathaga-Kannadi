@@ -1010,3 +1010,24 @@ details.dosham > summary {
   background: #e3f3e6;
   color: #1d5c2c;
 }
+
+/* Good days page */
+.good-person {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  margin-bottom: 0.75rem;
+}
+.good-when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.good-days label.check {
+  display: block;
+  margin: 0.4rem 0;
+}
+.good-person > strong {
+  flex-basis: 100%;
+}
