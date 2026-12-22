@@ -17,6 +17,7 @@ import dhanaRules from './dhana.json';
 import gajakesariRules from './gajakesari.json';
 import kemadrumaRules from './kemadruma.json';
 import neechaBhangaRules from './neechaBhanga.json';
+import { neechaChecks } from './neecha';
 import panchaRules from './panchaMahapurusha.json';
 import rajaRules from './raja.json';
 import viparitaRules from './viparita.json';
@@ -266,62 +267,15 @@ function neechaBhanga(v: View): YogamResult {
   const instances: YogamInstance[] = [];
   const noneFindings: Finding[] = [];
   const checks: YogamCheck[] = [];
-  const moonRasi = v.p('Moon').rasi;
-  /** Is planet `id` in a kendra from the lagna or from the Moon? (The Moon is not counted from itself.) */
-  const inKendra = (id: PlanetId) =>
-    neechaBhangaRules.kendras.includes(v.house(id)) ||
-    (id !== 'Moon' && neechaBhangaRules.kendras.includes(countFrom(moonRasi, v.p(id).rasi)));
   for (const id of Object.keys(EXALTATION) as PlanetId[]) {
     const p = v.p(id);
     if (p.dignity !== 'debilitated') continue;
     const d = p.rasi;
-    const debLord = rasiLord(d);
-    const exaltedHere = (Object.keys(EXALTATION) as PlanetId[]).find((x) => EXALTATION[x] === d);
     const base: Finding = {
       key: 'yogam.neechaBhanga.debilitated',
       terms: { planet: planetTerm(id), rasi: rasiTerm(d) },
     };
-    const these: YogamCheck[] = neechaBhangaRules.conditions
-      .filter((c) => c.enabled)
-      .map((c): YogamCheck => {
-        switch (c.id) {
-          case 'debilitationLordInKendra':
-            return {
-              id: c.id,
-              applied: inKendra(debLord),
-              finding: { key: 'yogam.nb.lordInKendra', terms: { lord: planetTerm(debLord) } },
-            };
-          case 'exaltationPlanetInKendra':
-            return exaltedHere
-              ? {
-                  id: c.id,
-                  applied: inKendra(exaltedHere),
-                  finding: { key: 'yogam.nb.exaltPlanetInKendra', terms: { lord: planetTerm(exaltedHere) } },
-                }
-              : {
-                  id: c.id,
-                  applied: false,
-                  finding: { key: 'yogam.nb.noExaltPlanet', terms: { rasi: rasiTerm(d) } },
-                };
-          case 'withDebilitationLord':
-            return {
-              id: c.id,
-              applied: v.p(debLord).rasi === d || v.aspects(debLord, d),
-              finding: {
-                key: 'yogam.nb.withLord',
-                terms: { planet: planetTerm(id), lord: planetTerm(debLord) },
-              },
-            };
-          case 'exaltedInNavamsa':
-            return {
-              id: c.id,
-              applied: p.navamsaRasi === EXALTATION[id],
-              finding: { key: 'yogam.nb.navamsa', terms: { planet: planetTerm(id) } },
-            };
-          default:
-            throw new Error(`Unknown Neecha Bhanga condition ${c.id}`);
-        }
-      });
+    const these = neechaChecks(v, id);
     checks.push(...these);
     const applied = these.filter((c) => c.applied);
     if (applied.length) {

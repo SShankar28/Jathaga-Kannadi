@@ -50,15 +50,20 @@ describe('Sevvai dosham', () => {
     expect(d.findings[0]).toMatchObject({ key: 'dosham.sevvai.hit', nums: { house: 7 } });
   });
   it('listed house-sign exception cancels it (7th house in Magaram)', () => {
-    // Lagna Kadagam; Mars in Magaram = 7th and exalted.
-    const d = get(chart(95, { Mars: 285, Jupiter: 30, Moon: 200, Venus: 10 }), 'sevvai');
+    // Lagna Kadagam; Mars in Magaram = 7th. Moon and Venus in Magaram too, so only the lagna counts.
+    const d = get(chart(95, { Mars: 285, Jupiter: 30, Moon: 280, Venus: 290 }), 'sevvai');
     expect(d.status).toBe('cancelled');
     expect(d.cancellations.find((c) => c.id === 'houseSign')!.applied).toBe(true);
   });
-  it('Jupiter aspecting Mars cancels it', () => {
-    // Lagna Mesham, Mars Thulam (7th); Jupiter in Mesham aspects Thulam by its 7th aspect.
-    const d = get(chart(5, { Mars: 185, Jupiter: 10, Moon: 45, Venus: 60 }), 'sevvai');
-    expect(d.status).toBe('cancelled');
+  it('a general exception needs a strong 7th bhavam', () => {
+    // Lagna Mesham, Mars Thulam (7th); Jupiter in Mesham aspects it. Venus in Thulam makes the 7th strong.
+    const strong = get(chart(5, { Mars: 185, Jupiter: 10, Moon: 45, Venus: 190 }), 'sevvai');
+    expect(strong.status).toBe('cancelled');
+    expect(strong.cancellations.find((c) => c.id === 'beneficLink')!.applied).toBe(true);
+    // Same aspect, but Venus in Mithunam leaves the 7th only mixed: the exception is not used.
+    const mixed = get(chart(5, { Mars: 185, Jupiter: 10, Moon: 45, Venus: 60 }), 'sevvai');
+    expect(mixed.status).toBe('present');
+    expect(mixed.findings.some((f) => f.key === 'dosham.sevvai.generalBlocked')).toBe(true);
   });
   it('only from the Moon → partial; nowhere → absent', () => {
     // Lagna Mesham, Mars in Simmam (5th from lagna); Moon in Dhanusu → Mars 9th? use Moon in Kanni → Mars 12th.
@@ -72,6 +77,10 @@ describe('other doshams', () => {
     const d = get(chart(5, { Rahu: 190, Moon: 100 }), 'rahuKetu');
     expect(d.status).toBe('present');
     expect(d.noCancellationTable).toBe(true);
+  });
+  it('Rahu-Ketu: the 5th counts, the 4th does not', () => {
+    expect(get(chart(5, { Rahu: 130, Moon: 130 }), 'rahuKetu').status).toBe('present');
+    expect(get(chart(5, { Rahu: 100, Moon: 40 }), 'rahuKetu').status).toBe('absent');
   });
   it('Kala Sarpa: all seven on one side → present; planets both sides → absent', () => {
     const hemmed = chart(5, {

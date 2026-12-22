@@ -1,0 +1,11 @@
+{
+  "_about": "Judging a bhavam from four sides: the bhavam itself, its lord, its karakan and the lord in navamsam. Planet names are the engine ids.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook, Part 4 (four sides; karakan table; strength steps). How each side is marked good or bad is our reading of those steps, chosen to agree with the book's Example 1; astrologer to confirm.",
+  "karaka": { "5": "Jupiter", "7": "Venus", "8": "Saturn" },
+  "malefics": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
+  "benefics": ["Jupiter", "Venus", "Mercury"],
+  "goodHouses": [1, 4, 5, 7, 9, 10],
+  "lordWeakHouses": [6, 8, 12],
+  "karakaWeakHouses": [6, 8]
+}

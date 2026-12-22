@@ -552,14 +552,6 @@ table.dasa tr.running {
 .porutham-intro {
   margin-bottom: 0.5rem;
 }
-.banner-critical {
-  background: #fdecea;
-  color: var(--error);
-  border: 2px solid var(--error);
-  border-radius: var(--radius);
-  padding: 0.8rem 1rem;
-  font-weight: 600;
-}
 .porutham-people {
   display: grid;
   grid-template-columns: 1fr;
@@ -579,34 +571,46 @@ table.dasa tr.running {
   margin: 0;
   font-weight: 600;
 }
-.porutham-score {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  align-items: center;
+.answer {
+  border-left: 8px solid var(--line);
 }
-.porutham-score .label {
+.answer .label {
   display: block;
   font-size: 0.8rem;
   color: var(--muted);
+}
+.answer-word {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.1rem 0 0.4rem;
+}
+.answer-suitable {
+  border-left-color: #1e6b34;
+}
+.answer-suitable .answer-word {
+  color: #1e6b34;
+}
+.answer-caution {
+  border-left-color: #8a5a00;
+}
+.answer-caution .answer-word {
+  color: #8a5a00;
+}
+.answer-notAdvised {
+  border-left-color: var(--error);
+}
+.answer-notAdvised .answer-word {
+  color: var(--error);
+}
+.warning.serious {
+  background: #fdecea;
+  border-left-color: var(--error);
 }
 .big-number {
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--accent);
-}
-.band {
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-.band-uthamam {
-  color: #1e6b34;
-}
-.band-madhyamam {
-  color: #8a5a00;
-}
-.band-notRecommended {
-  color: var(--error);
+  margin: 0;
 }
 .porutham-table td.score {
   white-space: nowrap;

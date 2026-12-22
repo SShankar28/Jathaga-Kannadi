@@ -1,12 +1,23 @@
+/** porutham.test.ts – the ten star poruthams against the rules of the owner's guidebook. */
 import { describe, expect, it } from 'vitest';
 import nakshatraData from '../../src/data/nakshatras.json';
-import { bandOf, rasiCount, scorePorutham, starCount } from '../../src/rules/porutham/scoring';
+import {
+  rasiCount,
+  readingOf,
+  scorePorutham,
+  starCount,
+  type MoonPlacement,
+  type PoruthamId,
+} from '../../src/rules/porutham/scoring';
 
 /** Rasi of a star's first pada (used for the 27×27 grid). */
 const rasiOfStar = (s: number) => Math.floor((s * 4) / 9);
 const place = (s: number, rasi = rasiOfStar(s)) => ({ star: s, rasi });
-const row = (b: number, g: number, id: string) =>
-  scorePorutham(place(b), place(g)).rows.find((r) => r.id === id)!;
+const pick = (b: MoonPlacement, g: MoonPlacement, id: PoruthamId) =>
+  scorePorutham(b, g).rows.find((r) => r.id === id)!;
+const row = (b: number, g: number, id: PoruthamId) => pick(place(b), place(g), id);
+/** Rows that depend only on the two rasis. */
+const byRasi = (b: number, g: number, id: PoruthamId) => pick({ star: 0, rasi: b }, { star: 1, rasi: g }, id);
 
 describe('porutham', () => {
   it('counts from bride to groom, own star = 1', () => {
@@ -18,6 +29,72 @@ describe('porutham', () => {
     expect(rasiCount(0, 7)).toBe(8);
   });
 
+  it('dinam uses the Tamil list: 17, 22 and 27 are rejected', () => {
+    expect(row(0, 1, 'dinam').score).toBe(1); // count 2
+    expect(row(0, 2, 'dinam').score).toBe(0); // count 3
+    for (const count of [17, 22, 27]) expect(row(0, count - 1, 'dinam').score).toBe(0);
+  });
+
+  it('the same star is graded good, middle or avoid', () => {
+    expect([row(3, 3, 'dinam').score, row(0, 0, 'dinam').score, row(1, 1, 'dinam').score]).toEqual([
+      1, 0.5, 0,
+    ]);
+    expect(scorePorutham(place(3), place(3)).ekaNakshatram).toBe('good');
+    expect(scorePorutham(place(1), place(1)).ekaNakshatram).toBe('avoid');
+    expect(scorePorutham(place(3), place(4)).ekaNakshatram).toBeNull();
+  });
+
+  it('ganam: the bride/groom table, and a far groom lifts a Rakshasa bride to middle', () => {
+    expect(row(0, 4, 'ganam').score).toBe(1); // Deva–Deva
+    expect(row(0, 1, 'ganam').score).toBe(0.5); // Deva bride, Manushya groom
+    expect(row(1, 0, 'ganam').score).toBe(1); // Manushya bride, Deva groom
+    expect(row(0, 2, 'ganam').score).toBe(0); // Deva–Rakshasa
+    expect(row(2, 8, 'ganam').score).toBe(1); // Rakshasa–Rakshasa
+    expect(row(2, 3, 'ganam').score).toBe(0); // Rakshasa bride, count 2
+    expect(row(2, 20, 'ganam').score).toBe(0.5); // Rakshasa bride, Manushya groom, count 19
+  });
+
+  it('mahendram and stree deergham follow the counts', () => {
+    expect(row(0, 3, 'mahendram').score).toBe(1); // count 4
+    expect(row(0, 4, 'mahendram').score).toBe(0); // count 5
+    expect(row(0, 14, 'streeDeergham').score).toBe(1); // count 15
+    expect(row(0, 6, 'streeDeergham').score).toBe(0.5); // count 7
+    expect(row(0, 5, 'streeDeergham').score).toBe(0); // count 6
+  });
+
+  it('yoni: same animal 1, enemy pair 0, any other pair half', () => {
+    expect(row(0, 23, 'yoni').score).toBe(1); // horse–horse
+    expect(row(0, 14, 'yoni').score).toBe(0); // horse–buffalo
+    expect(row(0, 1, 'yoni').score).toBe(0.5); // horse–elephant
+  });
+
+  it('rasi: by count, with the 7th and the friendly 6/8 exceptions', () => {
+    expect(byRasi(0, 1, 'rasi').score).toBe(0); // 2nd
+    expect(byRasi(0, 2, 'rasi').score).toBe(0.5); // 3rd
+    expect(byRasi(0, 11, 'rasi').score).toBe(0.5); // 12th
+    expect(byRasi(0, 6, 'rasi').score).toBe(1); // 7th
+    expect(byRasi(3, 9, 'rasi').score).toBe(0.5); // Kadagam–Magaram 7th
+    expect(byRasi(0, 5, 'rasi').score).toBe(0); // 6th: Mars–Mercury enemies
+    expect(byRasi(0, 5, 'rasi').reasonKey).toBe('porutham.reason.shashtashtakam');
+    expect(byRasi(0, 7, 'rasi').score).toBe(0.5); // 8th, both ruled by Mars
+    expect(byRasi(1, 6, 'rasi').score).toBe(0.5); // 6th, both ruled by Venus
+  });
+
+  it('rasi athipathi uses natural friendship both ways', () => {
+    expect(byRasi(0, 7, 'rasiAthipathi').score).toBe(1); // Mars–Mars
+    expect(byRasi(0, 4, 'rasiAthipathi').score).toBe(1); // Mars–Sun friends both ways
+    expect(byRasi(4, 6, 'rasiAthipathi').score).toBe(0); // Sun–Venus enemies
+    expect(byRasi(2, 1, 'rasiAthipathi').score).toBe(1); // Mercury–Venus
+    expect(byRasi(0, 1, 'rasiAthipathi').score).toBe(0.5); // Mars–Venus: neutral both ways
+  });
+
+  it('vasiyam: listed or same rasi 1, listed only in reverse half', () => {
+    expect(byRasi(6, 9, 'vasiyam').score).toBe(1); // Thulam → Magaram
+    expect(byRasi(9, 6, 'vasiyam').score).toBe(0.5);
+    expect(byRasi(2, 2, 'vasiyam').score).toBe(1);
+    expect(byRasi(10, 4, 'vasiyam').score).toBe(0);
+  });
+
   it('rajju fails exactly when both stars are in the same rajju group, and is critical', () => {
     for (let b = 0; b < 27; b++)
       for (let g = 0; g < 27; g++) {
@@ -26,10 +103,19 @@ describe('porutham', () => {
         expect(r.score).toBe(same ? 0 : 1);
         expect(r.critical).toBe(same);
       }
-    expect(row(4, 22, 'rajju').score).toBe(0); // Mirugasirisham–Avittam: both Siro
+    expect(row(4, 22, 'rajju').score).toBe(0); // Mirugaseeridam–Avittam: both head
   });
 
-  it('vedhai pairs fail both ways, including the Mirugasirisham–Chithirai–Avittam triple', () => {
+  it('rajju reductions: opposite direction or the same good star, never for the head group', () => {
+    const rajju = (b: number, g: number) => scorePorutham(place(b), place(g)).sameRajju;
+    expect(rajju(3, 5)?.reducedBy).toBe('direction'); // Rohini up, Thiruvathirai down
+    expect(rajju(3, 21)?.reducedBy).toBeNull(); // Rohini and Thiruvonam both up
+    expect(rajju(3, 3)?.reducedBy).toBe('sameStar');
+    expect(rajju(4, 13)?.reducedBy).toBeNull(); // head
+    expect(rajju(0, 1)).toBeNull();
+  });
+
+  it('vedhai pairs fail both ways, including the Mirugaseeridam–Chithirai–Avittam triple', () => {
     for (const [a, b] of [
       [0, 17],
       [9, 26],
@@ -43,56 +129,37 @@ describe('porutham', () => {
     expect(row(0, 1, 'vedhai').score).toBe(1);
   });
 
-  it('mahendram and stree deergham follow the counts', () => {
-    expect(row(0, 3, 'mahendram').score).toBe(1); // count 4
-    expect(row(0, 4, 'mahendram').score).toBe(0); // count 5
-    expect(row(0, 14, 'streeDeergham').score).toBe(1); // count 15
-    expect(row(0, 6, 'streeDeergham').score).toBe(0.5); // count 7
-    expect(row(0, 5, 'streeDeergham').score).toBe(0); // count 6
+  it('nadi warns for the same nadi, with its two exceptions', () => {
+    const nadi = (b: MoonPlacement, g: MoonPlacement) => scorePorutham(b, g).nadi.warning;
+    expect(nadi(place(3), place(21))).toBe(true); // Rohini, Thiruvonam: both Kapham
+    expect(nadi(place(0), place(1))).toBe(false); // different nadi
+    expect(nadi({ star: 2, rasi: 1 }, { star: 3, rasi: 1 })).toBe(false); // same rasi, different stars
+    expect(nadi({ star: 2, rasi: 0 }, { star: 2, rasi: 1 })).toBe(false); // same star, two rasis
+    expect(nadi(place(2), place(2))).toBe(true);
   });
 
-  it('ganam: same 1, Deva–Manushya 1, with Rakshasa 0', () => {
-    expect(row(0, 4, 'ganam').score).toBe(1); // Deva–Deva
-    expect(row(0, 1, 'ganam').score).toBe(1); // Deva–Manushya
-    expect(row(0, 2, 'ganam').score).toBe(0); // Deva–Rakshasa
+  it('total reading and the Manonmani rule', () => {
+    expect([readingOf(7), readingOf(6.5), readingOf(5), readingOf(4.5)]).toEqual([
+      'good',
+      'average',
+      'average',
+      'weak',
+    ]);
+    expect(scorePorutham(place(11, 5), place(3)).manonmani).toBe(true);
+    expect(scorePorutham(place(21), place(3)).manonmani).toBe(false); // Rajju fails
   });
 
-  it('yoni: same animal 1, enemy pair 0, any other pair 1', () => {
-    expect(row(0, 23, 'yoni').score).toBe(1); // horse–horse
-    expect(row(0, 14, 'yoni').score).toBe(0); // horse–buffalo
-    expect(row(0, 1, 'yoni').score).toBe(1); // horse–elephant
+  it('the guidebook star examples total 5 and 8.5', () => {
+    expect(scorePorutham(place(21, 9), place(3)).total).toBe(5);
+    expect(scorePorutham(place(11, 5), place(3)).total).toBe(8.5);
   });
 
-  it('rasi porutham fails at 6/8 and 2, matches at 12 (methodology doc)', () => {
-    const r = (b: number, g: number) =>
-      scorePorutham({ star: 0, rasi: b }, { star: 0, rasi: g }).rows.find((x) => x.id === 'rasi')!;
-    expect(r(0, 5).score).toBe(0);
-    expect(r(0, 7).score).toBe(0);
-    expect(r(0, 1).score).toBe(0);
-    expect(r(0, 11).score).toBe(1);
-    expect(r(0, 6).score).toBe(1);
-    expect(r(0, 5).reasonKey).toBe('porutham.reason.shashtashtakam');
-  });
-
-  it('rasi athipathi uses natural friendship both ways', () => {
-    const r = (b: number, g: number) =>
-      scorePorutham({ star: 0, rasi: b }, { star: 0, rasi: g }).rows.find((x) => x.id === 'rasiAthipathi')!;
-    expect(r(0, 7).score).toBe(1); // Mars–Mars
-    expect(r(0, 4).score).toBe(1); // Mars–Sun friends both ways
-    expect(r(4, 6).score).toBe(0); // Sun–Venus enemies
-    expect(r(2, 1).score).toBe(1); // Mercury–Venus: friends both ways
-    expect(r(0, 1).score).toBe(0.5); // Mars–Venus: neutral both ways
-  });
-
-  it('bands and eka nakshatram', () => {
-    expect(bandOf(10)).toBe('uthamam');
-    expect(bandOf(7)).toBe('uthamam');
-    expect(bandOf(6)).toBe('madhyamam');
-    expect(bandOf(5)).toBe('madhyamam');
-    expect(bandOf(4)).toBe('adhamam');
-    expect(bandOf(9, true)).toBe('notRecommended');
-    expect(scorePorutham(place(3), place(3)).ekaNakshatram).toBe('unknown');
-    expect(scorePorutham(place(3), place(4)).ekaNakshatram).toBeNull();
+  it('says when the tradition prefers the other order', () => {
+    const note = (b: MoonPlacement, g: MoonPlacement) => scorePorutham(b, g).orderNote;
+    expect(note({ star: 3, rasi: 1, pada: 1 }, { star: 3, rasi: 1, pada: 2 })).toBe('boyPadaFirst');
+    expect(note({ star: 3, rasi: 1, pada: 2 }, { star: 3, rasi: 1, pada: 1 })).toBeNull();
+    expect(note(place(3, 1), { star: 4, rasi: 1 })).toBe('boyStarFirst');
+    expect(note({ star: 4, rasi: 1 }, place(3, 1))).toBeNull();
   });
 
   it('27×27 snapshot – any change to a table shows up here in review', () => {
@@ -106,20 +173,5 @@ describe('porutham', () => {
       }
     expect(lines.length).toBe(729);
     expect(lines.join('\n')).toMatchSnapshot();
-  });
-
-  it('vasiyam follows the methodology table, one way is enough', () => {
-    const v = (b: number, g: number) =>
-      scorePorutham({ star: 0, rasi: b }, { star: 0, rasi: g }).rows.find((x) => x.id === 'vasiyam')!.score;
-    expect(v(6, 5)).toBe(1); // Thulam → Kanni
-    expect(v(10, 11)).toBe(1); // Kumbam → Meenam
-    expect(v(10, 0)).toBe(0); // Kumbam – Mesham: neither way
-    expect(v(1, 0)).toBe(0); // Rishabam – Mesham: neither way
-  });
-
-  it('passes and main five', () => {
-    const r = scorePorutham({ star: 0, rasi: 0 }, { star: 13, rasi: 6 });
-    expect(r.passes).toBe(r.rows.filter((x) => x.score === 1).length);
-    expect(r.mainFivePasses).toBeLessThanOrEqual(5);
   });
 });

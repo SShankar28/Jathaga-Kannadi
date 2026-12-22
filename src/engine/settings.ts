@@ -16,7 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rahuKetuSpecialAspects: false,
   sunriseMode: 'discCentreNoRefraction', // "Hindu rising"; pending
   tamilMonthDayOneRule: 'beforeSunset', // pending
-  dasaYearDays: 365.2425, // owner's methodology document (Dec 2026)
+  dasaYearDays: 365.25, // owner's guidebook (Dec 2026), Part 3
   showOuterPlanets: false,
 };
 

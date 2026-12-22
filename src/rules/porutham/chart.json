@@ -1,0 +1,22 @@
+{
+  "_about": "Chart-level matching and the final answer (suitable / with caution / not advised).",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 7: chart-level matching and final decision method.",
+  "maleficPoints": {
+    "planets": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
+    "houses": [1, 2, 4, 7, 8, 12],
+    "weights": { "lagna": 1, "moon": 0.5, "venus": 0.25 },
+    "note": "The groom's total should be equal or a little higher. The book gives no upper limit, so none is applied."
+  },
+  "lagnaAvoidCounts": [6, 8],
+  "dasaSandhi": {
+    "yearsAhead": 40,
+    "seriousDays": 183,
+    "cautionDays": 366,
+    "note": "Both major dasas changing within 6 months is serious; within 1 year is a caution."
+  },
+  "suitableScore": 5,
+  "seriousForNotAdvised": 2,
+  "otherwise": "caution",
+  "otherwiseNote": "The book's table does not cover every case, e.g. one serious warning with charts that are only mixed. Those are answered 'with caution'."
+}

@@ -44,23 +44,33 @@ md.push(
   '',
   '## Rules (src/rules/porutham/tables.json)',
   '',
-  `1. **Dinam** – good counts: ${tables.dinam.goodCounts.join(', ')}; medium: ${tables.dinam.mediumCounts.join(', ') || 'none'}. Others 0.`,
-  `2. **Ganam** – same 1; Deva–Manushya 0.5; Rakshasa with Deva/Manushya 0.`,
+  'Each porutham scores 1 (good), 0.5 (middle) or 0 (no).',
+  '',
+  `1. **Dinam** – good counts: ${tables.dinam.goodCounts.join(', ')}; others 0. Same star: good list 1 (${tables.ekaNakshatram.good.map(nameEn).join(', ')}), middle 0.5 (${tables.ekaNakshatram.middle.map(nameEn).join(', ')}), avoid 0 (${tables.ekaNakshatram.avoid.map(nameEn).join(', ')}).`,
+  `2. **Ganam** – bride → groom: ${Object.entries(tables.ganam.table)
+    .map(
+      ([b, row]) =>
+        `${b}: ${Object.entries(row)
+          .map(([g, v]) => `${g} ${v}`)
+          .join(', ')}`,
+    )
+    .join('; ')}. A Rakshasa bride with a count above ${tables.ganam.rakshasaBrideMiddleAbove} is 0.5.`,
   `3. **Mahendram** – counts ${tables.mahendram.goodCounts.join(', ')} → 1, else 0.`,
   `4. **Stree Deergham** – count > ${tables.streeDeergham.goodAbove} → 1; ${tables.streeDeergham.mediumFrom}–${tables.streeDeergham.goodAbove} → 0.5; below → 0.`,
-  `5. **Yoni** – same animal 1; enemy pairs (${tables.yoni.enemyPairs.map((p) => p.join('–')).join(', ')}) 0; others 0.5.`,
+  `5. **Yoni** – same animal 1; enemy pairs (${tables.yoni.enemyPairs.map((p) => p.join('–')).join(', ')}) 0; others ${tables.yoni.otherScore}.`,
   `6. **Rasi** – by rasi count: ${Object.entries(tables.rasi.scoreByCount)
     .map(([c, v]) => `${c}→${v}`)
-    .join(', ')}.`,
+    .join(
+      ', ',
+    )}. Count 7 is 0.5 for Kadagam–Magaram and Simmam–Kumbam; 6 and 8 become 0.5 when the lords are the same or friends.`,
   '7. **Rasi Athipathi** – natural friendship both ways: same lord or mutual friends 1; any enemy 0; else 0.5.',
   `8. **Vasiyam** – ${Object.entries(tables.vasiyam.table)
     .map(([r, l]) => `${rasiTa(Number(r))} → ${l.map(rasiTa).join(', ')}`)
-    .join('; ')}. Mutual 1, one way 0.5, none 0.`,
-  '9. **Rajju** – different group 1; same group 0 **and red warning**.',
-  '10. **Vedhai** – vedhai pair 0 **and red warning**; else 1.',
+    .join('; ')}. Listed or same rasi 1, listed only in reverse 0.5, else 0.`,
+  '9. **Rajju** – different group 1; same group 0 (serious). Reduced by opposite direction (not head), the same good star, or strong 7th and 8th in both charts.',
+  '10. **Vedhai** – vedhai pair 0 (serious); else 1.',
   '',
-  '**Bands:** 8–10 Uthamam · 6–7.5 Madhyamam · below 6 not recommended.',
-  '**Same star (eka nakshatram):** no table yet – the app asks the user to consult an astrologer.',
+  `**Reading of the total** when Rajju and Vedhai pass: ${tables.reading.goodFrom}+ good, ${tables.reading.averageFrom}–${tables.reading.goodFrom - 0.5} average, below ${tables.reading.averageFrom} weak. The final answer also compares the two charts (src/rules/porutham/chart.json).`,
   '',
   '## Totals, 27 × 27 (rows = bride, columns = groom)',
   '',

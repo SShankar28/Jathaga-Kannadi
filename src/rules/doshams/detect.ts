@@ -11,6 +11,7 @@ import { angularDistance, countFrom, nthRasiFrom } from '../../engine/math';
 import { rasiLord } from '../../engine/nakshatra';
 import type { PlanetId } from '../../engine/types';
 import { ChartView, planetTerm, rasiTerm, round1, type Finding, type RuleChart } from '../chartView';
+import { judgeHouse } from '../judge/house';
 import brahmahathiRules from './brahmahathi.json';
 import gandantaRules from './gandanta.json';
 import kalathraRules from './kalathra.json';
@@ -73,87 +74,107 @@ function result(
 // ---------- Sevvai ----------
 
 type SevvaiCancel = { id: string; enabled: boolean; rasis?: number[]; table?: Record<string, number[]> };
+export type SevvaiRef = 'lagna' | 'moon' | 'venus';
 
-function sevvai(v: ChartView): DoshamResult {
+export interface SevvaiPlacement {
+  ref: SevvaiRef;
+  house: number;
+  /** True when an exception removes the dosham for this placement. */
+  cancelled: boolean;
+  /** True when a general exception fits but is not used because the 7th bhavam is not strong. */
+  blocked: boolean;
+  checks: CancellationCheck[];
+}
+
+/** Every dosham house Mars occupies, counted from lagna, Moon and Venus, with its exceptions. */
+export function sevvaiPlacements(chart: DoshamChart): SevvaiPlacement[] {
+  const v = new ChartView(chart);
   const mars = v.p('Mars');
-  const refs: Record<string, number> = {
+  const refs: Record<SevvaiRef, number> = {
     lagna: v.lagnaRasi,
     moon: v.p('Moon').rasi,
     venus: v.p('Venus').rasi,
   };
-  const rules = sevvaiRules.cancellations as SevvaiCancel[];
-  const jupiter = v.p('Jupiter');
-  const hits = (sevvaiRules.references as string[])
+  const hits = (sevvaiRules.references as SevvaiRef[])
     .map((ref) => ({ ref, house: countFrom(refs[ref], mars.rasi) }))
     .filter((h) => sevvaiRules.houses.includes(h.house));
+  if (hits.length === 0) return [];
+
+  const strong7th = judgeHouse(chart, 7, ['Mars']).verdict === 'strong';
+  const rasi = { rasi: rasiTerm(mars.rasi) };
+  const met = (c: SevvaiCancel, house: number): CancellationCheck => {
+    switch (c.id) {
+      case 'houseSign':
+        return {
+          id: c.id,
+          applied: (c.table![String(house)] ?? []).includes(mars.rasi),
+          finding: { key: 'dosham.cancel.houseSign', nums: { house }, terms: rasi },
+        };
+      case 'ownOrExalted':
+      case 'kadagamSimmam':
+      case 'movableRasi':
+        return {
+          id: c.id,
+          applied: c.rasis!.includes(mars.rasi),
+          finding: { key: `dosham.cancel.${c.id}`, terms: rasi },
+        };
+      case 'beneficLink':
+        return {
+          id: c.id,
+          applied:
+            (['Jupiter', 'Moon', 'Mercury'] as PlanetId[]).some((id) => v.p(id).rasi === mars.rasi) ||
+            v.aspects('Jupiter', mars.rasi),
+          finding: { key: 'dosham.cancel.beneficLink' },
+        };
+      case 'lagnaRasi':
+        return {
+          id: c.id,
+          applied: c.rasis!.includes(v.lagnaRasi),
+          finding: { key: 'dosham.cancel.lagnaRasi', terms: { rasi: rasiTerm(v.lagnaRasi) } },
+        };
+      default:
+        throw new Error(`Unknown Sevvai cancellation ${c.id}`);
+    }
+  };
+  return hits.map(({ ref, house }) => {
+    let blocked = false;
+    const checks = (sevvaiRules.cancellations as SevvaiCancel[])
+      .filter((c) => c.enabled)
+      .map((c) => {
+        const check = met(c, house);
+        if (c.id === 'houseSign' || !check.applied || strong7th) return check;
+        blocked = true;
+        return { ...check, applied: false };
+      });
+    const cancelled = checks.some((c) => c.applied);
+    return { ref, house, cancelled, blocked: blocked && !cancelled, checks };
+  });
+}
+
+function sevvai(v: ChartView, chart: DoshamChart): DoshamResult {
+  const mars = v.p('Mars');
+  const hits = sevvaiPlacements(chart);
   if (hits.length === 0) {
     return result('sevvai', 'absent', [{ key: 'dosham.sevvai.none', terms: { rasi: rasiTerm(mars.rasi) } }]);
   }
-
-  const checksFor = (house: number): CancellationCheck[] =>
-    rules
-      .filter((c) => c.enabled)
-      .map((c) => {
-        switch (c.id) {
-          case 'ownOrExalted':
-            return {
-              id: c.id,
-              applied: c.rasis!.includes(mars.rasi),
-              finding: { key: 'dosham.cancel.ownOrExalted', terms: { rasi: rasiTerm(mars.rasi) } },
-            };
-          case 'houseSign':
-            return {
-              id: c.id,
-              applied: (c.table![String(house)] ?? []).includes(mars.rasi),
-              finding: {
-                key: 'dosham.cancel.houseSign',
-                nums: { house },
-                terms: { rasi: rasiTerm(mars.rasi) },
-              },
-            };
-          case 'jupiterConjunctionOrAspect':
-            return {
-              id: c.id,
-              applied: jupiter.rasi === mars.rasi || v.aspects('Jupiter', mars.rasi),
-              finding: { key: 'dosham.cancel.jupiter' },
-            };
-          case 'moonConjunction':
-            return {
-              id: c.id,
-              applied: v.p('Moon').rasi === mars.rasi,
-              finding: { key: 'dosham.cancel.moon' },
-            };
-          case 'lagnaRasi':
-            return {
-              id: c.id,
-              applied: c.rasis!.includes(v.lagnaRasi),
-              finding: { key: 'dosham.cancel.lagnaRasi', terms: { rasi: rasiTerm(v.lagnaRasi) } },
-            };
-          default:
-            throw new Error(`Unknown Sevvai cancellation ${c.id}`);
-        }
-      });
-
   const findings: Finding[] = [];
   const cancellations: CancellationCheck[] = [];
-  let uncancelledLagna = false;
-  let uncancelledOther = false;
   for (const h of hits) {
-    const checks = checksFor(h.house);
-    const cancelled = checks.some((c) => c.applied);
     findings.push({
-      key: cancelled ? 'dosham.sevvai.hitCancelled' : 'dosham.sevvai.hit',
+      key: h.cancelled ? 'dosham.sevvai.hitCancelled' : 'dosham.sevvai.hit',
       nums: { house: h.house },
       terms: { ref: `dosham.ref.${h.ref}`, rasi: rasiTerm(mars.rasi) },
     });
-    for (const c of checks)
+    for (const c of h.checks)
       if (!cancellations.some((x) => x.id === c.id && x.applied === c.applied)) cancellations.push(c);
-    if (!cancelled) {
-      if (h.ref === 'lagna') uncancelledLagna = true;
-      else uncancelledOther = true;
-    }
   }
-  const status: DoshamStatus = uncancelledLagna ? 'present' : uncancelledOther ? 'partial' : 'cancelled';
+  if (hits.some((h) => h.blocked)) findings.push({ key: 'dosham.sevvai.generalBlocked' });
+  const open = hits.filter((h) => !h.cancelled);
+  const status: DoshamStatus = open.some((h) => h.ref === 'lagna')
+    ? 'present'
+    : open.length
+      ? 'partial'
+      : 'cancelled';
   return result('sevvai', status, findings, dedupeChecks(cancellations));
 }
 
@@ -531,11 +552,5 @@ export function computeDoshams(chart: DoshamChart): DoshamResult[] {
     sani,
     kalathra,
     punarphoo,
-  ].map((f) => f(v));
-}
-
-/** Sevvai counts as "has the dosham" for porutham when present or partial. */
-export function hasSevvai(results: DoshamResult[]): boolean {
-  const s = results.find((r) => r.id === 'sevvai')!;
-  return s.status === 'present' || s.status === 'partial';
+  ].map((f) => f(v, chart));
 }

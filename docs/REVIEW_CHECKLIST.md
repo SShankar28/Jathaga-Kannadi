@@ -169,3 +169,14 @@ Everything here is **reviewStatus: pending** until a named reviewer signs it off
 - [ ] Style-fit wording for each pair of Moon elements.
 - [ ] "What a partner may like": add the lagna and 7th-house reading the document describes, or keep Venus and Moon only.
 - [ ] Tamil and Tanglish wording of the new paragraphs in the Predictions, Guidance and matching pages (native-speaker review).
+
+## Porutham after the owner's guidebook – astrologer
+
+These replace the earlier porutham items about pass rules and verdict bands.
+
+- [ ] Bhavam judgement: is the marking of the four sides right? (DECISIONS G8)
+- [ ] What should the answer be for one serious warning with mixed charts? (G9)
+- [ ] Which warnings are serious, and how much higher may the groom's malefic total be? (G10, G11)
+- [ ] Sevvai general exceptions apply only with a strong 7th: confirm (G6)
+- [ ] Check the porutham tables against a printed panchangam (G2, G3)
+- [ ] Native Tamil review of the new `porutham.*` texts

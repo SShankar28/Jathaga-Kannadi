@@ -1,17 +1,12 @@
 {
   "_about": "Sevvai (Chevvai / Kuja) dosham. Mars in one of `houses` counted from each reference point (lagna, Moon, Venus), each reported separately. Rasi numbers: 0 = Mesham … 11 = Meenam.",
   "reviewStatus": "pending",
-  "source": "Build spec §7.3; house-sign exceptions as commonly published in Tamil almanacs.",
+  "source": "Owner's guidebook (Dec 2026), Part 6: houses, strength, the house–rasi table and the general exceptions.",
   "houses": [2, 4, 7, 8, 12],
   "references": ["lagna", "moon", "venus"],
   "status": "Uncancelled from lagna → present; uncancelled only from Moon/Venus → partial; every placement cancelled → cancelled.",
+  "generalNeedsStrong7th": "A general exception (every rule except houseSign) is used only when the 7th bhavam, judged without Mars, is strong.",
   "cancellations": [
-    {
-      "id": "ownOrExalted",
-      "enabled": true,
-      "rasis": [0, 7, 9],
-      "note": "Mars in Mesham, Viruchigam (own) or Magaram (exalted)."
-    },
     {
       "id": "houseSign",
       "enabled": true,
@@ -19,16 +14,33 @@
       "note": "House → rasis of Mars that remove the dosham for that house (2nd: Mithunam/Kanni; 4th: Mesham/Viruchigam; 7th: Kadagam/Magaram; 8th: Dhanusu/Meenam; 12th: Rishabam/Thulam)."
     },
     {
-      "id": "jupiterConjunctionOrAspect",
+      "id": "ownOrExalted",
       "enabled": true,
-      "note": "Jupiter in the same rasi as Mars, or aspecting Mars's rasi."
+      "rasis": [0, 7, 9],
+      "note": "Mars in Mesham, Viruchigam (own) or Magaram (exalted)."
     },
-    { "id": "moonConjunction", "enabled": false, "note": "Moon with Mars. Some traditions; off by default." },
+    {
+      "id": "kadagamSimmam",
+      "enabled": true,
+      "rasis": [3, 4],
+      "note": "Mars in Kadagam or Simmam, any house."
+    },
+    {
+      "id": "beneficLink",
+      "enabled": true,
+      "note": "Jupiter, Moon or Mercury in the same rasi as Mars, or Jupiter aspecting it."
+    },
+    {
+      "id": "movableRasi",
+      "enabled": false,
+      "rasis": [0, 3, 6, 9],
+      "note": "One school only; off by default."
+    },
     {
       "id": "lagnaRasi",
-      "enabled": false,
-      "rasis": [4, 10],
-      "note": "Simmam or Kumbam lagnam. Some traditions; off by default."
+      "enabled": true,
+      "rasis": [3, 4],
+      "note": "Kadagam or Simmam lagnam, where Mars is yogakaraka."
     }
   ]
 }

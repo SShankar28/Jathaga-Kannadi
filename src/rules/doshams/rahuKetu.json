@@ -1,8 +1,8 @@
 {
   "_about": "Rahu-Ketu (Sarpa / Naga) dosham: Rahu or Ketu in one of `houses` from lagna (present) or only from the Moon (partial).",
   "reviewStatus": "pending",
-  "source": "Build spec §7.3.",
-  "houses": [1, 2, 7, 8],
+  "source": "Owner's guidebook (Dec 2026), Part 6: houses 1, 2, 5, 7, 8 (some add 4 and 12, not used). The Moon reference is from the earlier build spec.",
+  "houses": [1, 2, 5, 7, 8],
   "references": ["lagna", "moon"],
   "cancellations": [],
   "note": "No cancellation list yet – to be supplied by the owner's astrologer."
