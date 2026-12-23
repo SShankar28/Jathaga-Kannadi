@@ -2093,7 +2093,8 @@
     "porutham.wedding.confirm",
     "porutham.verdictWord.strong",
     "porutham.verdictWord.mixed",
-    "porutham.verdictWord.weak"
+    "porutham.verdictWord.weak",
+    "porutham.answer.starUncertain"
   ],
   "app.name": "ஜாதக கண்ணாடி",
   "app.tagline": "உங்கள் முழுமையான தமிழ் ஜாதகம் – இலவசம், தனிப்பட்டது, உங்கள் உலாவியிலேயே.",
@@ -4187,5 +4188,6 @@
   "porutham.wedding.confirm": "கௌரி, ஓரை இங்கு பார்க்கப்படவில்லை. இறுதி நேரத்தைக் குடும்பப் புரோகிதரும் உள்ளூர்ப் பஞ்சாங்கமும் உறுதிசெய்யட்டும்.",
   "porutham.verdictWord.strong": "பலம்",
   "porutham.verdictWord.mixed": "மத்திமம்",
-  "porutham.verdictWord.weak": "பலவீனம்"
+  "porutham.verdictWord.weak": "பலவீனம்",
+  "porutham.answer.starUncertain": "பிறந்த நேரம் தெரியவில்லை; அன்றைய நாளில் நட்சத்திரம் அல்லது ராசி மாறியுள்ளது. எனவே நட்சத்திரப் பொருத்தமே தவறாக இருக்கலாம். இந்த முடிவை நம்புமுன் நேரத்தை உறுதிப்படுத்துங்கள்."
 }

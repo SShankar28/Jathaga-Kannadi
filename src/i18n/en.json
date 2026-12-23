@@ -2092,5 +2092,6 @@
   "porutham.wedding.confirm": "Gowri and horai are not checked here. Have the family priest and a local panchangam confirm the final time.",
   "porutham.verdictWord.strong": "Strong",
   "porutham.verdictWord.mixed": "Mixed",
-  "porutham.verdictWord.weak": "Weak"
+  "porutham.verdictWord.weak": "Weak",
+  "porutham.answer.starUncertain": "A birth time is unknown and the birth star or rasi changed during that day, so the star match itself may be wrong. Confirm the time before relying on this result."
 }

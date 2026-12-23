@@ -2093,7 +2093,8 @@
     "porutham.wedding.confirm",
     "porutham.verdictWord.strong",
     "porutham.verdictWord.mixed",
-    "porutham.verdictWord.weak"
+    "porutham.verdictWord.weak",
+    "porutham.answer.starUncertain"
   ],
   "app.name": "Jathaga Kannadi",
   "app.tagline": "Ungal muzhumaiyaana Tamil jathagam – ilavasam, thanippattadhu, ungal ulaaviyileye.",
@@ -4187,5 +4188,6 @@
   "porutham.wedding.confirm": "Gowri, orai ingu paarkkappadavillai. Irudhi neraththaik kudumbap purogidharum ulloorp panjaangamum urudhiseyyattum.",
   "porutham.verdictWord.strong": "Balam",
   "porutham.verdictWord.mixed": "Maththimam",
-  "porutham.verdictWord.weak": "Balaveenam"
+  "porutham.verdictWord.weak": "Balaveenam",
+  "porutham.answer.starUncertain": "Pirandha neram theriyavillai; andraiya naalil natchaththiram alladhu raasi maariyulladhu. Enave natchaththirap poruththame thavaraaga irukkalaam. Indha mudivai nambumun neraththai urudhippaduththungal."
 }

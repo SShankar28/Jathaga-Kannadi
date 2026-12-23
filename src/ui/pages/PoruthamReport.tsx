@@ -180,6 +180,9 @@ function PoruthamBody({
         <p className="answer-word">{t(`porutham.answer.${match.answer}`)}</p>
         {match.provisional && <p className="warning soft">{t('porutham.answer.provisional')}</p>}
         <p className="pred-detail">{t(`porutham.answer.${match.answer}.text`)}</p>
+        {[computed.bride, computed.groom].some(starUncertain) && (
+          <p className="warning serious">{t('porutham.answer.starUncertain')}</p>
+        )}
       </section>
 
       <Good computed={computed} />
@@ -237,6 +240,14 @@ function PoruthamBody({
       )}
       <p className="note">{t('porutham.fairness')}</p>
     </>
+  );
+}
+
+/** Time unknown and the Moon changed star or rasi that day: the star match itself may be wrong. */
+function starUncertain(c: Chart): boolean {
+  return (
+    c.input.timeSource === 'unknown' &&
+    (c.sensitivity.moonStarChangesThatDay || c.sensitivity.moonRasiChangesThatDay)
   );
 }
 
