@@ -218,6 +218,8 @@ export interface Panchangam {
   rahuKalam: { startJdUt: number; endJdUt: number } | null;
   yamagandam: { startJdUt: number; endJdUt: number } | null;
   kuligai: { startJdUt: number; endJdUt: number } | null;
+  /** Sidereal longitude of Mandhi (Kuligan), the lagnam at the start of Sani’s part of day or night. */
+  mandhi: number | null;
   /** i18n keys of notes (e.g. polar day: no sunrise). */
   notes: string[];
 }

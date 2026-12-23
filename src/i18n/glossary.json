@@ -1487,34 +1487,34 @@
       "tanglish": "Dhatchinaayanam"
     },
     "ruthu.0": {
-      "en": "Vasantha (spring)",
-      "ta": "வசந்த ருது",
-      "tanglish": "Vasantha ruthu"
+      "en": "Ilavenil (spring)",
+      "ta": "இளவேனில்",
+      "tanglish": "Ilavenil"
     },
     "ruthu.1": {
-      "en": "Grishma (summer)",
-      "ta": "கிரீஷ்ம ருது",
-      "tanglish": "Kireeshma ruthu"
+      "en": "Mudhuvenil (summer)",
+      "ta": "முதுவேனில்",
+      "tanglish": "Mudhuvenil"
     },
     "ruthu.2": {
-      "en": "Varsha (rains)",
-      "ta": "வர்ஷ ருது",
-      "tanglish": "Varsha ruthu"
+      "en": "Kaar (rains)",
+      "ta": "கார்",
+      "tanglish": "Kaar"
     },
     "ruthu.3": {
-      "en": "Sarath (autumn)",
-      "ta": "சரத் ருது",
-      "tanglish": "Sarath ruthu"
+      "en": "Koothir (autumn)",
+      "ta": "கூதிர்",
+      "tanglish": "Koodhir"
     },
     "ruthu.4": {
-      "en": "Hemantha (early winter)",
-      "ta": "ஹேமந்த ருது",
-      "tanglish": "Hemantha ruthu"
+      "en": "Munpani (early winter)",
+      "ta": "முன்பனி",
+      "tanglish": "Munpani"
     },
     "ruthu.5": {
-      "en": "Sisira (late winter)",
-      "ta": "சிசிர ருது",
-      "tanglish": "Sisira ruthu"
+      "en": "Pinpani (late winter)",
+      "ta": "பின்பனி",
+      "tanglish": "Pinpani"
     },
     "dignity.exalted": {
       "en": "Exalted (uchcham)",
@@ -2180,6 +2180,166 @@
       "en": "Iluppai",
       "ta": "இலுப்பை",
       "tanglish": "Iluppai"
+    },
+    "deity.0": {
+      "en": "Aswini Kumaras",
+      "ta": "அஸ்வினி குமாரர்கள்",
+      "tanglish": "Aswini Kumaarargal"
+    },
+    "deity.1": {
+      "en": "Yaman",
+      "ta": "யமன்",
+      "tanglish": "Yaman"
+    },
+    "deity.2": {
+      "en": "Agni",
+      "ta": "அக்னி",
+      "tanglish": "Agni"
+    },
+    "deity.3": {
+      "en": "Brahma",
+      "ta": "பிரம்மா",
+      "tanglish": "Brahma"
+    },
+    "deity.4": {
+      "en": "Chandran",
+      "ta": "சந்திரன்",
+      "tanglish": "Chandhiran"
+    },
+    "deity.5": {
+      "en": "Rudran",
+      "ta": "ருத்ரன்",
+      "tanglish": "Rudhran"
+    },
+    "deity.6": {
+      "en": "Athithi",
+      "ta": "அதிதி",
+      "tanglish": "Adhidhi"
+    },
+    "deity.7": {
+      "en": "Guru",
+      "ta": "குரு",
+      "tanglish": "Guru"
+    },
+    "deity.8": {
+      "en": "Nagas",
+      "ta": "நாகர்கள்",
+      "tanglish": "Naagargal"
+    },
+    "deity.9": {
+      "en": "Pithrus",
+      "ta": "பித்ருக்கள்",
+      "tanglish": "Pidhrukkal"
+    },
+    "deity.10": {
+      "en": "Bhagan",
+      "ta": "பகன்",
+      "tanglish": "Bagan"
+    },
+    "deity.11": {
+      "en": "Aryaman",
+      "ta": "அர்யமன்",
+      "tanglish": "Aryaman"
+    },
+    "deity.12": {
+      "en": "Suriyan (Savithru)",
+      "ta": "சூரியன் (சவிதா)",
+      "tanglish": "Sooriyan (Savidhaa)"
+    },
+    "deity.13": {
+      "en": "Thvashta",
+      "ta": "துவஷ்டா",
+      "tanglish": "Thuvashtaa"
+    },
+    "deity.14": {
+      "en": "Vayu",
+      "ta": "வாயு",
+      "tanglish": "Vaayu"
+    },
+    "deity.15": {
+      "en": "Indran and Agni",
+      "ta": "இந்திரன், அக்னி",
+      "tanglish": "Indhiran, Agni"
+    },
+    "deity.16": {
+      "en": "Mithran",
+      "ta": "மித்ரன்",
+      "tanglish": "Midhran"
+    },
+    "deity.17": {
+      "en": "Indran",
+      "ta": "இந்திரன்",
+      "tanglish": "Indhiran"
+    },
+    "deity.18": {
+      "en": "Niruthi",
+      "ta": "நிருதி",
+      "tanglish": "Nirudhi"
+    },
+    "deity.19": {
+      "en": "Varunan (Apas)",
+      "ta": "வருணன் (ஆபஸ்)",
+      "tanglish": "Varunan (Aabas)"
+    },
+    "deity.20": {
+      "en": "Viswadevas",
+      "ta": "விஸ்வதேவர்கள்",
+      "tanglish": "Visvadhevargal"
+    },
+    "deity.21": {
+      "en": "Vishnu",
+      "ta": "விஷ்ணு",
+      "tanglish": "Vishnu"
+    },
+    "deity.22": {
+      "en": "Ashta Vasus",
+      "ta": "அஷ்ட வசுக்கள்",
+      "tanglish": "Ashta Vasukkal"
+    },
+    "deity.23": {
+      "en": "Varunan",
+      "ta": "வருணன்",
+      "tanglish": "Varunan"
+    },
+    "deity.24": {
+      "en": "Ajaikapathan",
+      "ta": "அஜைகபாதர்",
+      "tanglish": "Ajaigabaadhar"
+    },
+    "deity.25": {
+      "en": "Ahirbudhnyan",
+      "ta": "அஹிர்புத்னியர்",
+      "tanglish": "Ahirbudhniyar"
+    },
+    "deity.26": {
+      "en": "Pooshan",
+      "ta": "பூஷன்",
+      "tanglish": "Pooshan"
+    },
+    "thithiGroup.nandai": {
+      "en": "Nandai",
+      "ta": "நந்தை",
+      "tanglish": "Nandhai"
+    },
+    "thithiGroup.bhadrai": {
+      "en": "Bhadrai",
+      "ta": "பத்திரை",
+      "tanglish": "Baththirai"
+    },
+    "thithiGroup.jayai": {
+      "en": "Jayai",
+      "ta": "ஜயை",
+      "tanglish": "Jayai"
+    },
+    "thithiGroup.rikthai": {
+      "en": "Rikthai",
+      "ta": "ரிக்தை",
+      "tanglish": "Rikthai"
+    },
+    "thithiGroup.poornai": {
+      "en": "Poornai",
+      "ta": "பூரணை",
+      "tanglish": "Pooranai"
     }
   }
 }

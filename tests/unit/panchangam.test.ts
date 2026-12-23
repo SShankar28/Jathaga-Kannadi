@@ -101,6 +101,23 @@ describe('vaaram uses sunrise to sunrise', async () => {
     const day = p.sunsetJdUt! - p.sunriseJdUt!;
     expect(p.rahuKalam!.startJdUt - p.sunriseJdUt!).toBeCloseTo(day / 8, 9);
   });
+  it('Mandhi is the lagnam at the start of Sani’s part, by day and by night', () => {
+    // Monday: the 6th eighth of daytime; Monday night: the 2nd eighth of the night.
+    const day = computeChart(birth(15, 12, 0), DEFAULT_SETTINGS, eph).panchangam;
+    const night = computeChart(birth(15, 23, 0), DEFAULT_SETTINGS, eph).panchangam;
+    const lagnaAt = (hour: number, minute: number, d = 15) =>
+      computeChart(birth(d, hour, minute), DEFAULT_SETTINGS, eph).lagna.longitude;
+    const clock = (jd: number) => {
+      const minutes = Math.round(((jd + 0.5 + 5.5 / 24) % 1) * 1440);
+      return [Math.floor(minutes / 60), minutes % 60] as const;
+    };
+    const from = (rise: number, set: number, part: number) => rise + ((part - 1) * (set - rise)) / 8;
+    expect(day.mandhi).toBeCloseTo(lagnaAt(...clock(from(day.sunriseJdUt!, day.sunsetJdUt!, 6))), 0);
+    expect(night.mandhi).toBeCloseTo(
+      lagnaAt(...clock(from(night.sunsetJdUt!, night.nextSunriseJdUt!, 2))),
+      0,
+    );
+  });
   it('element end times are after birth and inside the elements', () => {
     const c = computeChart(birth(15, 12, 0), DEFAULT_SETTINGS, eph);
     const p = c.panchangam;

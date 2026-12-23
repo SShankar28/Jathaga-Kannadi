@@ -2123,5 +2123,18 @@
   "gowri.sugam": "Sugam",
   "gowri.rogam": "Rogam",
   "gowri.soram": "Soram",
-  "gowri.visham": "Visham"
+  "gowri.visham": "Visham",
+  "panch.soonya": "Soonya rasi: {rasis}",
+  "panch.soolam": "Soolam (direction to avoid)",
+  "panch.gowri": "Gowri and horai at birth",
+  "panch.gowriSunrise": "Gowri and horai at sunrise",
+  "panch.chandrashtamam": "Your chandrashtamam: Chandran in",
+  "panch.chandrashtamamDay": "Chandrashtamam today for janma rasi",
+  "panch.deity": "Star deity",
+  "panch.namingLetter": "Naming letter",
+  "panch.mandhi": "Mandhi (Kuligan) in",
+  "panch.gowriTitle": "Gowri panchangam and horai",
+  "panch.gowriDay": "Day",
+  "panch.gowriNight": "Night",
+  "panch.horai": "Horai from sunrise: {list}"
 }

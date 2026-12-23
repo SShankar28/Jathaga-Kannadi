@@ -37,5 +37,25 @@
     "order": ["Sun", "Venus", "Mercury", "Moon", "Saturn", "Jupiter", "Mars"],
     "weekdayLords": ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
     "preferred": ["Jupiter", "Venus", "Mercury", "Moon"]
-  }
+  },
+  "mandhiNightPart": [3, 2, 1, 7, 6, 5, 4],
+  "mandhiNote": "Mandhi (Kuligan) is the lagnam rising at the start of Sani’s part: the kuligai part by day; by night these parts of sunset to sunrise (Sunday first). Schools differ on start, middle or end of the part.",
+  "thithiGroups": ["nandai", "bhadrai", "jayai", "rikthai", "poornai"],
+  "thithiSoonya": [
+    [6, 9],
+    [8, 11],
+    [4, 9],
+    [1, 10],
+    [2, 5],
+    [0, 4],
+    [3, 8],
+    [2, 5],
+    [4, 7],
+    [4, 7],
+    [8, 11],
+    [6, 9],
+    [1, 4],
+    [2, 5, 8, 11],
+    []
+  ]
 }

@@ -19,6 +19,7 @@
 import tables from '../data/panchangamTables.json';
 import tamilYears from '../data/tamilYears.json';
 import type { Ephemeris } from './ephemeris';
+import { computeLagna } from './lagna';
 import { norm180, norm360, rasiOf } from './math';
 import { NAKSHATRA_SPAN, nakshatraLord, nakshatraOf } from './nakshatra';
 import { addDays, daysBetween, jdOfLocalMidnight, localDateTimeOf, weekdayOf } from './time';
@@ -240,6 +241,16 @@ export function computePanchangam(
     return { startJdUt: day.sunrise + (p - 1) * part, endJdUt: day.sunrise + p * part };
   };
 
+  // --- Mandhi ------------------------------------------------------------------------------
+  let mandhi: number | null = null;
+  if (day.sunrise !== null && day.sunset !== null && day.nextSunrise !== null) {
+    const byDay = jd < day.sunset;
+    const [from, to] = byDay ? [day.sunrise, day.sunset] : [day.sunset, day.nextSunrise];
+    const p = byDay ? tables.kuligaiPart[vaaram] : tables.mandhiNightPart[vaaram];
+    const start = from + ((p - 1) * (to - from)) / 8;
+    mandhi = computeLagna(eph, start, place.latitude, place.longitude, ayanamsa).longitude;
+  }
+
   // --- Tamil month, date, year -------------------------------------------------------------
   const tamil = tamilMonthAndDate(eph, jd, hinduDate, time, place, settings, sunAt);
   const sunRasi = rasiOf(sun);
@@ -265,6 +276,7 @@ export function computePanchangam(
     rahuKalam: kalam(tables.rahuKalamPart),
     yamagandam: kalam(tables.yamagandamPart),
     kuligai: kalam(tables.kuligaiPart),
+    mandhi,
     notes,
   };
 }
