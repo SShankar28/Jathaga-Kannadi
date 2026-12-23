@@ -135,9 +135,11 @@ export function sevvaiOf(chart: Chart): PersonMatch['sevvai'] {
   const reducers: string[] = [];
   if (['exalted', 'moolatrikona', 'ownSign'].includes(dignityOf('Mars', mars.longitude).dignity))
     reducers.push('ownOrExalted');
-  if (mars.rasi === 3 || mars.rasi === 4) reducers.push('kadagamSimmam');
+  if ([3, 4, 10].includes(mars.rasi)) reducers.push('kadagamSimmam');
   if (v.p('Jupiter').rasi === mars.rasi || v.p('Moon').rasi === mars.rasi) reducers.push('joined');
   if (v.aspects('Jupiter', mars.rasi)) reducers.push('guruAspect');
+  if (known(chart) && (['Jupiter', 'Venus'] as const).some((id) => v.house(id) === 1))
+    reducers.push('lagnaBenefic');
   const level: SevvaiLevel = !open.length
     ? 'none'
     : reducers.length || open.every((p) => p.ref === 'venus')

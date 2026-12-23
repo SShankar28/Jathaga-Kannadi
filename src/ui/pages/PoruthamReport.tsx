@@ -435,7 +435,7 @@ function Exceptions({ computed }: { computed: Done }) {
   const reason = (id: string) => result.rows.find((r) => r.id === id)!.reasonKey;
   const used: string[] = [];
   if (reason('ganam') === 'porutham.reason.rakshasaFar') used.push('rakshasaFar');
-  if (reason('rasi') === 'porutham.reason.shashtashtakamLifted') used.push('rasiLift');
+  if (reason('rasi').endsWith('Lifted')) used.push('rasiLift');
   if (result.ekaNakshatram && reason('rajju').startsWith('porutham.reason.eka')) used.push('sameStar');
   if (match.warnings.some((w) => w.id === 'rajju' && w.reduced)) used.push('rajju');
   if (result.nadi.bride === result.nadi.groom && !result.nadi.warning) used.push('nadi');

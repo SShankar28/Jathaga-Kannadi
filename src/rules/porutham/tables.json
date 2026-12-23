@@ -8,14 +8,14 @@
   },
   "ekaNakshatram": {
     "good": [3, 5, 9, 12, 15, 21, 25, 26],
-    "middle": [0, 2, 4, 6, 7, 11, 13, 16, 19, 20],
-    "avoid": [1, 8, 10, 14, 17, 18, 22, 23, 24],
+    "middle": [0, 2, 4, 6, 7, 10, 11, 13, 16, 19, 20],
+    "avoid": [1, 8, 14, 17, 18, 22, 23, 24],
     "note": "Both born under the same star. Used as the Dinam score (good 1, middle 0.5, avoid 0)."
   },
   "ganam": {
     "table": {
-      "deva": { "deva": 1, "manushya": 0.5, "rakshasa": 0 },
-      "manushya": { "deva": 1, "manushya": 1, "rakshasa": 0 },
+      "deva": { "deva": 1, "manushya": 0.5, "rakshasa": 0.5 },
+      "manushya": { "deva": 1, "manushya": 1, "rakshasa": 0.5 },
       "rakshasa": { "deva": 0, "manushya": 0, "rakshasa": 1 }
     },
     "rakshasaBrideMiddleAbove": 14,
@@ -58,12 +58,12 @@
       "11": 1,
       "12": 0.5
     },
-    "seventhMiddlePairs": [
+    "seventhNoPairs": [
       [3, 9],
       [4, 10]
     ],
-    "friendlyLordsLift": [6, 8],
-    "note": "Count 7 is middle for Kadagam–Magaram and Simmam–Kumbam. 6 and 8 become middle when the rasi lords are the same or mutual friends."
+    "friendlyLordsLift": [2, 6, 8],
+    "note": "Count 7 is no for Kadagam–Magaram and Simmam–Kumbam. 2, 6 and 8 become middle when the rasi lords are the same or mutual friends."
   },
   "rasiAthipathi": {
     "note": "Natural friendship from src/data/planets.json, checked both ways: same lord or friends both ways 1; any enemy 0; otherwise 0.5."

@@ -62,12 +62,12 @@ md.push(
     .map(([c, v]) => `${c}→${v}`)
     .join(
       ', ',
-    )}. Count 7 is 0.5 for Kadagam–Magaram and Simmam–Kumbam; 6 and 8 become 0.5 when the lords are the same or friends.`,
+    )}. Count 7 is 0 for Kadagam–Magaram and Simmam–Kumbam; 2, 6 and 8 become 0.5 when the lords are the same or friends.`,
   '7. **Rasi Athipathi** – natural friendship both ways: same lord or mutual friends 1; any enemy 0; else 0.5.',
   `8. **Vasiyam** – ${Object.entries(tables.vasiyam.table)
     .map(([r, l]) => `${rasiTa(Number(r))} → ${l.map(rasiTa).join(', ')}`)
     .join('; ')}. Listed or same rasi 1, listed only in reverse 0.5, else 0.`,
-  '9. **Rajju** – different group 1; same group 0 (serious). Same star with the groom padam first: the same-star list decides instead (good 1, middle 0.5, avoid 0). A failure can be reduced only when one star rises and the other descends and both charts are healthy in the 7th and 8th.',
+  '9. **Rajju** – different group 1; same group 0 (serious). Same star with the groom padam first: the same-star list decides instead (good 1, middle 0.5, avoid 0). A failure can be reduced only when one star rises and the other descends, or rasi, rasi adhipathi, dinam and mahendram all agree, and both charts are healthy in the 7th and 8th.',
   '10. **Vedhai** – vedhai pair 0 (serious); else 1.',
   '',
   `**Reading of the total** when Rajju and Vedhai pass: ${tables.reading.goodFrom}+ good, ${tables.reading.averageFrom}–${tables.reading.goodFrom - 0.5} average, below ${tables.reading.averageFrom} weak. The final answer also compares the two charts (src/rules/porutham/chart.json).`,

@@ -45,6 +45,7 @@ export function WeddingDates({
   const [start, setStart] = useState(tomorrow);
   const [days, setDays] = useState(180);
   const [sunday, setSunday] = useState(false);
+  const [saturday, setSaturday] = useState(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<MuhurthamDay[] | null>(null);
 
@@ -61,6 +62,7 @@ export function WeddingDates({
             start: { year, month, day },
             days,
             includeSunday: sunday,
+            includeSaturday: saturday,
             people: [personForWedding(bride), personForWedding(groom)],
           },
           settings,
@@ -106,6 +108,10 @@ export function WeddingDates({
         <input type="checkbox" checked={sunday} onChange={(e) => setSunday(e.target.checked)} />{' '}
         {t('porutham.wedding.sunday')}
       </label>
+      <label className="check">
+        <input type="checkbox" checked={saturday} onChange={(e) => setSaturday(e.target.checked)} />{' '}
+        {t('porutham.wedding.saturday')}
+      </label>
       <button type="button" className="primary" disabled={busy || !start} onClick={run}>
         {busy ? t('good.busy') : t('porutham.wedding.find')}
       </button>
@@ -117,13 +123,15 @@ export function WeddingDates({
               ? t('porutham.wedding.count', { n: result.length, shown: Math.min(SHOWN, result.length) })
               : t('porutham.wedding.none')}
           </p>
+          <p className="note">{t('porutham.wedding.few')}</p>
           {result.slice(0, SHOWN).map((d) => (
             <div className="wedding-day" key={`${d.date.year}-${d.date.month}-${d.date.day}`}>
               <h4>
                 {formatCivilDate(lang, d.date)}, {t(`weekday.${d.weekday}`)}
               </h4>
               <p className="note">
-                {t(`nakshatra.${d.star}`)} · {t('paksham.valarpirai')} {t(thithiKey(d.thithi - 1))}
+                {t(`nakshatra.${d.star}`)} · {t(d.theipirai ? 'paksham.theipirai' : 'paksham.valarpirai')}{' '}
+                {t(thithiKey(d.thithi - 1))}
               </p>
               <ul>
                 {d.windows.map((w) => (
@@ -131,6 +139,8 @@ export function WeddingDates({
                     {formatJdTime(lang, w.startJdUt, d.time)} – {formatJdTime(lang, w.endJdUt, d.time)} ·{' '}
                     {t('porutham.wedding.lagnam', { rasi: t(`rasiShort.${w.lagna}`) })}
                     {w.best && <span className="tag good">{t('porutham.wedding.best')}</span>}
+                    {w.benefic && <span className="tag good">{t('porutham.wedding.benefic')}</span>}
+                    {w.favourable && <span className="tag good">{t('porutham.wedding.favourable')}</span>}
                     {w.faults.length > 0 && (
                       <span className="note">
                         {' '}
@@ -143,6 +153,7 @@ export function WeddingDates({
                 ))}
               </ul>
               {d.taraWeak && <p className="note">{t('porutham.wedding.taraWeak')}</p>}
+              {d.theipirai && <p className="note">{t('porutham.wedding.theipirai')}</p>}
             </div>
           ))}
           <p className="note">{t('porutham.wedding.confirm')}</p>

@@ -59,6 +59,30 @@ export function tamilYearIndex(civil: CivilDate, tamilMonth: number): number {
 }
 
 // ---------------------------------------------------------------------------
+// Gowri panchangam and horai
+// ---------------------------------------------------------------------------
+
+/** The 8 Gowri slot names of a weekday (0 = Sunday), by day or by night. */
+export function gowriRow(weekday: number, part: 'day' | 'night'): string[] {
+  return tables.gowri[part][weekday];
+}
+export const gowriGood = (name: string) => tables.gowri.good.includes(name);
+
+/** Lord of the n-th horai after sunrise (0 = the first) on a weekday. */
+export function horaiLord(weekday: number, n: number): string {
+  const { order, weekdayLords } = tables.horai;
+  return order[(order.indexOf(weekdayLords[weekday]) + n) % order.length];
+}
+export const horaiPreferred = (lord: string) => tables.horai.preferred.includes(lord);
+
+/** A daytime moment in a good Gowri slot or a preferred horai. */
+export function goodGowriOrHorai(jd: number, sunrise: number, sunset: number, weekday: number): boolean {
+  const slot = Math.min(7, Math.floor(((jd - sunrise) / (sunset - sunrise)) * 8));
+  const hora = Math.floor((jd - sunrise) * 24);
+  return gowriGood(gowriRow(weekday, 'day')[slot]) || horaiPreferred(horaiLord(weekday, hora));
+}
+
+// ---------------------------------------------------------------------------
 // Root finding: when does a steadily increasing angle reach a target?
 // ---------------------------------------------------------------------------
 

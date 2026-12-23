@@ -5,49 +5,49 @@
 
 ## Star attributes (src/data/nakshatras.json)
 
-| #   | Star           | Tamil      | Ganam    | Yoni         | Rajju | Vedhai with               |
-| --- | -------------- | ---------- | -------- | ------------ | ----- | ------------------------- |
-| 1   | Aswini         | அசுவினி    | deva     | horse (m)    | paada | Kettai                    |
-| 2   | Bharani        | பரணி       | manushya | elephant (m) | kati  | Anusham                   |
-| 3   | Karthigai      | கார்த்திகை   | rakshasa | goat (f)     | nabhi | Visakam                   |
-| 4   | Rohini         | ரோகிணி     | manushya | serpent (m)  | kanta | Swathi                    |
-| 5   | Mirugasirisham | மிருகசீரிஷம் | deva     | serpent (f)  | siro  | Chithirai, Avittam        |
-| 6   | Thiruvathirai  | திருவாதிரை | manushya | dog (f)      | kanta | Thiruvonam                |
-| 7   | Punarpoosam    | புனர்பூசம்   | deva     | cat (f)      | nabhi | Uthiradam                 |
-| 8   | Poosam         | பூசம்       | deva     | goat (m)     | kati  | Pooradam                  |
-| 9   | Ayilyam        | ஆயில்யம்     | rakshasa | cat (m)      | paada | Moolam                    |
-| 10  | Magam          | மகம்        | rakshasa | rat (m)      | paada | Revathi                   |
-| 11  | Pooram         | பூரம்       | manushya | rat (f)      | kati  | Uthirattathi              |
-| 12  | Uthiram        | உத்திரம்     | manushya | cow (m)      | nabhi | Poorattathi               |
-| 13  | Hastham        | அஸ்தம்       | deva     | buffalo (f)  | kanta | Sathayam                  |
-| 14  | Chithirai      | சித்திரை    | rakshasa | tiger (f)    | siro  | Mirugasirisham, Avittam   |
-| 15  | Swathi         | சுவாதி     | deva     | buffalo (m)  | kanta | Rohini                    |
-| 16  | Visakam        | விசாகம்     | rakshasa | tiger (m)    | nabhi | Karthigai                 |
-| 17  | Anusham        | அனுஷம்      | deva     | deer (f)     | kati  | Bharani                   |
-| 18  | Kettai         | கேட்டை      | rakshasa | deer (m)     | paada | Aswini                    |
-| 19  | Moolam         | மூலம்       | rakshasa | dog (m)      | paada | Ayilyam                   |
-| 20  | Pooradam       | பூராடம்     | manushya | monkey (m)   | kati  | Poosam                    |
-| 21  | Uthiradam      | உத்திராடம்   | manushya | mongoose (m) | nabhi | Punarpoosam               |
-| 22  | Thiruvonam     | திருவோணம்   | deva     | monkey (f)   | kanta | Thiruvathirai             |
-| 23  | Avittam        | அவிட்டம்     | rakshasa | lion (f)     | siro  | Mirugasirisham, Chithirai |
-| 24  | Sathayam       | சதயம்       | rakshasa | horse (f)    | kanta | Hastham                   |
-| 25  | Poorattathi    | பூரட்டாதி   | manushya | lion (m)     | nabhi | Uthiram                   |
-| 26  | Uthirattathi   | உத்திரட்டாதி | manushya | cow (f)      | kati  | Pooram                    |
-| 27  | Revathi        | ரேவதி      | deva     | elephant (f) | paada | Magam                     |
+| # | Star | Tamil | Ganam | Yoni | Rajju | Vedhai with |
+|---|---|---|---|---|---|---|
+| 1 | Aswini | அசுவினி | deva | horse (m) | paada | Kettai |
+| 2 | Bharani | பரணி | manushya | elephant (m) | kati | Anusham |
+| 3 | Karthigai | கார்த்திகை | rakshasa | goat (f) | nabhi | Visakam |
+| 4 | Rohini | ரோகிணி | manushya | serpent (m) | kanta | Swathi |
+| 5 | Mirugasirisham | மிருகசீரிஷம் | deva | serpent (f) | siro | Chithirai, Avittam |
+| 6 | Thiruvathirai | திருவாதிரை | manushya | dog (f) | kanta | Thiruvonam |
+| 7 | Punarpoosam | புனர்பூசம் | deva | cat (f) | nabhi | Uthiradam |
+| 8 | Poosam | பூசம் | deva | goat (m) | kati | Pooradam |
+| 9 | Ayilyam | ஆயில்யம் | rakshasa | cat (m) | paada | Moolam |
+| 10 | Magam | மகம் | rakshasa | rat (m) | paada | Revathi |
+| 11 | Pooram | பூரம் | manushya | rat (f) | kati | Uthirattathi |
+| 12 | Uthiram | உத்திரம் | manushya | cow (m) | nabhi | Poorattathi |
+| 13 | Hastham | அஸ்தம் | deva | buffalo (f) | kanta | Sathayam |
+| 14 | Chithirai | சித்திரை | rakshasa | tiger (f) | siro | Mirugasirisham, Avittam |
+| 15 | Swathi | சுவாதி | deva | buffalo (m) | kanta | Rohini |
+| 16 | Visakam | விசாகம் | rakshasa | tiger (m) | nabhi | Karthigai |
+| 17 | Anusham | அனுஷம் | deva | deer (f) | kati | Bharani |
+| 18 | Kettai | கேட்டை | rakshasa | deer (m) | paada | Aswini |
+| 19 | Moolam | மூலம் | rakshasa | dog (m) | paada | Ayilyam |
+| 20 | Pooradam | பூராடம் | manushya | monkey (m) | kati | Poosam |
+| 21 | Uthiradam | உத்திராடம் | manushya | mongoose (m) | nabhi | Punarpoosam |
+| 22 | Thiruvonam | திருவோணம் | deva | monkey (f) | kanta | Thiruvathirai |
+| 23 | Avittam | அவிட்டம் | rakshasa | lion (f) | siro | Mirugasirisham, Chithirai |
+| 24 | Sathayam | சதயம் | rakshasa | horse (f) | kanta | Hastham |
+| 25 | Poorattathi | பூரட்டாதி | manushya | lion (m) | nabhi | Uthiram |
+| 26 | Uthirattathi | உத்திரட்டாதி | manushya | cow (f) | kati | Pooram |
+| 27 | Revathi | ரேவதி | deva | elephant (f) | paada | Magam |
 
 ## Rules (src/rules/porutham/tables.json)
 
 Each porutham scores 1 (good), 0.5 (middle) or 0 (no).
 
-1. **Dinam** – good counts: 2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 24, 26; others 0. Same star: good list 1 (Rohini, Thiruvathirai, Magam, Hastham, Visakam, Thiruvonam, Uthirattathi, Revathi), middle 0.5 (Aswini, Karthigai, Mirugasirisham, Punarpoosam, Poosam, Uthiram, Chithirai, Anusham, Pooradam, Uthiradam), avoid 0 (Bharani, Ayilyam, Pooram, Swathi, Kettai, Moolam, Avittam, Sathayam, Poorattathi).
-2. **Ganam** – bride → groom: deva: deva 1, manushya 0.5, rakshasa 0; manushya: deva 1, manushya 1, rakshasa 0; rakshasa: deva 0, manushya 0, rakshasa 1. A Rakshasa bride with a count above 14 is 0.5.
+1. **Dinam** – good counts: 2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 24, 26; others 0. Same star: good list 1 (Rohini, Thiruvathirai, Magam, Hastham, Visakam, Thiruvonam, Uthirattathi, Revathi), middle 0.5 (Aswini, Karthigai, Mirugasirisham, Punarpoosam, Poosam, Pooram, Uthiram, Chithirai, Anusham, Pooradam, Uthiradam), avoid 0 (Bharani, Ayilyam, Swathi, Kettai, Moolam, Avittam, Sathayam, Poorattathi).
+2. **Ganam** – bride → groom: deva: deva 1, manushya 0.5, rakshasa 0.5; manushya: deva 1, manushya 1, rakshasa 0.5; rakshasa: deva 0, manushya 0, rakshasa 1. A Rakshasa bride with a count above 14 is 0.5.
 3. **Mahendram** – counts 4, 7, 10, 13, 16, 19, 22, 25 → 1, else 0.
 4. **Stree Deergham** – count > 13, or the same star → 1; 7–13 → 0.5; below → 0.
 5. **Yoni** – same animal 1; enemy pairs (horse–buffalo, elephant–lion, goat–monkey, serpent–mongoose, dog–deer, cat–rat, cow–tiger) 0; others 0.5.
-6. **Rasi** – by rasi count: 1→1, 2→0, 3→0.5, 4→0.5, 5→0.5, 6→0, 7→1, 8→0, 9→1, 10→1, 11→1, 12→0.5. Count 7 is 0.5 for Kadagam–Magaram and Simmam–Kumbam; 6 and 8 become 0.5 when the lords are the same or friends.
+6. **Rasi** – by rasi count: 1→1, 2→0, 3→0.5, 4→0.5, 5→0.5, 6→0, 7→1, 8→0, 9→1, 10→1, 11→1, 12→0.5. Count 7 is 0 for Kadagam–Magaram and Simmam–Kumbam; 2, 6 and 8 become 0.5 when the lords are the same or friends.
 7. **Rasi Athipathi** – natural friendship both ways: same lord or mutual friends 1; any enemy 0; else 0.5.
 8. **Vasiyam** – மேஷம் → சிம்மம், விருச்சிகம்; ரிஷபம் → கடகம், துலாம்; மிதுனம் → கன்னி; கடகம் → விருச்சிகம், தனுசு; சிம்மம் → மகரம்; கன்னி → ரிஷபம், மீனம்; துலாம் → மகரம்; விருச்சிகம் → கடகம், கன்னி; தனுசு → மீனம்; மகரம் → கும்பம்; கும்பம் → மீனம்; மீனம் → மகரம். Listed or same rasi 1, listed only in reverse 0.5, else 0.
-9. **Rajju** – different group 1; same group 0 (serious). Same star with the groom padam first: the same-star list decides instead (good 1, middle 0.5, avoid 0). A failure can be reduced only when one star rises and the other descends and both charts are healthy in the 7th and 8th.
+9. **Rajju** – different group 1; same group 0 (serious). Same star with the groom padam first: the same-star list decides instead (good 1, middle 0.5, avoid 0). A failure can be reduced only when one star rises and the other descends, or rasi, rasi adhipathi, dinam and mahendram all agree, and both charts are healthy in the 7th and 8th.
 10. **Vedhai** – vedhai pair 0 (serious); else 1.
 
 **Reading of the total** when Rajju and Vedhai pass: 7+ good, 5–6.5 average, below 5 weak. The final answer also compares the two charts (src/rules/porutham/chart.json).
@@ -56,32 +56,32 @@ Each porutham scores 1 (good), 0.5 (middle) or 0 (no).
 
 `R` = Rajju fails, `V` = Vedhai fails. Full detail per pair: `docs/porutham-27x27.csv`.
 
-| Bride ↓ / Groom → | 1    | 2     | 3    | 4    | 5     | 6    | 7     | 8   | 9     | 10    | 11    | 12   | 13   | 14  | 15    | 16   | 17   | 18   | 19    | 20    | 21   | 22   | 23    | 24   | 25   | 26   | 27    |
-| ----------------- | ---- | ----- | ---- | ---- | ----- | ---- | ----- | --- | ----- | ----- | ----- | ---- | ---- | --- | ----- | ---- | ---- | ---- | ----- | ----- | ---- | ---- | ----- | ---- | ---- | ---- | ----- |
-| 1 Aswini          | 8    | 7     | 5.5  | 5.5  | 4     | 4.5  | 5.5   | 6   | 4R    | 5.5R  | 7     | 6    | 5.5  | 3.5 | 6.5   | 6    | 7    | 5RV  | 5.5R  | 7     | 6    | 6.5  | 4.5   | 6    | 6    | 6.5  | 5R    |
-| 2 Bharani         | 7.5  | 7R    | 6.5  | 4    | 6     | 4    | 5     | 5R  | 5     | 6.5   | 6.5R  | 7.5  | 4    | 5   | 6     | 6    | 6RV  | 6    | 6.5   | 6.5R  | 7.5  | 5.5  | 5     | 4.5  | 6    | 6R   | 7.5   |
-| 3 Karthigai       | 8    | 7     | 8    | 4    | 3     | 5    | 2R    | 5   | 6     | 7.5   | 6.5   | 5.5R | 4    | 4   | 6.5   | 4RV  | 7.5  | 8    | 6.5   | 6.5   | 6R   | 5.5  | 5.5   | 6.5  | 4R   | 6.5  | 6.5   |
-| 4 Rohini          | 6.5  | 6.5   | 4.5  | 9    | 8     | 3.5R | 6.5   | 5   | 5     | 4.5   | 5.5   | 5.5  | 6R   | 6   | 4.5RV | 7.5  | 6    | 6    | 4.5   | 4.5   | 5    | 6.5R | 6.5   | 4.5R | 7.5  | 5.5  | 6.5   |
-| 5 Mirugasirisham  | 6.5  | 6     | 5.5  | 7.5  | 8     | 5    | 4.5   | 7   | 4     | 4     | 5     | 5    | 7    | 4RV | 7.5   | 5.5  | 7.5  | 5    | 4.5   | 5     | 3.5  | 7.5  | 4.5RV | 6.5  | 6    | 6    | 5.5   |
-| 6 Thiruvathirai   | 5.5  | 6.5   | 5.5  | 6R   | 6     | 9    | 7.5   | 3.5 | 4.5   | 3.5   | 5.5   | 6    | 6.5R | 6.5 | 5.5R  | 5.5  | 3.5  | 4.5  | 5     | 6.5   | 6.5  | 3RV  | 5     | 5R   | 7    | 5.5  | 6.5   |
-| 7 Punarpoosam     | 6.5  | 5     | 4.5R | 6.5  | 7     | 7    | 8     | 4.5 | 3     | 5     | 3.5   | 4R   | 7.5  | 6.5 | 6.5   | 4.5R | 5    | 3    | 6     | 5     | 4RV  | 6    | 4     | 6    | 5.5R | 6    | 5.5   |
-| 8 Poosam          | 6    | 5.5R  | 5.5  | 6.5  | 7     | 5.5  | 5     | 8   | 6.5   | 3.5   | 5R    | 4    | 5    | 4.5 | 5.5   | 4.5  | 6R   | 6    | 4.5   | 4.5RV | 5.5  | 5.5  | 5     | 3.5  | 5    | 5.5R | 7     |
-| 9 Ayilyam         | 5.5R | 5.5   | 7    | 5.5  | 6.5   | 5.5  | 6     | 7   | 7R    | 4R    | 3     | 5.5  | 3    | 5   | 4.5   | 5.5  | 6    | 6R   | 4.5RV | 4.5   | 6.5  | 4    | 6     | 5.5  | 4    | 6.5  | 5.5R  |
-| 10 Magam          | 6.5R | 7.5   | 7    | 6    | 5     | 6.5  | 6     | 6.5 | 4.5R  | 9     | 7     | 5.5  | 5    | 4   | 4     | 5.5  | 5.5  | 5.5R | 5.5R  | 5.5   | 4.5  | 6    | 5.5   | 6    | 5.5  | 5.5  | 4.5RV |
-| 11 Pooram         | 8    | 7R    | 7    | 5.5  | 6.5   | 6    | 6.5   | 6R  | 5.5   | 7     | 7R    | 7.5  | 4    | 5   | 4     | 4    | 5.5R | 5.5  | 5.5   | 5.5R  | 6.5  | 5    | 6     | 4    | 6    | 5RV  | 6     |
-| 12 Uthiram        | 7    | 8     | 6R   | 6.5  | 5.5   | 7    | 5R    | 7   | 6     | 7.5   | 7.5   | 8    | 5    | 2.5 | 6     | 1.5R | 6    | 5.5  | 5.5   | 6.5   | 5.5R | 6    | 4     | 5.5  | 3RV  | 7.5  | 7     |
-| 13 Hastham        | 5    | 4     | 4.5  | 7R   | 8.5   | 5.5R | 8     | 5.5 | 5.5   | 5.5   | 6     | 5    | 9    | 6.5 | 4R    | 5.5  | 4.5  | 4.5  | 4.5   | 5     | 5    | 5R   | 5     | 1RV  | 6    | 6    | 7.5   |
-| 14 Chithirai      | 5    | 5     | 4.5  | 8    | 6RV   | 7.5  | 6.5   | 6   | 5.5   | 6.5   | 6     | 5.5  | 7    | 8   | 4.5   | 5    | 5.5  | 4.5  | 5     | 4.5   | 4.5  | 5    | 4RV   | 5.5  | 3.5  | 6.5  | 5.5   |
-| 15 Swathi         | 5.5  | 6.5   | 6    | 4RV  | 7.5   | 6R   | 7.5   | 5.5 | 5.5   | 4.5   | 6     | 6    | 6.5R | 5   | 7R    | 6.5  | 4    | 5    | 3     | 4.5   | 5    | 6.5R | 6.5   | 4R   | 6    | 3.5  | 6     |
-| 16 Visakam        | 6.5  | 5     | 5RV  | 7    | 6     | 7    | 6R    | 6   | 5.5   | 6.5   | 5     | 4.5R | 6.5  | 7.5 | 7     | 9    | 4    | 4    | 6     | 3     | 3R   | 6.5  | 7.5   | 6.5  | 4.5R | 3.5  | 3     |
-| 17 Anusham        | 6    | 5.5RV | 5.5  | 6.5  | 7     | 3.5  | 5.5   | 7R  | 7     | 5.5   | 6R    | 6    | 7.5  | 6.5 | 6.5   | 4.5  | 8    | 7    | 3     | 5R    | 4    | 5    | 4.5   | 4.5  | 5    | 5R   | 6.5   |
-| 18 Kettai         | 4RV  | 5     | 8    | 5    | 6.5   | 4.5  | 4     | 7.5 | 7R    | 6.5R  | 6     | 7    | 6    | 7.5 | 6     | 6.5  | 7.5  | 7R   | 4R    | 3.5   | 5.5  | 3    | 5     | 5.5  | 4.5  | 5.5  | 4.5R  |
-| 19 Moolam         | 4.5R | 5.5   | 5.5  | 5    | 3.5   | 6.5  | 6     | 5   | 4.5RV | 6.5R  | 7     | 6    | 6    | 5.5 | 6     | 6.5  | 6    | 4.5R | 7R    | 6.5   | 5.5  | 5    | 4     | 5.5  | 5    | 6.5  | 5.5R  |
-| 20 Pooradam       | 6.5  | 5.5R  | 5    | 4    | 6     | 5.5  | 6.5   | 4RV | 4.5   | 6.5   | 6.5R  | 7.5  | 5.5  | 5.5 | 5.5   | 5.5  | 6R   | 6    | 6.5   | 8     | 7.5  | 4.5  | 5     | 3.5  | 5.5  | 6.5R | 7.5   |
-| 21 Uthiradam      | 6.5  | 6.5   | 4.5R | 4.5  | 3.5   | 7    | 3.5RV | 6.5 | 5.5   | 5.5   | 7.5   | 6.5R | 6.5  | 4.5 | 6.5   | 3.5R | 7    | 6    | 7.5   | 7.5   | 8    | 5    | 3     | 5.5  | 3.5R | 7    | 7.5   |
-| 22 Thiruvonam     | 5.5  | 5     | 4    | 5R   | 6.5   | 2RV  | 6.5   | 4.5 | 5     | 5     | 4.5   | 5.5  | 6R   | 6   | 6R    | 7    | 5.5  | 5.5  | 5.5   | 6.5   | 5    | 9    | 6.5   | 3.5R | 7    | 4.5  | 6     |
-| 23 Avittam        | 4    | 4     | 5.5  | 5.5  | 3.5RV | 4.5  | 3.5   | 5.5 | 5     | 6     | 5.5   | 4.5  | 6.5  | 5RV | 7.5   | 7    | 6    | 5.5  | 6.5   | 6     | 6    | 7    | 7R    | 6.5  | 5    | 6    | 3.5   |
-| 24 Sathayam       | 3.5  | 4     | 5.5  | 4.5R | 5.5   | 4R   | 5     | 3   | 6     | 5     | 5.5   | 5.5  | 2RV  | 6   | 5.5R  | 7.5  | 5    | 6.5  | 6     | 6.5   | 6.5  | 6R   | 6.5   | 7R   | 6.5  | 4    | 6     |
-| 25 Poorattathi    | 6    | 3.5   | 3R   | 6.5  | 6.5   | 6    | 5R    | 5   | 3     | 5.5   | 5     | 4RV  | 6    | 4   | 7.5   | 5.5R | 6.5  | 4.5  | 6     | 6     | 6R   | 7.5  | 7     | 6.5  | 7R   | 6    | 4.5   |
-| 26 Uthirattathi   | 4.5  | 5.5R  | 3.5  | 5    | 5.5   | 5.5  | 5.5   | 5R  | 5     | 4.5   | 5.5RV | 6.5  | 7    | 5.5 | 4.5   | 4    | 6.5R | 6.5  | 6     | 7R    | 7    | 8    | 7     | 6    | 6    | 9    | 7.5   |
-| 27 Revathi        | 4.5R | 4.5   | 5.5  | 3.5  | 5     | 5    | 5.5   | 6   | 4R    | 3.5RV | 5     | 7    | 6    | 6   | 5.5   | 3.5  | 7.5  | 5.5R | 6R    | 6.5   | 7.5  | 7    | 6.5   | 6    | 6    | 7    | 9     |
+| Bride ↓ / Groom → | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 Aswini | 8 | 7 | 6 | 5.5 | 4 | 4.5 | 5.5 | 6 | 4.5R | 6R | 7 | 6 | 5.5 | 4 | 6.5 | 6.5 | 7 | 5.5RV | 6R | 7 | 6 | 6.5 | 5 | 6.5 | 6 | 6.5 | 5R |
+| 2 Bharani | 7.5 | 7R | 7 | 4 | 6 | 4 | 5 | 5R | 5.5 | 7 | 6.5R | 7.5 | 4 | 5.5 | 6 | 6.5 | 6RV | 6.5 | 7 | 6.5R | 7.5 | 5.5 | 5.5 | 5 | 6 | 6R | 7.5 |
+| 3 Karthigai | 8 | 7 | 8 | 4 | 3 | 5 | 2R | 5 | 6 | 7.5 | 6.5 | 5.5R | 4 | 4 | 6.5 | 4RV | 7.5 | 8 | 6.5 | 6.5 | 6R | 5.5 | 5.5 | 6.5 | 4R | 6.5 | 6.5 |
+| 4 Rohini | 6.5 | 6.5 | 5 | 9 | 8 | 4R | 7 | 5 | 5.5 | 5 | 5.5 | 5.5 | 6R | 6.5 | 4.5RV | 8 | 6 | 6.5 | 5 | 4.5 | 5 | 6.5R | 7 | 5R | 7.5 | 5.5 | 6.5 |
+| 5 Mirugasirisham | 6.5 | 6 | 6 | 7.5 | 8 | 5.5 | 5 | 7 | 4.5 | 4.5 | 5 | 5 | 7 | 4.5RV | 7.5 | 6 | 7.5 | 5.5 | 5 | 5 | 3.5 | 7.5 | 5RV | 7 | 6 | 6 | 5.5 |
+| 6 Thiruvathirai | 5.5 | 6.5 | 6 | 6R | 6 | 9 | 7.5 | 3.5 | 5 | 4 | 5.5 | 6 | 6.5R | 7 | 5.5R | 6 | 3.5 | 5 | 5.5 | 6.5 | 6.5 | 3RV | 5.5 | 5.5R | 7 | 5.5 | 6.5 |
+| 7 Punarpoosam | 6.5 | 5 | 5R | 6.5 | 7 | 7 | 8 | 4.5 | 3.5 | 5.5 | 3.5 | 4R | 7.5 | 7 | 6.5 | 5R | 5 | 3.5 | 6.5 | 5 | 4RV | 6 | 4.5 | 6.5 | 5.5R | 6 | 5.5 |
+| 8 Poosam | 6 | 5.5R | 6 | 6.5 | 7 | 5.5 | 5 | 8 | 7 | 4.5 | 5.5R | 4.5 | 5 | 5 | 5.5 | 5 | 6R | 6.5 | 5 | 4.5RV | 5.5 | 5 | 5 | 4 | 5 | 5.5R | 7 |
+| 9 Ayilyam | 5.5R | 5.5 | 7 | 5.5 | 6.5 | 5.5 | 6 | 7 | 7R | 4.5R | 3.5 | 6 | 3 | 5 | 4.5 | 5.5 | 6 | 6R | 4.5RV | 4.5 | 6.5 | 3.5 | 5.5 | 5.5 | 4 | 6.5 | 5.5R |
+| 10 Magam | 6.5R | 7.5 | 7 | 6 | 5 | 6.5 | 6 | 6.5 | 4.5R | 9 | 7 | 5.5 | 5 | 4 | 4 | 5.5 | 5.5 | 5.5R | 5.5R | 5.5 | 4.5 | 6 | 5.5 | 5.5 | 5 | 5.5 | 4.5RV |
+| 11 Pooram | 8 | 7R | 7.5 | 5.5 | 6.5 | 6 | 6.5 | 6R | 6 | 7.5 | 8 | 7.5 | 4 | 5.5 | 4 | 4.5 | 5.5R | 6 | 6 | 5.5R | 6.5 | 5 | 6.5 | 4 | 5.5 | 5RV | 6 |
+| 12 Uthiram | 7 | 8 | 6.5R | 6.5 | 5.5 | 7 | 5R | 7 | 6.5 | 8 | 7.5 | 8 | 5 | 3 | 6 | 2R | 6 | 6 | 6 | 6.5 | 5.5R | 6 | 4.5 | 5.5 | 2.5RV | 7.5 | 7 |
+| 13 Hastham | 5 | 4 | 5 | 7R | 8.5 | 5.5R | 8 | 5.5 | 6 | 6 | 6 | 5 | 9 | 7 | 4.5R | 6.5 | 4.5 | 5 | 5 | 5 | 5 | 5R | 5.5 | 1.5RV | 6 | 6 | 7.5 |
+| 14 Chithirai | 5 | 5 | 4.5 | 8 | 6RV | 7.5 | 6.5 | 6 | 5.5 | 6.5 | 6 | 5.5 | 7 | 8 | 5 | 5.5 | 5.5 | 4.5 | 5 | 4.5 | 4.5 | 5 | 4RV | 5.5 | 3.5 | 6.5 | 5.5 |
+| 15 Swathi | 5.5 | 6.5 | 6.5 | 4RV | 7.5 | 6R | 7.5 | 5.5 | 6 | 5 | 6 | 6 | 6.5R | 5.5 | 7R | 7 | 4 | 5.5 | 3.5 | 4.5 | 5 | 6.5R | 7 | 4.5R | 6 | 3.5 | 6 |
+| 16 Visakam | 6.5 | 5 | 5RV | 7 | 6 | 7 | 6R | 6 | 5.5 | 6.5 | 5 | 4.5R | 6.5 | 7.5 | 7 | 9 | 4 | 4 | 6 | 3 | 3R | 6.5 | 7.5 | 6.5 | 4.5R | 3.5 | 3 |
+| 17 Anusham | 6 | 5.5RV | 6 | 6.5 | 7 | 3.5 | 5.5 | 7R | 7.5 | 6 | 6R | 6 | 7.5 | 7 | 6.5 | 5 | 8 | 7.5 | 4 | 5.5R | 4.5 | 5 | 5 | 5 | 5 | 5R | 6.5 |
+| 18 Kettai | 4RV | 5 | 8 | 5 | 6.5 | 4.5 | 4 | 7.5 | 7R | 6.5R | 6 | 7 | 6 | 7.5 | 6 | 6.5 | 7.5 | 7R | 4.5R | 4 | 6 | 3 | 5 | 5.5 | 4.5 | 5.5 | 4.5R |
+| 19 Moolam | 4.5R | 5.5 | 5.5 | 5 | 3.5 | 6.5 | 6 | 5 | 4.5RV | 6.5R | 7 | 6 | 6 | 5.5 | 6 | 6.5 | 6 | 4.5R | 7R | 6.5 | 5.5 | 5 | 4 | 5.5 | 5 | 6.5 | 5.5R |
+| 20 Pooradam | 6.5 | 5.5R | 5.5 | 4 | 6 | 5.5 | 6.5 | 4RV | 5 | 7 | 6.5R | 7.5 | 5.5 | 6 | 5.5 | 6 | 6R | 6.5 | 7 | 8 | 7.5 | 4.5 | 5.5 | 4 | 5.5 | 6.5R | 7.5 |
+| 21 Uthiradam | 6.5 | 6.5 | 5R | 4.5 | 3.5 | 7 | 3.5RV | 6.5 | 6 | 6 | 7.5 | 6.5R | 6.5 | 5 | 6.5 | 4R | 7 | 6.5 | 8 | 7.5 | 8 | 5 | 3.5 | 6 | 3.5R | 7 | 7.5 |
+| 22 Thiruvonam | 5.5 | 5 | 4.5 | 5R | 6.5 | 2RV | 6.5 | 4 | 5 | 5.5 | 4.5 | 5.5 | 6R | 6.5 | 6R | 7.5 | 5.5 | 6 | 6 | 6.5 | 5 | 9 | 7 | 4.5R | 7.5 | 4.5 | 6 |
+| 23 Avittam | 4 | 4 | 5.5 | 5.5 | 3.5RV | 4.5 | 3.5 | 5 | 4.5 | 6 | 5.5 | 4.5 | 6.5 | 5RV | 7.5 | 7 | 6 | 5.5 | 6.5 | 6 | 6 | 7 | 7R | 7 | 5.5 | 6 | 3.5 |
+| 24 Sathayam | 3.5 | 4 | 5.5 | 4.5R | 5.5 | 4R | 5 | 3 | 6 | 4.5 | 5 | 5 | 2RV | 6 | 5.5R | 7.5 | 5 | 6.5 | 6 | 6.5 | 6.5 | 6R | 6.5 | 7R | 6.5 | 4 | 6 |
+| 25 Poorattathi | 6 | 3.5 | 3.5R | 6.5 | 6.5 | 6 | 5R | 5 | 3.5 | 5.5 | 4.5 | 3.5RV | 6 | 4.5 | 7.5 | 6R | 6.5 | 5 | 6.5 | 6 | 6R | 7.5 | 7.5 | 7 | 7R | 6 | 4.5 |
+| 26 Uthirattathi | 5 | 6R | 4.5 | 5 | 5.5 | 5.5 | 5.5 | 5R | 5.5 | 5 | 5.5RV | 6.5 | 7 | 6 | 4.5 | 4.5 | 6.5R | 7 | 6.5 | 7R | 7 | 8 | 7.5 | 6.5 | 6 | 9 | 7.5 |
+| 27 Revathi | 5R | 5 | 6.5 | 3.5 | 5 | 5 | 5.5 | 6 | 4.5R | 4RV | 5 | 7 | 6 | 6.5 | 5.5 | 4 | 7.5 | 6R | 6.5R | 6.5 | 7.5 | 7 | 7 | 6.5 | 6 | 7 | 9 |

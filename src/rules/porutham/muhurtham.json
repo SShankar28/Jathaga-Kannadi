@@ -5,8 +5,12 @@
   "avoidMonths": [3, 5, 8],
   "monthsNote": "Aadi (Sun in Kadagam), Purattasi (Kanni) and Margazhi (Dhanusu) are avoided.",
   "thithi": [2, 3, 5, 7, 10, 11, 13],
+  "theipiraiThithi": [2, 3, 5, 7],
+  "pakshamNote": "The book prefers Valarpirai and avoids days close to Amavasai: the good thithis of the first half of Theipirai are kept, listed after the Valarpirai days.",
   "weekdays": [1, 3, 4, 5],
   "sunday": 0,
+  "saturday": 6,
+  "weekdayNote": "Sunday and Saturday are middling (offered as choices); Tuesday is avoided.",
   "stars": [3, 4, 9, 11, 12, 14, 16, 18, 20, 25, 26],
   "avoidPada": { "9": 1, "18": 1, "26": 4 },
   "avoidYogam": [0, 5, 8, 9, 12, 14, 16, 18, 26],
@@ -20,10 +24,11 @@
     "benefics": ["Jupiter", "Venus"],
     "beneficHouses": [1, 4, 5, 7, 9, 10],
     "avoidMoonHouses": [6, 8, 12],
+    "venusNotIn": 6,
     "best": [2, 5, 6],
-    "also": [1, 8, 11]
+    "middling": [1, 3, 4, 8, 10]
   },
   "faultsAllowed": 1,
-  "faultsNote": "The book: a perfect muhurtham is rare, choose one with no major fault. A time failing one of the four lagnam conditions (7th empty, 8th clean, benefic well placed, Chandran well placed) is listed with that condition named; a lagnam 8th from either person is never listed.",
+  "faultsNote": "The book: a perfect muhurtham is rare, choose one with no major fault. A time failing one condition (7th empty, 8th clean, lagnam free of malefics, Sukran not in the 6th, Chandran well placed) is listed with that condition named; a lagnam 8th from either person, or one the book does not recommend, is never listed. Guru or Sukran in a kendram or trikonam, and a good Gowri slot or horai, are preferences: the day shows those times when it has them.",
   "stepMinutes": 10
 }

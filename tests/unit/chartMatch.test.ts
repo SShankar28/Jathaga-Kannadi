@@ -68,8 +68,10 @@ describe('the guidebook Example 1: suitable', () => {
     const { b, g, match } = await couple(girl1, boy1);
     expect([match.bride.houses!.h7.rating, match.bride.houses!.h8.rating]).toEqual(['mixed', 'mixed']);
     expect([match.groom.houses!.h7.rating, match.groom.houses!.h8.rating]).toEqual(['healthy', 'healthy']);
-    // Her Sevvai is medium (from the Moon), his is reduced in its own rasi: acceptable.
-    expect([match.bride.sevvai.level, match.groom.sevvai.level]).toEqual(['full', 'reduced']);
+    // Her Sevvai is from the Moon only, with Sukran in her lagnam to counteract it; his is reduced in
+    // its own rasi.
+    expect([match.bride.sevvai.level, match.groom.sevvai.level]).toEqual(['reduced', 'reduced']);
+    expect(match.bride.sevvai.reducers).toEqual(['lagnaBenefic']);
     expect(rahuKetuResult(match.bride.rahuKetu, match.groom.rahuKetu)).toBe('good');
     expect([match.bride.papa.simple, match.groom.papa.simple]).toEqual([4, 4.5]);
     expect(match.bride.papa.refined).toBeCloseTo(3.7, 1);
