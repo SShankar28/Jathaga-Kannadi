@@ -327,3 +327,32 @@ Pending the astrologer (our reading where the book is not exact):
 - P17 Milk trees are the book's group A, although its source page says group B.
 - P18 The gana exceptions "boy Rakshasam" and "same rasi", and the rasi 2/12 exception, are not used:
   the book gives them as one school's view.
+
+## Owner's guidebooks, re-checked copies (24 Dec 2026)
+
+The owner sent new copies of both guidebooks and asked that the site follow only these books.
+
+- B1 Porutham follows the re-checked Thirumana Porutham guidebook, including where it replaces the
+  notes above (P18: a Rakshasam boy is now middle).
+- B2 Good days, transits, Rahu–Ketu dosham (lagnam only) and the panchangam items follow the Tamil
+  Jathagam guidebook. Rahu and Ketu have no transit vedhai because the book gives none.
+- B3 The reading is rewritten as Part 9 describes: three views (Your story, Chart, Astrologer view),
+  no graham, house, dasa or lagnam names in the story, ages and years for timing, and past periods
+  to confirm at the end.
+
+Our reading where the books are not exact (PENDING review):
+
+- B4 The book's third nadi exception (lords friends "by one text") is not applied: its own Example 3
+  still counts nadi as light with friendly lords.
+- B5 Wedding dates: the early Theipirai days are offered after the Valarpirai ones; a well-placed
+  Guru or Sukran and a good Gowri or horai are preferences, not conditions; at most one lagnam fault.
+  The rules leave only a few dates in a year.
+- B6 Main theme of the life: the dasa scores before age 32 are compared with those up to 70.
+- B7 Past periods to confirm: the most marked sub-periods after age 6, at least 3 years apart.
+- B8 Under 18, the story leaves out the business timeline, love life, partner, marriage and children.
+- B9 The book's topic list has no family topic. It is kept because the owner asked for parents,
+  siblings and family life earlier.
+
+Kept although neither book has them, until the owner says otherwise: KP, Yogini, Ashtottari and Chara
+dasas, "Beyond the star match", and the Guidance tab of the methodology document (now under
+Astrologer view).

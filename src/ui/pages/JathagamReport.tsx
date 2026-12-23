@@ -1,6 +1,7 @@
 /**
- * JathagamReport.tsx – the on-screen jathagam: summary card, tabs (Charts · Panchangam · Planets · Dasa,
- * later phases shown as "coming"), boundary warning, "Settings used", disclaimer, Start again.
+ * JathagamReport.tsx – the on-screen jathagam: summary card, three views (Your story · Chart ·
+ * Astrologer view, as the guidebook keeps the technical detail apart from what the person reads),
+ * boundary warning, "Settings used", disclaimer, Start again.
  * Changing a setting here recalculates instantly; changing language only re-renders.
  */
 import { useMemo, useState } from 'react';
@@ -20,7 +21,7 @@ import { DoshamList } from '../components/DoshamList';
 import { KpView } from '../components/KpView';
 import { GocharaView } from '../components/GocharaView';
 import { GuidanceView } from '../components/GuidanceView';
-import { PredictionsView } from '../components/PredictionsView';
+import { StoryView } from '../components/StoryView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
@@ -40,23 +41,17 @@ type Tab =
   | 'strength'
   | 'dasa'
   | 'doshams'
-  | 'predictions'
+  | 'story'
   | 'guidance'
   | 'kp'
   | 'gochara';
 /** Tabs that need only the Moon, shown when the birth time is unknown. */
 const MOON_TABS: Tab[] = ['planets', 'dasa', 'gochara'];
-const TABS: { id: Tab; phase?: number }[] = [
-  { id: 'charts' },
-  { id: 'panchangam' },
-  { id: 'planets' },
-  { id: 'strength' },
-  { id: 'dasa' },
-  { id: 'doshams' },
-  { id: 'predictions' },
-  { id: 'guidance' },
-  { id: 'kp' },
-  { id: 'gochara' },
+type Group = 'story' | 'chart' | 'astrologer';
+const GROUPS: { id: Group; tabs: Tab[] }[] = [
+  { id: 'story', tabs: ['story'] },
+  { id: 'chart', tabs: ['charts', 'panchangam'] },
+  { id: 'astrologer', tabs: ['planets', 'strength', 'dasa', 'doshams', 'gochara', 'guidance', 'kp'] },
 ];
 const OUTER: PlanetId[] = ['Uranus', 'Neptune', 'Pluto'];
 
@@ -80,7 +75,7 @@ export function JathagamReport({
   onStartAgain,
 }: Props) {
   const { t } = useI18n();
-  const [tab, setTab] = useState<Tab>('charts');
+  const [tab, setTab] = useState<Tab>('story');
   const [showDegrees, setShowDegrees] = useState(false);
   const [showOuter, setShowOuter] = useState(false);
   const { printing, print } = usePrint();
@@ -112,12 +107,16 @@ export function JathagamReport({
   const hidden = showOuter ? [] : OUTER;
   // Birth time unknown (owner's methodology document): only Moon-based results.
   const timeUnknown = chart.input.timeSource === 'unknown';
-  const tabs = TABS.filter(({ id }) => !timeUnknown || MOON_TABS.includes(id));
-  const shown: Tab = tabs.some((x) => x.id === tab) ? tab : tabs[0].id;
+  const groups = GROUPS.map((g) => ({
+    ...g,
+    tabs: g.tabs.filter((id) => !timeUnknown || MOON_TABS.includes(id)),
+  })).filter((g) => g.tabs.length > 0);
+  const group = groups.find((g) => g.tabs.includes(tab)) ?? groups[0];
+  const shown: Tab = group.tabs.includes(tab) ? tab : group.tabs[0];
 
   return (
     <div className="report">
-      <SummaryCard chart={chart} nowJd={nowJd} />
+      <SummaryCard chart={chart} nowJd={nowJd} plain={group.id === 'story'} />
 
       {!timeUnknown &&
         (chart.sensitivity.lagnaRasi || chart.sensitivity.moonPada || chart.sensitivity.navamsaLagna) && (
@@ -163,28 +162,39 @@ export function JathagamReport({
       )}
 
       <div className="tabs" role="tablist" aria-label={t('report.titleNoName')}>
-        {tabs.map(({ id }) => (
+        {groups.map((g) => (
           <button
-            key={id}
+            key={g.id}
             type="button"
             role="tab"
-            id={`tab-${id}`}
-            aria-selected={shown === id}
-            aria-controls={`panel-${id}`}
-            className={shown === id ? 'active' : undefined}
-            onClick={() => setTab(id)}
+            aria-selected={group.id === g.id}
+            className={group.id === g.id ? 'active' : undefined}
+            onClick={() => setTab(g.tabs[0])}
           >
-            {t(`report.tab.${id}`)}
+            {t(`report.group.${g.id}`)}
           </button>
         ))}
       </div>
+      {group.tabs.length > 1 && (
+        <div className="tabs sub" role="tablist" aria-label={t(`report.group.${group.id}`)}>
+          {group.tabs.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-selected={shown === id}
+              aria-controls={`panel-${id}`}
+              className={shown === id ? 'active' : undefined}
+              onClick={() => setTab(id)}
+            >
+              {t(`report.tab.${id}`)}
+            </button>
+          ))}
+        </div>
+      )}
 
-      <section
-        className="card tab-panel"
-        role="tabpanel"
-        id={`panel-${shown}`}
-        aria-labelledby={`tab-${shown}`}
-      >
+      <section className="card tab-panel" role="tabpanel" id={`panel-${shown}`}>
         {shown === 'charts' && (
           <>
             <div className="toggles">
@@ -243,13 +253,10 @@ export function JathagamReport({
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
-        {shown === 'predictions' && <PredictionsView chart={chart} eph={eph} nowJd={nowJd} />}
+        {shown === 'story' && <StoryView chart={chart} eph={eph} nowJd={nowJd} />}
         {shown === 'guidance' && <GuidanceView chart={chart} eph={eph} nowJd={nowJd} />}
         {shown === 'kp' && <KpView chart={chart} eph={eph} />}
         {shown === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
-        {TABS.find((x) => x.id === shown)?.phase && (
-          <p className="note">{t('report.comingPhase', { n: TABS.find((x) => x.id === shown)!.phase! })}</p>
-        )}
       </section>
 
       <details className="card advanced">
@@ -299,10 +306,7 @@ export function JathagamReport({
           chart={chart}
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
-          predictions={
-            timeUnknown ? undefined : <PredictionsView chart={chart} eph={eph} nowJd={nowJd} print />
-          }
-          guidance={timeUnknown ? undefined : <GuidanceView chart={chart} eph={eph} nowJd={nowJd} print />}
+          predictions={timeUnknown ? undefined : <StoryView chart={chart} eph={eph} nowJd={nowJd} print />}
           kp={timeUnknown ? undefined : <KpView chart={chart} eph={eph} />}
           gochara={<GocharaView chart={chart} eph={eph} nowJd={nowJd} print />}
           strength={timeUnknown ? undefined : <StrengthView chart={chart} eph={eph} print />}
@@ -312,7 +316,8 @@ export function JathagamReport({
   );
 }
 
-function SummaryCard({ chart, nowJd }: { chart: Chart; nowJd: number }) {
+/** `plain` leaves out the running dasa: the story view uses no dasa names. */
+function SummaryCard({ chart, nowJd, plain }: { chart: Chart; nowJd: number; plain?: boolean }) {
   const { t, lang } = useI18n();
   const moon = chart.planets.find((p) => p.id === 'Moon')!;
   const { date, time } = formatLocalInput(lang, chart.input.local);
@@ -344,7 +349,7 @@ function SummaryCard({ chart, nowJd }: { chart: Chart; nowJd: number }) {
             {t(`nakshatra.${moon.nakshatra}`)} – {moon.pada}
           </dd>
         </div>
-        {running.length >= 2 && (
+        {!plain && running.length >= 2 && (
           <div>
             <dt>{t('report.currentDasa')}</dt>
             <dd>

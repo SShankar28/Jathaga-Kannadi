@@ -35,5 +35,15 @@
   "thresholds": { "favourable": 2, "challenging": -1 },
   "_goodPeriods": "Upcoming bhuktis listed as good periods: combined dasa + bhukti score at least this much, within this many years, at most this many.",
   "goodPeriods": { "minScore": 4, "years": 25, "max": 6 },
+  "_story": "The life story of the guidebook (Part 9): the years before splitAge are compared with those up to endAge; a difference of at least gap names the main theme. Past periods to confirm start after minAge and lie apartYears apart.",
+  "story": {
+    "splitAge": 32,
+    "endAge": 70,
+    "gap": 1,
+    "minAge": 6,
+    "apartYears": 3,
+    "checks": 3,
+    "adultAge": 18
+  },
   "maxAge": 90
 }

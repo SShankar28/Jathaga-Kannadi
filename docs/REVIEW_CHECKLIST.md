@@ -198,3 +198,10 @@ These replace the earlier porutham items about pass rules and verdict bands.
 - [ ] `src/rules/porutham/muhurtham.json` – wedding months, stars, thithis and lagnam rules against a printed panchangam
 - [ ] Milk tree group (`src/data/nakshatras.json`, P17)
 - [ ] Native Tamil review of the plain-words result, warnings and wedding-date texts
+
+## Guidebooks, re-checked copies (24 Dec 2026) – astrologer
+
+- [ ] Confirm our readings B4–B9 in `docs/DECISIONS.md`
+- [ ] Panchangam: Mandhi, soonya rasi, naming letters, Gowri and horai against a printed panchangam
+- [ ] `src/rules/muhurtham/goodDays.json` – the good-day checks
+- [ ] Native Tamil review of the `story.*` texts, the rewritten `pred.*` paragraphs and the new panchangam labels

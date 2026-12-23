@@ -385,6 +385,10 @@ details.advanced summary {
   font-weight: 600;
   color: var(--accent);
 }
+.tabs.sub {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
 .tab-panel {
   border-top-left-radius: 0;
 }
