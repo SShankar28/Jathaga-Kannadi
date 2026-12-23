@@ -73,7 +73,8 @@ describe('gochara rules', () => {
       }
     }
   });
-  it('follows the book’s vedhai pairs for Sukran, and never blocks Rahu', () => {
+  it('follows the book’s vedhai pairs for Sukran, and never blocks Rahu', async () => {
+    const { vedhaStatus } = await import('../../src/rules/gochara/gochara');
     expect(vedhaStatus('Venus', 11, [{ id: 'Sun', house: 3 }]).status).toBe('goodObstructed');
     expect(vedhaStatus('Venus', 12, [{ id: 'Sun', house: 6 }]).status).toBe('goodObstructed');
     expect(vedhaStatus('Rahu', 3, [{ id: 'Sun', house: 12 }]).status).toBe('good');
