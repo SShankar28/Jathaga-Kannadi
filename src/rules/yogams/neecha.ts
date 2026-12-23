@@ -53,6 +53,14 @@ export function neechaChecks<P extends BasePlanet>(v: ChartView<P>, id: PlanetId
                 applied: false,
                 finding: { key: 'yogam.nb.noExaltPlanet', terms: { rasi: rasiTerm(d) } },
               };
+        case 'exaltationLordInKendra': {
+          const lord = rasiLord(EXALTATION[id]);
+          return {
+            id: c.id,
+            applied: lord !== id && inKendra(lord),
+            finding: { key: 'yogam.nb.exaltLordInKendra', terms: { lord: planetTerm(lord) } },
+          };
+        }
         case 'withDebilitationLord':
           return {
             id: c.id,

@@ -1,0 +1,7 @@
+{
+  "_about": "Sunapha (a planet 2nd from the Moon), Anapha (12th) and Durudhura (both). The Sun, Rahu and Ketu are not counted.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
+  "countedPlanets": ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
+  "effectKey": "yogam.moonSides.effect"
+}

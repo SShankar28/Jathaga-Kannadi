@@ -1,9 +1,9 @@
 {
-  "_about": "Dhana yogam: lords of the 2nd, 5th, 9th and 11th houses linked with each other by conjunction, mutual aspect or exchange.",
+  "_about": "Dhana yogam: lords of the 1st, 2nd, 5th, 9th and 11th houses linked with each other by conjunction, mutual aspect or exchange.",
   "reviewStatus": "pending",
-  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
   "houses": [2, 5, 9, 11],
-  "includeLagnaLord": false,
+  "includeLagnaLord": true,
   "links": ["conjunction", "mutualAspect", "exchange"],
   "effectKey": "yogam.dhana.effect"
 }

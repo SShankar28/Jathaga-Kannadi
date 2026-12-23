@@ -15,6 +15,9 @@ import type { Finding } from '../rules/chartView';
 import { computeDoshams, type DoshamId } from '../rules/doshams/detect';
 import type { RuleMatch } from '../rules/engine/evaluator';
 import { computeGochara, saturnPeriods } from '../rules/gochara/gochara';
+import { judgeAllHouses } from '../rules/judge/house';
+import { lordshipOf } from '../rules/judge/lordship';
+import { planetStrengths } from '../rules/judge/strength';
 import { kpMarriage } from '../rules/kp/marriage';
 import { computeLife } from '../rules/predictions/life';
 import { computeTimeline } from '../rules/predictions/lifeTimeline';
@@ -25,6 +28,7 @@ import { computeYogams } from '../rules/yogams/detect';
 
 export type SheetSection =
   | 'story'
+  | 'judgement'
   | 'doshams'
   | 'yogams'
   | 'personality'
@@ -38,6 +42,7 @@ export type SheetSection =
   | 'gochara';
 export const SHEET_SECTIONS: SheetSection[] = [
   'story',
+  'judgement',
   'doshams',
   'yogams',
   'personality',
@@ -73,6 +78,10 @@ const DOSHAM_FILE: Record<DoshamId, string> = {
   sani: 'sani',
   kalathra: 'kalathra',
   punarphoo: 'punarphoo',
+  mangalya: 'mangalya',
+  puthra: 'puthra',
+  vish: 'vish',
+  kendradhipathya: 'kendradhipathya',
 };
 
 const msg = (key: string, extra: Omit<Finding, 'key'> = {}): Finding => ({ key, ...extra });
@@ -99,6 +108,48 @@ export function buildValidationSheet(
       }),
       [msg(`life.quality.${m.quality}`), ...m.houses.map((h) => msg(`life.house.${h}`))],
       'predictions/tables/dasaQuality.json',
+    );
+
+  // Chart judgement (owner's guidebook, Part 4): lords for the lagnam, houses and planets.
+  const lordship = lordshipOf(chart.lagna.rasi);
+  for (const [name, list] of [
+    ['judge.lordship.benefic', lordship.benefic],
+    ['judge.lordship.difficult', lordship.difficult],
+  ] as const)
+    add(
+      'judgement',
+      msg(name),
+      list.map((x) =>
+        msg('judge.lordship.item', {
+          terms: { planet: `planet.${x.planet}` },
+          raw: { houses: x.houses.join(', ') },
+        }),
+      ),
+      'judge/lordship.json',
+    );
+  for (const h of judgeAllHouses(chart))
+    add(
+      'judgement',
+      msg('sheet.house', { nums: { house: h.house } }),
+      [
+        msg(`porutham.verdictWord.${h.verdict}`),
+        msg('sheet.sides', {
+          terms: {
+            bhavam: `judge.mark.${h.sides.bhavam}`,
+            lord: `judge.mark.${h.sides.lord}`,
+            karaka: `judge.mark.${h.sides.karaka}`,
+            navamsa: `judge.mark.${h.sides.navamsa}`,
+          },
+        }),
+      ],
+      'judge/house.json',
+    );
+  for (const p of planetStrengths(chart))
+    add(
+      'judgement',
+      msg(`planet.${p.planet}`),
+      [msg(`porutham.verdictWord.${p.verdict}`), ...p.steps.flatMap((s) => s.findings)],
+      'judge/strength.json',
     );
 
   // Doshams – every one, found or not, so "not present" can be checked too.

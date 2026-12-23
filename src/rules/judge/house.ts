@@ -40,14 +40,18 @@ function bhavamMark(v: ChartView<Planet>, house: number, ignore: PlanetId[]): Ma
   for (const id of [...rules.benefics, ...rules.malefics, 'Moon'] as PlanetId[]) {
     if (ignore.includes(id) || v.p(id).rasi !== rasi) continue;
     if (id === lord || benefics.includes(id)) good = true;
-    else if (rules.malefics.includes(id) && !STRONG.includes(dignityOf(id, v.p(id).longitude).dignity))
+    else if (
+      rules.malefics.includes(id) &&
+      !rules.upachaya.includes(house) &&
+      !STRONG.includes(dignityOf(id, v.p(id).longitude).dignity)
+    )
       bad = true;
   }
   return good === bad ? 'neutral' : good ? 'good' : 'bad';
 }
 
 /** Lord or karaka: how well placed is this planet? */
-function planetMark(v: ChartView<Planet>, id: PlanetId, weakHouses: number[]): Mark {
+export function planetMark(v: ChartView<Planet>, id: PlanetId, weakHouses: number[]): Mark {
   const p = v.p(id);
   const { dignity } = dignityOf(id, p.longitude);
   const combust = isCombust(id, p.longitude, v.p('Sun').longitude, p.retrograde ?? false);
@@ -74,16 +78,27 @@ export function verdictOf(marks: Mark[]): Verdict {
   return 'mixed';
 }
 
-/** Judge house 5, 7 or 8. `ignore` leaves planets out of the bhavam side ("healthy apart from Mars"). */
+/** Several karakans: whichever way most of them lean. */
+function karakaMark(v: ChartView<Planet>, house: number): Mark {
+  const list = (rules.karaka as Record<string, string[]>)[String(house)] as PlanetId[];
+  const marks = list.map((id) => planetMark(v, id, rules.karakaWeakHouses));
+  const lean = marks.filter((m) => m === 'good').length - marks.filter((m) => m === 'bad').length;
+  return lean > 0 ? 'good' : lean < 0 ? 'bad' : 'neutral';
+}
+
+/** Judge one house (1–12). `ignore` leaves planets out of the bhavam side ("healthy apart from Mars"). */
 export function judgeHouse(chart: RuleChart<Planet>, house: number, ignore: PlanetId[] = []): HouseJudgement {
   const v = new ChartView<Planet>(chart);
   const lord = v.lordOf(house);
-  const karaka = (rules.karaka as Record<string, PlanetId>)[String(house)];
   const sides = {
     bhavam: bhavamMark(v, house, ignore),
     lord: planetMark(v, lord, rules.lordWeakHouses),
-    karaka: planetMark(v, karaka, rules.karakaWeakHouses),
+    karaka: karakaMark(v, house),
     navamsa: navamsaMark(v, rasiLord(nthRasiFrom(v.lagnaRasi, house))),
   };
   return { house, verdict: verdictOf(Object.values(sides)), sides };
+}
+
+export function judgeAllHouses(chart: RuleChart<Planet>): HouseJudgement[] {
+  return Array.from({ length: 12 }, (_, i) => judgeHouse(chart, i + 1));
 }

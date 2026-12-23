@@ -180,3 +180,13 @@ These replace the earlier porutham items about pass rules and verdict bands.
 - [ ] Sevvai general exceptions apply only with a strong 7th: confirm (G6)
 - [ ] Check the porutham tables against a printed panchangam (G2, G3)
 - [ ] Native Tamil review of the new `porutham.*` texts
+
+## Chart judgement after the owner's guidebook – astrologer
+
+- [ ] Lordship table for all twelve lagnams (DECISIONS C1)
+- [ ] How planet strength steps add up, and the house marking (C10, C11, G8)
+- [ ] Kalathra dosham as defined shows in most charts: is that intended? (C6)
+- [ ] One-way Saturn aspect as Punarphoo, and Guru Chandala with Ketu (C7)
+- [ ] Which padas of Ayilyam and Kettai should be flagged (C8)
+- [ ] Adhi, Viparita, Saraswathi and Lakshmi conditions (C12)
+- [ ] Native Tamil review of the new `judge.*`, `yogam.*` and `dosham.*` texts

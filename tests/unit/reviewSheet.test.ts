@@ -46,7 +46,7 @@ describe('astrologer review sheet', () => {
       const chart = computeChart(input, DEFAULT_SETTINGS, eph);
       const rows = buildValidationSheet(chart, eph, (jd) => String(jd), NOW);
       expect(rows.map((r) => r.n)).toEqual(rows.map((_, i) => i + 1));
-      expect(rows.filter((r) => r.section === 'doshams')).toHaveLength(12);
+      expect(rows.filter((r) => r.section === 'doshams')).toHaveLength(16);
       for (const s of SHEET_SECTIONS)
         expect(
           rows.some((r) => r.section === s),

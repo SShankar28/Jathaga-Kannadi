@@ -1,0 +1,8 @@
+{
+  "_about": "The Moon in the 6th, 8th or 12th from Jupiter (unfavourable). Cancelled when the Moon is in a kendra from the lagnam.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
+  "fromJupiter": [6, 8, 12],
+  "cancelledInHouses": [1, 4, 7, 10],
+  "effectKey": "yogam.sakatai.effect"
+}

@@ -1,0 +1,9 @@
+{
+  "_about": "Puthra dosham: malefics in the 5th, a weak 5th lord and a weak Jupiter, all three together. \"Weak\" is the bad mark of the four-sided house judgement.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
+  "house": 5,
+  "malefics": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
+  "karaka": "Jupiter",
+  "weakHouses": [6, 8, 12]
+}

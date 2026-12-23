@@ -262,3 +262,30 @@ The owner's "Tamil Jathagam and Porutham Guidebook" (kept by the owner, not in t
 | G11 | The groom's malefic total should be equal or "a little higher"; the book gives no upper limit, so none is applied.                                                                                                                                                                                                               |
 | G12 | Manonmani rule: a middle score counts as agreeing.                                                                                                                                                                                                                                                                               |
 | G13 | Maram porutham is not included: tree lists differ by almanac.                                                                                                                                                                                                                                                                    |
+
+## Owner's guidebook (Dec 2026) – chart judgement
+
+Where these differ from the Phase 3 Kalathra and Punarphoo defaults or the build spec, the guidebook applies.
+
+| #   | Decision                                                                                                                                                               |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | Lordship by lagnam follows the book's table: `src/rules/judge/lordship.json`.                                                                                          |
+| C2  | Neecha bhangam also applies when the lord of the planet's own exaltation rasi is in a kendra.                                                                          |
+| C3  | Dhana yogam includes the lagna lord. Chandra Mangala counts opposition. Kemadrumam is not formed when a planet is joined with the Moon.                                |
+| C4  | Added yogams: Dharma karmathipathi, Guru Mangala, Parivarthanai, Adhi, Sunapha / Anapha / Durudhura, Sakadai, Saraswathi, Lakshmi.                                     |
+| C5  | Added doshams: Mangalya, Puthra, Vish yogam, Kendrathipathya.                                                                                                          |
+| C6  | Kalathra dosham: a malefic in the 7th, the 7th lord in the 6th, 8th or 12th or neecham, or Venus badly placed. Pitru looks at the Sun and the 9th house only.          |
+| C7  | Punarphoo includes Saturn's one-way aspect on the Moon. Guru Chandala includes Ketu. Kala Sarpa is not formed with one planet outside.                                 |
+| C8  | Birth stars: Moolam pada 1, Ayilyam and Kettai padas 1 and 4, Visakam pada 4; the same for men and women. Pooradam is left out.                                        |
+| C9  | Where the book says something only reduces a dosham, it shows as "partial" with the reason. Rahu–Ketu keeps its status (porutham reads it); the reason is listed only. |
+
+### Where the app had to interpret the book (PENDING review)
+
+| #   | Interpretation                                                                                                                                                                                                        |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C10 | A planet is strong when its good steps outnumber its bad ones by two, weak the other way round, else mixed; a combust or uncancelled neecham planet is never strong (`src/rules/judge/strength.json`).                |
+| C11 | Twelve houses: where the book names several karakans, the side follows most of them. A malefic in the 3rd, 6th, 10th or 11th is not counted against the house (G8 covers the rest).                                   |
+| C12 | Adhi yogam needs all three of Jupiter, Venus and Mercury. A "good lord" that stops Viparita is a lord of the 1st, 5th or 9th. "Strong" for Saraswathi and Lakshmi: own, exalted, moolatrikona or friend, not combust. |
+| C13 | Graha yuddham is reported for both planets; no winner is chosen (it needs the planets' latitude, or the other school's lower-degree rule).                                                                            |
+| C14 | Puthra dosham needs all three conditions together. "Venus badly placed" means 6th, 8th or 12th, neecham or combust.                                                                                                   |
+| C15 | Not done yet: the book's five "judging a dasa" steps still to be applied to the timeline (planned with the story rewrite). Gems and pariharam sthalams are not shown.                                                 |

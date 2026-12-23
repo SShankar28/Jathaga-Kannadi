@@ -1035,3 +1035,39 @@ details.dosham > summary {
 .good-person > strong {
   flex-basis: 100%;
 }
+
+/* Chart judgement (Strength tab) */
+.judgement h4 {
+  margin-top: 1.25rem;
+}
+.lordship dt {
+  font-weight: 600;
+}
+.lordship dd {
+  margin: 0 0 0.5rem;
+}
+.judgement table.data {
+  font-size: 0.85rem;
+}
+.judgement table.data th,
+.judgement table.data td {
+  padding: 0.3rem 0.35rem;
+}
+.house-matter {
+  display: block;
+  font-weight: 400;
+  font-size: 0.75rem;
+  min-width: 5rem;
+}
+.mark-good {
+  color: #1d6b35;
+}
+.mark-bad {
+  color: #9b2c2c;
+}
+.planet-steps ul {
+  padding-left: 1.2rem;
+}
+.planet-steps li {
+  margin-bottom: 0.35rem;
+}

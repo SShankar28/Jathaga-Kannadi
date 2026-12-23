@@ -305,7 +305,7 @@ export function JathagamReport({
           guidance={timeUnknown ? undefined : <GuidanceView chart={chart} eph={eph} nowJd={nowJd} print />}
           kp={timeUnknown ? undefined : <KpView chart={chart} eph={eph} />}
           gochara={<GocharaView chart={chart} eph={eph} nowJd={nowJd} print />}
-          strength={timeUnknown ? undefined : <StrengthView chart={chart} eph={eph} />}
+          strength={timeUnknown ? undefined : <StrengthView chart={chart} eph={eph} print />}
         />
       )}
     </div>

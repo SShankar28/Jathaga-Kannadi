@@ -1,6 +1,6 @@
 {
-  "_about": "Guru Chandala: Jupiter in the same rasi as Rahu (and Ketu if includeKetu).",
+  "_about": "Guru Chandala: Jupiter in the same rasi as Rahu or Ketu. Lighter when Jupiter is own or exalted.",
   "reviewStatus": "pending",
-  "source": "Build spec §7.3.",
-  "includeKetu": false
+  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
+  "includeKetu": true
 }

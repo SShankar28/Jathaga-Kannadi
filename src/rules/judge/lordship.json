@@ -1,0 +1,56 @@
+{
+  "_about": "How each planet behaves for each lagnam, by the houses it rules. Keys 0 = Mesham … 11 = Meenam. A planet in no list is neither.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook, Part 4, lordship by lagnam.",
+  "lagnas": {
+    "0": {
+      "benefic": ["Sun", "Jupiter", "Mars"],
+      "yogakaraka": null,
+      "difficult": ["Mercury", "Saturn", "Venus"]
+    },
+    "1": {
+      "benefic": ["Saturn", "Mercury", "Venus"],
+      "yogakaraka": "Saturn",
+      "difficult": ["Jupiter", "Moon", "Mars"]
+    },
+    "2": { "benefic": ["Venus", "Mercury"], "yogakaraka": null, "difficult": ["Mars", "Sun", "Jupiter"] },
+    "3": {
+      "benefic": ["Mars", "Jupiter", "Moon"],
+      "yogakaraka": "Mars",
+      "difficult": ["Mercury", "Venus", "Saturn"]
+    },
+    "4": {
+      "benefic": ["Mars", "Sun", "Jupiter"],
+      "yogakaraka": "Mars",
+      "difficult": ["Saturn", "Mercury", "Venus"]
+    },
+    "5": { "benefic": ["Venus", "Mercury"], "yogakaraka": null, "difficult": ["Mars", "Moon", "Jupiter"] },
+    "6": {
+      "benefic": ["Saturn", "Mercury", "Venus"],
+      "yogakaraka": "Saturn",
+      "difficult": ["Jupiter", "Sun", "Mars"]
+    },
+    "7": {
+      "benefic": ["Jupiter", "Moon", "Sun"],
+      "yogakaraka": null,
+      "difficult": ["Mercury", "Venus", "Saturn"]
+    },
+    "8": {
+      "benefic": ["Sun", "Mars", "Jupiter"],
+      "yogakaraka": null,
+      "difficult": ["Venus", "Saturn", "Mercury"]
+    },
+    "9": {
+      "benefic": ["Venus", "Mercury", "Saturn"],
+      "yogakaraka": "Venus",
+      "difficult": ["Jupiter", "Mars", "Moon"]
+    },
+    "10": { "benefic": ["Venus", "Saturn"], "yogakaraka": "Venus", "difficult": ["Jupiter", "Moon", "Mars"] },
+    "11": {
+      "benefic": ["Moon", "Mars", "Jupiter"],
+      "yogakaraka": null,
+      "difficult": ["Venus", "Saturn", "Sun", "Mercury"]
+    }
+  },
+  "badhakaHouseByModality": { "movable": 11, "fixed": 9, "dual": 7 }
+}

@@ -1,7 +1,7 @@
 {
-  "_about": "Kemadruma (unfavourable): no planet in the 2nd or 12th house from the Moon (Sun, Rahu and Ketu not counted). Cancelled by the conditions listed.",
+  "_about": "Kemadruma (unfavourable): no planet in the 2nd or 12th house from the Moon and none joined with it (Sun, Rahu and Ketu not counted). Cancelled by the conditions listed.",
   "reviewStatus": "pending",
-  "source": "Classical definition as commonly given (BPHS, Phaladeepika) – reviewer to confirm and add chapter/verse.",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
   "countedPlanets": ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
   "cancellations": [
     {

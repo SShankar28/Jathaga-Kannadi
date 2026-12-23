@@ -79,15 +79,20 @@ describe('yogams', () => {
   it('Neecha Bhanga: debilitated Mars rescued by Jupiter (exalted in Kadagam) in a kendra', () => {
     const y = get(chart(5, { Mars: 100, Jupiter: 95, Moon: 165 }), 'neechaBhanga');
     expect(y.status).toBe('present');
-    // No rescue: Moon (lord of Kadagam) in Rishabam is not counted from itself; Jupiter in Kanni is no kendra.
-    const n = get(chart(5, { Mars: 100, Moon: 45, Jupiter: 165 }), 'neechaBhanga');
+    // No rescue: Moon (lord of Kadagam) in Rishabam is not counted from itself; Jupiter and Saturn
+    // (lord of Magaram, where Mars is exalted) in Kanni are in no kendra.
+    const n = get(chart(5, { Mars: 100, Moon: 45, Jupiter: 165, Saturn: 165 }), 'neechaBhanga');
     expect(n.status).toBe('absent');
     expect(n.findings[0].key).toBe('yogam.neechaBhanga.debilitated');
   });
 
   it('Viparita: Mesham lagna, 6th lord Mercury in the 8th → Harsha', () => {
-    const y = get(chart(5, { Mercury: 215 }), 'viparita');
+    const y = get(chart(5, { Mercury: 215, Mars: 135 }), 'viparita');
     expect(y.instances[0].nameKey).toBe('yogam.vr.harsha');
+    // Mars (lagna lord) in Kanni exchanges with Mercury in Viruchigam: the link stops the yogam.
+    const linked = get(chart(5, { Mercury: 215 }), 'viparita');
+    expect(linked.findings[0].key).toBe('yogam.viparita.linked');
+    expect(linked.instances.map((i) => i.nameKey)).not.toContain('yogam.vr.harsha');
   });
 
   it('Kemadruma: nothing next to the Moon and no kendra rescue → present; Jupiter in a kendra from the Moon → cancelled', () => {
@@ -105,7 +110,7 @@ describe('yogams', () => {
     expect(get(c, 'budhaAditya').instances[0].strength).toBe('weak');
   });
 
-  it('runs on a real chart and returns all nine', async () => {
+  it('runs on a real chart and returns all seventeen', async () => {
     const eph = await getEphemeris();
     const c = computeChart(
       {
@@ -117,10 +122,86 @@ describe('yogams', () => {
       eph,
     );
     const all = computeYogams(c);
-    expect(all).toHaveLength(9);
+    expect(all).toHaveLength(17);
     // Exalted Mars in Magaram is the 11th from Meenam lagna – not a kendra, so no Ruchaka.
     expect(
       all.find((y) => y.id === 'panchaMahapurusha')!.instances.some((i) => i.nameKey === 'yogam.pm.ruchaka'),
     ).toBe(false);
+  });
+});
+
+// Mesham lagna throughout (house = rasi number + 1) unless said otherwise.
+describe("yogams added from the owner's guidebook", () => {
+  const status = (pos: Partial<Record<PlanetId, number>>, id: YogamId, lagna = 5) =>
+    get(chart(lagna, pos), id).status;
+
+  it('Dharma karmathipathi: 9th lord Jupiter with 10th lord Saturn; one planet ruling both is not it', () => {
+    expect(status({ Jupiter: 100 }, 'dharmaKarmathipathi')).toBe('present');
+    expect(status({}, 'dharmaKarmathipathi')).toBe('absent');
+    expect(get(chart(35, {}), 'dharmaKarmathipathi').findings[0].key).toBe(
+      'yogam.dharmaKarmathipathi.onePlanet',
+    );
+  });
+
+  it('Guru Mangala and Chandra Mangala count together or opposite', () => {
+    expect(status({ Mars: 135 }, 'guruMangala')).toBe('present');
+    expect(status({ Mars: 315 }, 'guruMangala')).toBe('present');
+    expect(status({ Mars: 165 }, 'guruMangala')).toBe('absent');
+    expect(status({ Moon: 75, Mars: 255 }, 'chandraMangala')).toBe('present');
+    expect(status({ Moon: 75, Mars: 165 }, 'chandraMangala')).toBe('absent');
+  });
+
+  it('Parivarthanai: two planets in each other’s rasi; weak when a 6th, 8th or 12th is involved', () => {
+    expect(get(chart(5, { Mars: 40, Venus: 10 }), 'parivarthana').instances[0].strength).not.toBe('weak');
+    const mixed = get(chart(5, { Mercury: 215, Mars: 165 }), 'parivarthana');
+    expect(mixed.instances[0].findings[1].key).toBe('yogam.parivarthana.mixed');
+    expect(mixed.instances[0].strength).toBe('weak');
+    expect(status({ Mars: 255 }, 'parivarthana')).toBe('absent');
+  });
+
+  it('Adhi: all three benefics in the 6th to 8th from the Moon', () => {
+    const pos = { Moon: 15, Jupiter: 165, Venus: 195, Mercury: 215 };
+    expect(status(pos, 'adhi')).toBe('present');
+    expect(status({ ...pos, Mercury: 20 }, 'adhi')).toBe('absent');
+  });
+
+  it('Sunapha, Anapha and Durudhura by the side of the Moon that is filled', () => {
+    const name = (pos: Partial<Record<PlanetId, number>>) =>
+      get(chart(5, pos), 'moonSides').instances[0]?.nameKey;
+    expect(name({})).toBe('yogam.ms.durudhura');
+    expect(name({ Saturn: 165 })).toBe('yogam.ms.anapha');
+    expect(name({ Venus: 165 })).toBe('yogam.ms.sunapha');
+    expect(status({ Venus: 165, Saturn: 165 }, 'moonSides')).toBe('absent');
+  });
+
+  it('Sakatai: Moon 6, 8 or 12 from Jupiter, cancelled by a Moon in a kendra', () => {
+    expect(status({ Moon: 345 }, 'sakatai')).toBe('present');
+    expect(status({ Moon: 285 }, 'sakatai')).toBe('cancelled');
+    expect(status({ Moon: 75 }, 'sakatai')).toBe('absent');
+  });
+
+  it('Saraswathi needs the three well placed and Jupiter strong', () => {
+    expect(status({ Jupiter: 95 }, 'saraswathi')).toBe('present');
+    expect(status({ Jupiter: 285 }, 'saraswathi')).toBe('absent');
+    expect(status({ Jupiter: 95, Mercury: 75 }, 'saraswathi')).toBe('absent');
+  });
+
+  it('Lakshmi needs a dignified 9th lord and a strong lagna lord', () => {
+    expect(status({ Jupiter: 95, Mars: 10 }, 'lakshmi')).toBe('present');
+    expect(status({ Jupiter: 95, Mars: 100 }, 'lakshmi')).toBe('absent');
+  });
+
+  it('Kemadrumam is not formed when a planet is joined with the Moon', () => {
+    const alone = { Moon: 75, Mars: 125, Mercury: 130, Jupiter: 215, Venus: 305, Saturn: 310 };
+    expect(status(alone, 'kemadruma')).toBe('present');
+    expect(get(chart(5, { ...alone, Venus: 80 }), 'kemadruma').findings[0].key).toBe(
+      'yogam.kemadruma.joined',
+    );
+  });
+
+  it('Neecha bhangam also through the lord of the planet’s exaltation rasi', () => {
+    // Mars neecham in Kadagam; Saturn, lord of Magaram, in the 10th.
+    const y = get(chart(5, { Mars: 100, Moon: 45, Jupiter: 165, Saturn: 285 }), 'neechaBhanga');
+    expect(y.instances[0].findings.map((f) => f.key)).toContain('yogam.nb.exaltLordInKendra');
   });
 });

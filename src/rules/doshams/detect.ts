@@ -1,5 +1,7 @@
 /**
- * detect.ts – the Phase 2 doshams (build spec §7.3).
+ * detect.ts – the doshams of the build spec (§7.3) and the owner's guidebook (Part 6).
+ * Where the book says a condition only reduces a dosham, a finding says so and the status becomes
+ * 'partial' (Rahu–Ketu keeps its status, since porutham reads it).
  *
  * Each dosham returns a status (present | partial | cancelled | absent), the findings that explain it,
  * and every cancellation that was checked – together they make the "Why?" panel.
@@ -7,14 +9,21 @@
  * All houses, lists and cancellations come from the JSON files in this folder (reviewStatus: pending).
  * Pure: works on a computed chart (or any object with the same shape).
  */
-import { angularDistance, countFrom, nthRasiFrom } from '../../engine/math';
+import { navamsaRasi } from '../../engine/divisional';
+import { angularDistance, countFrom, norm360, nthRasiFrom } from '../../engine/math';
 import { rasiLord } from '../../engine/nakshatra';
-import type { PlanetId } from '../../engine/types';
+import { dignityOf, isCombust } from '../../engine/planets';
+import type { GrahaId, PlanetId } from '../../engine/types';
 import { ChartView, planetTerm, rasiTerm, round1, type Finding, type RuleChart } from '../chartView';
-import { judgeHouse } from '../judge/house';
+import { judgeHouse, planetMark } from '../judge/house';
+import { housesRuled } from '../judge/lordship';
+import planetData from '../../data/planets.json';
 import brahmahathiRules from './brahmahathi.json';
 import gandantaRules from './gandanta.json';
 import kalathraRules from './kalathra.json';
+import kendradhipathyaRules from './kendradhipathya.json';
+import mangalyaRules from './mangalya.json';
+import puthraRules from './puthra.json';
 import punarphooRules from './punarphoo.json';
 import grahanaRules from './grahana.json';
 import guruChandalaRules from './guruChandala.json';
@@ -41,7 +50,11 @@ export type DoshamId =
   | 'brahmahathi'
   | 'sani'
   | 'kalathra'
-  | 'punarphoo';
+  | 'punarphoo'
+  | 'mangalya'
+  | 'puthra'
+  | 'vish'
+  | 'kendradhipathya';
 
 export interface CancellationCheck {
   id: string;
@@ -70,6 +83,17 @@ function result(
 ): DoshamResult {
   return { id, status, findings, cancellations, noCancellationTable: false, informational: false, ...extra };
 }
+
+/** A formed dosham with what reduces it: the reducing lines are added and it shows as partial. */
+function lighten(r: DoshamResult, reducers: Finding[]): DoshamResult {
+  if (!reducers.length || r.status === 'absent') return r;
+  return { ...r, status: 'partial', findings: [...r.findings, ...reducers] };
+}
+
+const guruOn = (v: ChartView, rasi: number) => v.aspects('Jupiter', rasi);
+const STRONG = ['exalted', 'moolatrikona', 'ownSign'];
+const isStrong = (v: ChartView, id: PlanetId) => STRONG.includes(dignityOf(id, v.p(id).longitude).dignity);
+const waxing = (v: ChartView) => norm360(v.p('Moon').longitude - v.p('Sun').longitude) < 180;
 
 // ---------- Sevvai ----------
 
@@ -209,6 +233,17 @@ function rahuKetu(v: ChartView): DoshamResult {
     return result('rahuKetu', 'absent', [{ key: 'dosham.rahuKetu.none' }], [], {
       noCancellationTable: noTable,
     });
+  for (const node of ['Rahu', 'Ketu'] as PlanetId[]) {
+    const rasi = v.p(node).rasi;
+    if (!rahuKetuRules.houses.includes(v.house(node))) continue;
+    if (guruOn(v, rasi)) findings.push({ key: 'dosham.lighter.guruOn', terms: { planet: planetTerm(node) } });
+    const lord = rasiLord(rasi);
+    if (isStrong(v, lord))
+      findings.push({
+        key: 'dosham.lighter.strongLord',
+        terms: { planet: planetTerm(node), lord: planetTerm(lord) },
+      });
+  }
   return result('rahuKetu', fromLagna ? 'present' : 'partial', findings, [], {
     noCancellationTable: noTable,
   });
@@ -268,9 +303,7 @@ function nakshatra(v: ChartView): DoshamResult {
     nums: { pada: moon.pada },
     terms: { star: `nakshatra.${moon.nakshatra}`, concern: `dosham.concern.${entry.concern}` },
   };
-  if (v.gender === nakshatraRules.appliesTo)
-    return result('nakshatra', 'present', [base], [], { noCancellationTable: true });
-  return result('nakshatra', 'partial', [base, { key: 'dosham.nakshatra.mainlyBride' }], [], {
+  return result('nakshatra', 'present', [base, { key: 'dosham.nakshatra.fair' }], [], {
     noCancellationTable: true,
   });
 }
@@ -363,7 +396,12 @@ function pitru(v: ChartView): DoshamResult {
       pitruRules.countAspects,
     ),
   );
-  return fromAfflictions('pitru', list, 'dosham.pitru.none');
+  const reducers: Finding[] = [];
+  if (pitruRules.targets.some((t) => guruOn(v, targets[t].rasi)))
+    reducers.push({ key: 'dosham.lighter.guru' });
+  if (isStrong(v, ninthLord))
+    reducers.push({ key: 'dosham.lighter.strongNinth', terms: { lord: planetTerm(ninthLord) } });
+  return lighten(fromAfflictions('pitru', list, 'dosham.pitru.none'), reducers);
 }
 
 // ---------- Grahana ----------
@@ -383,7 +421,13 @@ function grahana(v: ChartView): DoshamResult {
     }
   if (findings.length === 0)
     return result('grahana', 'absent', [{ key: 'dosham.grahana.none' }], [], { noCancellationTable: true });
-  return result('grahana', 'present', findings, [], { noCancellationTable: true });
+  const eclipsed = (grahanaRules.luminaries as PlanetId[]).filter((lum) =>
+    (grahanaRules.nodes as PlanetId[]).some((n) => v.p(n).rasi === v.p(lum).rasi),
+  );
+  return lighten(
+    result('grahana', 'present', findings),
+    eclipsed.some((lum) => guruOn(v, v.p(lum).rasi)) ? [{ key: 'dosham.lighter.guru' }] : [],
+  );
 }
 
 // ---------- Guru Chandala ----------
@@ -402,7 +446,10 @@ function guruChandala(v: ChartView): DoshamResult {
     return result('guruChandala', 'absent', [{ key: 'dosham.guruChandala.none' }], [], {
       noCancellationTable: true,
     });
-  return result('guruChandala', 'present', findings, [], { noCancellationTable: true });
+  return lighten(
+    result('guruChandala', 'present', findings),
+    isStrong(v, 'Jupiter') ? [{ key: 'dosham.lighter.strongGuru' }] : [],
+  );
 }
 
 // ---------- Brahmahathi ----------
@@ -436,44 +483,48 @@ function sani(v: ChartView): DoshamResult {
   return fromAfflictions('sani', list, 'dosham.sani.none');
 }
 
-// ---------- Kalathra (Phase 3) ----------
+// ---------- Kalathra ----------
 
 function kalathra(v: ChartView): DoshamResult {
-  const malefics = kalathraRules.malefics as PlanetId[];
   const seventh = nthRasiFrom(v.lagnaRasi, 7);
-  const seventhLord = rasiLord(seventh);
-  const karakas = [...(kalathraRules.karaka[v.gender] as PlanetId[])];
-  if (v.gender === 'female' && kalathraRules.marsForFemale) karakas.push('Mars');
-
-  const list = kalathraRules.targets.flatMap((t) => {
-    if (t === 'seventhHouse') {
-      // The 7th lord in or aspecting its own house protects it.
-      const by = kalathraRules.ownLordNotAffliction ? malefics.filter((m) => m !== seventhLord) : malefics;
-      return [
-        afflictions(v, { term: 'dosham.target.seventhHouse', rasi: seventh }, by, kalathraRules.countAspects),
-      ];
-    }
-    if (t === 'seventhLord') {
-      return [
-        afflictions(
-          v,
-          { term: 'dosham.target.seventhLord', rasi: v.p(seventhLord).rasi },
-          malefics.filter((m) => m !== seventhLord),
-          kalathraRules.countAspects,
-        ),
-      ];
-    }
-    // A planet does not afflict itself (e.g. Mars as karaka).
-    return karakas.map((k) =>
-      afflictions(
-        v,
-        { term: `dosham.target.karaka.${k}`, rasi: v.p(k).rasi },
-        malefics.filter((m) => m !== k),
-        kalathraRules.countAspects,
-      ),
+  const lord = rasiLord(seventh);
+  const venus = v.p('Venus');
+  const findings: Finding[] = [];
+  const malefics = (kalathraRules.malefics as PlanetId[]).filter(
+    (m) => !(kalathraRules.ownLordNotAffliction && m === lord),
+  );
+  for (const id of malefics)
+    if (v.p(id).rasi === seventh)
+      findings.push({ key: 'dosham.kalathra.inSeventh', terms: { planet: planetTerm(id) } });
+  const lordHouse = v.house(lord);
+  if (kalathraRules.weakHouses.includes(lordHouse))
+    findings.push({
+      key: 'dosham.kalathra.lordHouse',
+      nums: { house: lordHouse },
+      terms: { planet: planetTerm(lord) },
+    });
+  if (dignityOf(lord, v.p(lord).longitude).dignity === 'debilitated')
+    findings.push({ key: 'dosham.kalathra.lordNeecha', terms: { planet: planetTerm(lord) } });
+  const venusBad =
+    kalathraRules.weakHouses.includes(v.house('Venus')) ||
+    dignityOf('Venus', venus.longitude).dignity === 'debilitated' ||
+    isCombust(
+      'Venus',
+      venus.longitude,
+      v.p('Sun').longitude,
+      (venus as { retrograde?: boolean }).retrograde ?? false,
     );
-  });
-  return fromAfflictions('kalathra', list, 'dosham.kalathra.none');
+  if (venusBad) findings.push({ key: 'dosham.kalathra.venus' });
+  if (!findings.length) return result('kalathra', 'absent', [{ key: 'dosham.kalathra.none' }]);
+
+  const reducers: Finding[] = [];
+  if (guruOn(v, seventh)) reducers.push({ key: 'dosham.lighter.guruSeventh' });
+  const nav = navamsaRasi(v.p(lord).longitude);
+  const own = planetData.dignity as Record<string, { own: number[]; exaltation: { rasi: number } }>;
+  if (own[lord].own.includes(nav) || own[lord].exaltation.rasi === nav)
+    reducers.push({ key: 'dosham.lighter.navamsaLord', terms: { lord: planetTerm(lord) } });
+  if (isStrong(v, 'Venus') && !venusBad) reducers.push({ key: 'dosham.lighter.strongVenus' });
+  return lighten(result('kalathra', 'present', findings), reducers);
 }
 
 // ---------- Punarphoo (Phase 3) ----------
@@ -489,14 +540,9 @@ function punarphoo(v: ChartView): DoshamResult {
       nums: { degrees: round1(angularDistance(sat.longitude, moon.longitude)) },
       terms: { a: planetTerm('Saturn'), b: planetTerm('Moon'), rasi: rasiTerm(sat.rasi) },
     });
-  if (
-    on('mutualAspect') &&
-    sat.rasi !== moon.rasi &&
-    v.aspects('Saturn', moon.rasi) &&
-    v.aspects('Moon', sat.rasi)
-  )
+  if (on('saturnAspect') && sat.rasi !== moon.rasi && v.aspects('Saturn', moon.rasi))
     findings.push({
-      key: 'dosham.punarphoo.mutualAspect',
+      key: 'dosham.punarphoo.saturnAspect',
       terms: { satRasi: rasiTerm(sat.rasi), moonRasi: rasiTerm(moon.rasi) },
     });
   if (on('exchange') && rasiLord(moon.rasi) === 'Saturn' && rasiLord(sat.rasi) === 'Moon')
@@ -517,7 +563,94 @@ function punarphoo(v: ChartView): DoshamResult {
       [],
       { noCancellationTable: true },
     );
-  return result('punarphoo', 'present', findings, [], { noCancellationTable: true });
+  return lighten(
+    result('punarphoo', 'present', findings),
+    guruOn(v, moon.rasi) ? [{ key: 'dosham.lighter.guru' }] : [],
+  );
+}
+
+// ---------- Mangalya, Puthra, Vish, Kendrathipathya ----------
+
+function mangalya(v: ChartView): DoshamResult {
+  if (v.gender !== mangalyaRules.appliesTo)
+    return result('mangalya', 'absent', [{ key: 'dosham.mangalya.womanOnly' }]);
+  const rasi = nthRasiFrom(v.lagnaRasi, mangalyaRules.house);
+  const there = (mangalyaRules.malefics as PlanetId[]).filter((id) => v.p(id).rasi === rasi);
+  if (!there.length) return result('mangalya', 'absent', [{ key: 'dosham.mangalya.none' }]);
+  const findings: Finding[] = there.map((id) => ({
+    key: 'dosham.mangalya.hit',
+    terms: { planet: planetTerm(id) },
+  }));
+  const helpers = (mangalyaRules.benefics as PlanetId[]).filter(
+    (id) => (id !== 'Moon' || waxing(v)) && v.aspects(id, rasi),
+  );
+  const checks: CancellationCheck[] = [
+    { id: 'beneficAspect', applied: helpers.length > 0, finding: { key: 'dosham.cancel.beneficAspect8' } },
+  ];
+  findings.push({ key: 'dosham.mangalya.care' });
+  return result('mangalya', helpers.length ? 'cancelled' : 'present', findings, checks);
+}
+
+function puthra(v: ChartView): DoshamResult {
+  const rasi = nthRasiFrom(v.lagnaRasi, puthraRules.house);
+  const lord = v.lordOf(puthraRules.house);
+  const karaka = puthraRules.karaka as PlanetId;
+  const weak = (id: PlanetId) => planetMark(v, id, puthraRules.weakHouses) === 'bad';
+  const conditions: [boolean, Finding, Finding][] = [
+    [
+      (puthraRules.malefics as PlanetId[]).some((id) => id !== lord && v.p(id).rasi === rasi),
+      { key: 'dosham.puthra.malefic' },
+      { key: 'dosham.puthra.noMalefic' },
+    ],
+    [
+      weak(lord),
+      { key: 'dosham.puthra.lordWeak', terms: { planet: planetTerm(lord) } },
+      { key: 'dosham.puthra.lordFine', terms: { planet: planetTerm(lord) } },
+    ],
+    [weak(karaka), { key: 'dosham.puthra.guruWeak' }, { key: 'dosham.puthra.guruFine' }],
+  ];
+  const findings = conditions.map(([met, yes, no]) => (met ? yes : no));
+  if (!conditions.every(([met]) => met)) return result('puthra', 'absent', findings);
+  return result('puthra', 'present', [...findings, { key: 'dosham.puthra.care' }]);
+}
+
+function vish(v: ChartView): DoshamResult {
+  const sat = v.p('Saturn');
+  const moon = v.p('Moon');
+  if (sat.rasi !== moon.rasi) return result('vish', 'absent', [{ key: 'dosham.vish.none' }]);
+  const found = result('vish', 'present', [
+    {
+      key: 'dosham.together',
+      nums: { degrees: round1(angularDistance(sat.longitude, moon.longitude)) },
+      terms: { a: planetTerm('Saturn'), b: planetTerm('Moon'), rasi: rasiTerm(sat.rasi) },
+    },
+  ]);
+  return lighten(found, guruOn(v, moon.rasi) ? [{ key: 'dosham.lighter.guru' }] : []);
+}
+
+function kendradhipathya(v: ChartView): DoshamResult {
+  const { kendras, trikonas } = kendradhipathyaRules;
+  const hits = (kendradhipathyaRules.benefics as GrahaId[]).filter((id) => {
+    if (id === 'Moon' && !waxing(v)) return false;
+    const owned = housesRuled(v.lagnaRasi, id);
+    return owned.length > 0 && owned.every((h) => kendras.includes(h));
+  });
+  if (!hits.length) return result('kendradhipathya', 'absent', [{ key: 'dosham.kendradhipathya.none' }]);
+  const findings: Finding[] = hits.map((id) => ({
+    key: 'dosham.kendradhipathya.hit',
+    terms: { planet: planetTerm(id) },
+    raw: { houses: housesRuled(v.lagnaRasi, id).join(', ') },
+  }));
+  const eased = hits.every(
+    (id) =>
+      dignityOf(id, v.p(id).longitude).dignity === 'ownSign' ||
+      dignityOf(id, v.p(id).longitude).dignity === 'moolatrikona' ||
+      trikonas.includes(v.house(id)),
+  );
+  return lighten(
+    result('kendradhipathya', 'present', findings),
+    eased ? [{ key: 'dosham.lighter.ownOrTrikona' }] : [],
+  );
 }
 
 // ---------- All ----------
@@ -535,6 +668,10 @@ export const DOSHAM_IDS: DoshamId[] = [
   'sani',
   'kalathra',
   'punarphoo',
+  'mangalya',
+  'puthra',
+  'vish',
+  'kendradhipathya',
 ];
 
 export function computeDoshams(chart: DoshamChart): DoshamResult[] {
@@ -552,5 +689,9 @@ export function computeDoshams(chart: DoshamChart): DoshamResult[] {
     sani,
     kalathra,
     punarphoo,
+    mangalya,
+    puthra,
+    vish,
+    kendradhipathya,
   ].map((f) => f(v, chart));
 }

@@ -1,0 +1,10 @@
+{
+  "_about": "Mangalya dosham, a woman's chart only: the Sun, Mars, Saturn, Rahu or Ketu in the 8th. Removed by a benefic aspect on the 8th. Never to be worded as a woman harming her husband.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
+  "appliesTo": "female",
+  "house": 8,
+  "malefics": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
+  "benefics": ["Jupiter", "Venus", "Mercury", "Moon"],
+  "_moon": "The Moon counts as a benefic only when waxing."
+}

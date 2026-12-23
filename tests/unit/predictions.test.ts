@@ -116,8 +116,8 @@ describe('predictions on the Chennai chart (Meenam lagna, Moon in Kanni / Chithi
     const chart = await chennai();
     const eph = await getEphemeris();
     const m = computeMarriageTiming(chart, eph, computeDoshams(chart));
-    expect(m.delays).toEqual(expect.arrayContaining(['kalathra', 'saturn7']));
-    expect(m.delays).not.toContain('punarphoo');
+    // Saturn in Dhanusu aspects the Moon in Kanni, which the guidebook counts as punarphoo.
+    expect(m.delays).toEqual(expect.arrayContaining(['kalathra', 'punarphoo', 'saturn7']));
     expect(m.windows.length).toBeGreaterThan(0);
     expect(m.windows.length).toBeLessThanOrEqual(3);
     for (const w of m.windows) {

@@ -321,7 +321,22 @@
     "yogam.vr.sarala",
     "yogam.vr.vimala",
     "dosham.kalathra",
-    "dosham.punarphoo"
+    "dosham.punarphoo",
+    "dosham.mangalya",
+    "dosham.puthra",
+    "dosham.vish",
+    "dosham.kendradhipathya",
+    "yogam.dharmaKarmathipathi",
+    "yogam.guruMangala",
+    "yogam.parivarthana",
+    "yogam.adhi",
+    "yogam.moonSides",
+    "yogam.ms.sunapha",
+    "yogam.ms.anapha",
+    "yogam.ms.durudhura",
+    "yogam.sakatai",
+    "yogam.saraswathi",
+    "yogam.lakshmi"
   ],
   "terms": {
     "planet.Sun": {
@@ -1720,9 +1735,9 @@
       "tanglish": "Kaala Sarppa dhosham"
     },
     "dosham.nakshatra": {
-      "en": "Moolam / Ayilyam / Kettai star dosham",
-      "ta": "மூலம் / ஆயில்யம் / கேட்டை நட்சத்திர தோஷம்",
-      "tanglish": "Moolam / Aayilyam / Kettai natchaththira dhosham"
+      "en": "Birth star dosham",
+      "ta": "நட்சத்திர தோஷம்",
+      "tanglish": "Natchaththira dhosham"
     },
     "dosham.gandanta": {
       "en": "Gandanta (Gandamoola)",
@@ -1928,6 +1943,81 @@
       "en": "Punarphoo dosham",
       "ta": "புனர்பூ தோஷம்",
       "tanglish": "Punarpoo dhosham"
+    },
+    "dosham.mangalya": {
+      "en": "Mangalya dosham",
+      "ta": "மாங்கல்ய தோஷம்",
+      "tanglish": "Maangalya dhosham"
+    },
+    "dosham.puthra": {
+      "en": "Puthra dosham",
+      "ta": "புத்திர தோஷம்",
+      "tanglish": "Puththira dhosham"
+    },
+    "dosham.vish": {
+      "en": "Vish yogam",
+      "ta": "விஷ யோகம்",
+      "tanglish": "Visha yogam"
+    },
+    "dosham.kendradhipathya": {
+      "en": "Kendrathipathya dosham",
+      "ta": "கேந்திராதிபத்திய தோஷம்",
+      "tanglish": "Kendhiraadhibaththiya dhosham"
+    },
+    "yogam.dharmaKarmathipathi": {
+      "en": "Dharma Karmathipathi yogam",
+      "ta": "தர்ம கர்மாதிபதி யோகம்",
+      "tanglish": "Dharma Karmaadhibadhi yogam"
+    },
+    "yogam.guruMangala": {
+      "en": "Guru Mangala yogam",
+      "ta": "குரு மங்கள யோகம்",
+      "tanglish": "Guru Mangala yogam"
+    },
+    "yogam.parivarthana": {
+      "en": "Parivarthanai yogam",
+      "ta": "பரிவர்த்தனை யோகம்",
+      "tanglish": "Parivarththanai yogam"
+    },
+    "yogam.adhi": {
+      "en": "Adhi yogam",
+      "ta": "அதி யோகம்",
+      "tanglish": "Adhi yogam"
+    },
+    "yogam.moonSides": {
+      "en": "Sunapha / Anapha / Durudhura",
+      "ta": "சுனபா / அனபா / துருதுரா",
+      "tanglish": "Sunabaa / Anabaa / Thurudhuraa"
+    },
+    "yogam.ms.sunapha": {
+      "en": "Sunapha",
+      "ta": "சுனபா யோகம்",
+      "tanglish": "Sunabaa yogam"
+    },
+    "yogam.ms.anapha": {
+      "en": "Anapha",
+      "ta": "அனபா யோகம்",
+      "tanglish": "Anabaa yogam"
+    },
+    "yogam.ms.durudhura": {
+      "en": "Durudhura",
+      "ta": "துருதுரா யோகம்",
+      "tanglish": "Thurudhuraa yogam"
+    },
+    "yogam.sakatai": {
+      "en": "Sakadai yogam",
+      "ta": "சகடை யோகம்",
+      "tanglish": "Sagadai yogam"
+    },
+    "yogam.saraswathi": {
+      "en": "Saraswathi yogam",
+      "ta": "சரஸ்வதி யோகம்",
+      "tanglish": "Saraswadhi yogam"
+    },
+    "yogam.lakshmi": {
+      "en": "Lakshmi yogam",
+      "ta": "லட்சுமி யோகம்",
+      "tanglish": "Latchumi yogam"
     }
   }
 }

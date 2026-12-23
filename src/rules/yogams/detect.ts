@@ -1,5 +1,5 @@
 /**
- * detect.ts – the Phase 2 yogams (build spec §7.4).
+ * detect.ts – the yogams of the build spec (§7.4) and the owner's guidebook (Part 4).
  *
  * Each yogam returns a status (present | cancelled | absent), one instance per way it is formed
  * (Raja and Dhana yogams can form several times), a strength per instance from the dignity and
@@ -11,15 +11,23 @@ import { countFrom, nthRasiFrom } from '../../engine/math';
 import { rasiLord } from '../../engine/nakshatra';
 import type { Dignity, PlanetId } from '../../engine/types';
 import { ChartView, planetTerm, rasiTerm, type BasePlanet, type Finding, type RuleChart } from '../chartView';
+import adhiRules from './adhi.json';
 import budhaAdityaRules from './budhaAditya.json';
 import chandraMangalaRules from './chandraMangala.json';
 import dhanaRules from './dhana.json';
+import dharmaRules from './dharmaKarmathipathi.json';
 import gajakesariRules from './gajakesari.json';
+import guruMangalaRules from './guruMangala.json';
 import kemadrumaRules from './kemadruma.json';
+import lakshmiRules from './lakshmi.json';
+import moonSidesRules from './moonSides.json';
 import neechaBhangaRules from './neechaBhanga.json';
 import { neechaChecks } from './neecha';
 import panchaRules from './panchaMahapurusha.json';
+import parivarthanaRules from './parivarthana.json';
 import rajaRules from './raja.json';
+import sakataiRules from './sakatai.json';
+import saraswathiRules from './saraswathi.json';
 import viparitaRules from './viparita.json';
 
 export type YogamId =
@@ -31,7 +39,15 @@ export type YogamId =
   | 'dhana'
   | 'neechaBhanga'
   | 'viparita'
-  | 'kemadruma';
+  | 'kemadruma'
+  | 'dharmaKarmathipathi'
+  | 'guruMangala'
+  | 'parivarthana'
+  | 'adhi'
+  | 'moonSides'
+  | 'sakatai'
+  | 'saraswathi'
+  | 'lakshmi';
 export type YogamStatus = 'present' | 'cancelled' | 'absent';
 export type Strength = 'strong' | 'medium' | 'weak';
 
@@ -64,7 +80,7 @@ export interface YogamResult {
   /** Findings when there is no instance (why it is absent or cancelled). */
   findings: Finding[];
   checks: YogamCheck[];
-  /** Kemadruma is an unfavourable yogam. */
+  /** Kemadruma and Sakatai are unfavourable yogams. */
   unfavourable: boolean;
   effectKey: string;
 }
@@ -290,10 +306,20 @@ function neechaBhanga(v: View): YogamResult {
 
 function viparita(v: View): YogamResult {
   const instances: YogamInstance[] = [];
+  const noneFindings: Finding[] = [];
+  const goodLords = viparitaRules.goodHouses.map((h) => v.lordOf(h));
   for (const h of viparitaRules.dusthanas) {
     const lord = v.lordOf(h);
     const house = v.house(lord);
     if (viparitaRules.dusthanas.includes(house)) {
+      const linked = goodLords.find((g) => g !== lord && linkBetween(v, lord, g, viparitaRules.links));
+      if (linked) {
+        noneFindings.push({
+          key: 'yogam.viparita.linked',
+          terms: { planet: planetTerm(lord), good: planetTerm(linked) },
+        });
+        continue;
+      }
       const name = (viparitaRules.names as Record<string, string>)[String(h)];
       instances.push(
         instance(
@@ -305,18 +331,20 @@ function viparita(v: View): YogamResult {
       );
     }
   }
-  return out('viparita', viparitaRules.effectKey, instances, [{ key: 'yogam.viparita.none' }]);
+  if (!instances.length && !noneFindings.length) noneFindings.push({ key: 'yogam.viparita.none' });
+  // A lord left out for its link is explained even when another lord forms the yogam.
+  return { ...out('viparita', viparitaRules.effectKey, instances, []), findings: noneFindings };
 }
 
 function kemadruma(v: View): YogamResult {
   const counted = kemadrumaRules.countedPlanets as PlanetId[];
   const moonRasi = v.p('Moon').rasi;
   const sides = [nthRasiFrom(moonRasi, 2), nthRasiFrom(moonRasi, 12)];
-  const supporting = counted.filter((id) => sides.includes(v.p(id).rasi));
+  const supporting = counted.filter((id) => sides.includes(v.p(id).rasi) || v.p(id).rasi === moonRasi);
   const base = { unfavourable: true };
   if (supporting.length) {
     const findings: Finding[] = supporting.map((id) => ({
-      key: 'yogam.kemadruma.supported',
+      key: v.p(id).rasi === moonRasi ? 'yogam.kemadruma.joined' : 'yogam.kemadruma.supported',
       terms: { planet: planetTerm(id) },
     }));
     return out('kemadruma', kemadrumaRules.effectKey, [], findings, base);
@@ -347,6 +375,135 @@ function kemadruma(v: View): YogamResult {
   };
 }
 
+// ---------- yogams added from the owner's guidebook ----------
+
+const isStrong = (v: View, id: PlanetId, dignities: string[]) =>
+  dignities.includes(v.p(id).dignity) && !v.p(id).combust;
+
+function dharmaKarmathipathi(v: View): YogamResult {
+  const [ninth, tenth] = dharmaRules.houses.map((h) => v.lordOf(h));
+  if (ninth === tenth)
+    return out(
+      'dharmaKarmathipathi',
+      dharmaRules.effectKey,
+      [],
+      [{ key: 'yogam.dharmaKarmathipathi.onePlanet', terms: { planet: planetTerm(ninth) } }],
+    );
+  const instances = lordLinks(v, [ninth], [tenth], dharmaRules.links, 'yogam.dharmaKarmathipathi.link');
+  return out('dharmaKarmathipathi', dharmaRules.effectKey, instances, [
+    {
+      key: 'yogam.dharmaKarmathipathi.none',
+      terms: { a: planetTerm(ninth), b: planetTerm(tenth) },
+    },
+  ]);
+}
+
+function parivarthana(v: View): YogamResult {
+  const seven: PlanetId[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
+  const instances: YogamInstance[] = [];
+  seven.forEach((a, i) => {
+    for (const b of seven.slice(i + 1)) {
+      if (!linkBetween(v, a, b, ['exchange'])) continue;
+      const houses = [v.house(a), v.house(b)];
+      const mixed = houses.some((h) => parivarthanaRules.mixedHouses.includes(h));
+      const findings: Finding[] = [
+        {
+          key: 'yogam.parivarthana.hit',
+          nums: { aHouse: houses[0], bHouse: houses[1] },
+          terms: { a: planetTerm(a), b: planetTerm(b) },
+        },
+      ];
+      if (mixed) findings.push({ key: 'yogam.parivarthana.mixed' });
+      const inst = instance(v, [a, b], findings);
+      if (mixed) inst.strength = 'weak';
+      instances.push(inst);
+    }
+  });
+  return out('parivarthana', parivarthanaRules.effectKey, instances, [{ key: 'yogam.parivarthana.none' }]);
+}
+
+function adhi(v: View): YogamResult {
+  const moon = v.p('Moon').rasi;
+  const benefics = adhiRules.benefics as PlanetId[];
+  const inPlace = benefics.filter((id) => adhiRules.houses.includes(countFrom(moon, v.p(id).rasi)));
+  if (inPlace.length < benefics.length)
+    return out('adhi', adhiRules.effectKey, [], [{ key: 'yogam.adhi.none', nums: { n: inPlace.length } }]);
+  return out('adhi', adhiRules.effectKey, [instance(v, benefics, [{ key: 'yogam.adhi.hit' }])], []);
+}
+
+function moonSides(v: View): YogamResult {
+  const moon = v.p('Moon').rasi;
+  const counted = moonSidesRules.countedPlanets as PlanetId[];
+  const at = (n: number) => counted.filter((id) => v.p(id).rasi === nthRasiFrom(moon, n));
+  const second = at(2);
+  const twelfth = at(12);
+  if (!second.length && !twelfth.length)
+    return out('moonSides', moonSidesRules.effectKey, [], [{ key: 'yogam.kemadruma.empty' }]);
+  const name = second.length && twelfth.length ? 'durudhura' : second.length ? 'sunapha' : 'anapha';
+  const findings: Finding[] = [
+    ...second.map((id) => ({ key: 'yogam.moonSides.second', terms: { planet: planetTerm(id) } })),
+    ...twelfth.map((id) => ({ key: 'yogam.moonSides.twelfth', terms: { planet: planetTerm(id) } })),
+  ];
+  return out(
+    'moonSides',
+    moonSidesRules.effectKey,
+    [instance(v, [...second, ...twelfth], findings, `yogam.ms.${name}`)],
+    [],
+  );
+}
+
+function sakatai(v: View): YogamResult {
+  const house = countFrom(v.p('Jupiter').rasi, v.p('Moon').rasi);
+  const base = { unfavourable: true };
+  const f: Finding = { key: 'yogam.sakatai.moon', nums: { house } };
+  if (!sakataiRules.fromJupiter.includes(house)) return out('sakatai', sakataiRules.effectKey, [], [f], base);
+  const fromLagna = v.house('Moon');
+  if (sakataiRules.cancelledInHouses.includes(fromLagna))
+    return {
+      ...out(
+        'sakatai',
+        sakataiRules.effectKey,
+        [],
+        [f, { key: 'yogam.sakatai.cancelled', nums: { house: fromLagna } }],
+        base,
+      ),
+      status: 'cancelled',
+    };
+  return out('sakatai', sakataiRules.effectKey, [instance(v, ['Moon', 'Jupiter'], [f])], [], base);
+}
+
+function saraswathi(v: View): YogamResult {
+  const planets = saraswathiRules.planets as PlanetId[];
+  const placed = planets.every((id) => saraswathiRules.houses.includes(v.house(id)));
+  const jupiter = isStrong(v, 'Jupiter', saraswathiRules.strongDignities);
+  if (!placed || !jupiter)
+    return out(
+      'saraswathi',
+      saraswathiRules.effectKey,
+      [],
+      [{ key: placed ? 'yogam.saraswathi.jupiterWeak' : 'yogam.saraswathi.notPlaced' }],
+    );
+  return out(
+    'saraswathi',
+    saraswathiRules.effectKey,
+    [instance(v, planets, [{ key: 'yogam.saraswathi.hit' }])],
+    [],
+  );
+}
+
+function lakshmi(v: View): YogamResult {
+  const ninth = v.lordOf(9);
+  const first = v.lordOf(1);
+  const terms = { ninth: planetTerm(ninth), first: planetTerm(first) };
+  const hit =
+    lakshmiRules.ninthLordDignities.includes(v.p(ninth).dignity) &&
+    !v.p(ninth).combust &&
+    lakshmiRules.houses.includes(v.house(ninth)) &&
+    isStrong(v, first, lakshmiRules.strongDignities);
+  const f: Finding = { key: hit ? 'yogam.lakshmi.hit' : 'yogam.lakshmi.none', terms };
+  return out('lakshmi', lakshmiRules.effectKey, hit ? [instance(v, [ninth, first], [f])] : [], [f]);
+}
+
 // ---------- all ----------
 
 export const YOGAM_IDS: YogamId[] = [
@@ -359,6 +516,14 @@ export const YOGAM_IDS: YogamId[] = [
   'neechaBhanga',
   'viparita',
   'kemadruma',
+  'dharmaKarmathipathi',
+  'guruMangala',
+  'parivarthana',
+  'adhi',
+  'moonSides',
+  'sakatai',
+  'saraswathi',
+  'lakshmi',
 ];
 
 export function computeYogams(chart: YogamChart): YogamResult[] {
@@ -380,5 +545,13 @@ export function computeYogams(chart: YogamChart): YogamResult[] {
     neechaBhanga(v),
     viparita(v),
     kemadruma(v),
+    dharmaKarmathipathi(v),
+    together(v, 'guruMangala', guruMangalaRules.effectKey, 'Jupiter', 'Mars', true),
+    parivarthana(v),
+    adhi(v),
+    moonSides(v),
+    sakatai(v),
+    saraswathi(v),
+    lakshmi(v),
   ];
 }

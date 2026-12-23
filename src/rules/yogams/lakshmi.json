@@ -1,0 +1,9 @@
+{
+  "_about": "The 9th lord own or exalted in a kendra or trikona, and the lagna lord strong (own, exalted, moolatrikona or a friend's sign, and not combust).",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
+  "houses": [1, 4, 5, 7, 9, 10],
+  "ninthLordDignities": ["exalted", "moolatrikona", "ownSign"],
+  "strongDignities": ["exalted", "moolatrikona", "ownSign", "friend"],
+  "effectKey": "yogam.lakshmi.effect"
+}

@@ -10,10 +10,11 @@ import { AV_PLANETS, computeAshtakavarga } from '../../engine/strength/ashtakava
 import type { Chart } from '../../engine/types';
 import { formatDegree } from '../format';
 import { useI18n } from '../i18nContext';
+import { JudgementView } from './JudgementView';
 
 const RASIS = Array.from({ length: 12 }, (_, i) => i);
 
-export function StrengthView({ chart, eph }: { chart: Chart; eph: Ephemeris }) {
+export function StrengthView({ chart, eph, print }: { chart: Chart; eph: Ephemeris; print?: boolean }) {
   const { t } = useI18n();
   const av = useMemo(() => {
     const rasiOf = (id: string) => chart.planets.find((p) => p.id === id)!.rasi;
@@ -34,6 +35,8 @@ export function StrengthView({ chart, eph }: { chart: Chart; eph: Ephemeris }) {
 
   return (
     <div className="strength">
+      <JudgementView chart={chart} print={print} />
+
       <h3>{t('strength.av.title')}</h3>
       <p className="note">{t('strength.av.note')}</p>
       <div className="table-scroll">

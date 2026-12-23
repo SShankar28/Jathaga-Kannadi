@@ -112,14 +112,15 @@ describe('other doshams', () => {
         }),
         'kalaSarpa',
       ).status,
-    ).toBe('partial');
+    ).toBe('absent'); // one planet outside: not complete
   });
-  it('Moolam Moon: present for a bride, partial with note for a groom', () => {
-    expect(get(chart(5, { Moon: 242 }, 'female'), 'nakshatra').status).toBe('present');
-    const m = get(chart(5, { Moon: 242 }, 'male'), 'nakshatra');
-    expect(m.status).toBe('partial');
-    expect(m.findings[1].key).toBe('dosham.nakshatra.mainlyBride');
-    expect(get(chart(5, { Moon: 75 }), 'nakshatra').status).toBe('absent');
+  it('birth stars: only the padas the guidebook names, the same for men and women', () => {
+    // Moolam starts at 240°; pada 1 is 240–243.33.
+    for (const g of ['female', 'male'] as const)
+      expect(get(chart(5, { Moon: 242 }, g), 'nakshatra').status).toBe('present');
+    expect(get(chart(5, { Moon: 245 }), 'nakshatra').status).toBe('absent'); // Moolam pada 2
+    expect(get(chart(5, { Moon: 211 }), 'nakshatra').status).toBe('present'); // Visakam pada 4
+    expect(get(chart(5, { Moon: 214 }), 'nakshatra').status).toBe('absent'); // Anusham
   });
   it('Gandanta: Moon 1° after the Meenam–Mesham junction → present, 60′', () => {
     const g = get(chart(45, { Moon: 1 }), 'gandanta');
@@ -132,9 +133,11 @@ describe('other doshams', () => {
     expect(g.status).toBe('present');
     expect(g.findings[0].nums!.degrees).toBe(5);
   });
-  it('Guru Chandala: Jupiter with Rahu → present; with Ketu only → absent by default', () => {
+  it('Guru Chandala: Jupiter with Rahu or Ketu; lighter when Jupiter is own or exalted', () => {
     expect(get(chart(5, { Jupiter: 200, Rahu: 205 }), 'guruChandala').status).toBe('present');
-    expect(get(chart(5, { Jupiter: 30, Rahu: 210 }), 'guruChandala').status).toBe('absent');
+    expect(get(chart(5, { Jupiter: 30, Rahu: 210 }), 'guruChandala').status).toBe('present');
+    expect(get(chart(5, { Jupiter: 100, Rahu: 105 }), 'guruChandala').status).toBe('partial');
+    expect(get(chart(5, { Jupiter: 30, Rahu: 100 }), 'guruChandala').status).toBe('absent');
   });
   it('Brahmahathi: Jupiter with Saturn → present', () => {
     expect(get(chart(5, { Jupiter: 300, Saturn: 310 }), 'brahmahathi').status).toBe('present');
@@ -144,10 +147,15 @@ describe('other doshams', () => {
     // Saturn in Kumbam (11th from Mesham lagna) aspects Mesham (3rd from Kumbam) → partial.
     expect(get(chart(5, { Saturn: 310, Moon: 130 }), 'sani').status).toBe('partial');
   });
-  it('Pitru: Saturn joining the Sun → present', () => {
-    expect(get(chart(5, { Sun: 100, Saturn: 110, Rahu: 200 }), 'pitru').status).toBe('present');
+  it('Pitru: Saturn joining the Sun; lighter with Guru’s aspect or a strong 9th lord', () => {
+    // Mesham lagna, 9th Dhanusu. Jupiter in Rishabam aspects neither the Sun (Kadagam) nor the 9th.
+    const pos = { Sun: 100, Saturn: 110, Rahu: 200, Jupiter: 45 };
+    expect(get(chart(5, pos), 'pitru').status).toBe('present');
+    // Jupiter in Dhanusu: strong 9th lord.
+    expect(get(chart(5, { ...pos, Jupiter: 250 }), 'pitru').status).toBe('partial');
+    expect(get(chart(5, { Sun: 15, Saturn: 50, Rahu: 100 }), 'pitru').status).toBe('absent');
   });
-  it('runs on a real computed chart and returns all twelve', async () => {
+  it('runs on a real computed chart and returns all sixteen', async () => {
     const eph = await getEphemeris();
     const c = computeChart(
       {
@@ -159,7 +167,7 @@ describe('other doshams', () => {
       eph,
     );
     const all = computeDoshams(c);
-    expect(all.map((d) => d.id)).toHaveLength(12);
+    expect(all.map((d) => d.id)).toHaveLength(16);
     // Mars exalted in Magaram, 11th from Meenam lagna, 5th from Kanni Moon, with Venus: no Sevvai.
     expect(all.find((d) => d.id === 'sevvai')!.status).toBe('absent');
   });
@@ -172,42 +180,48 @@ describe('other doshams', () => {
  */
 const CLEAN = { Sun: 75, Moon: 165, Mars: 135, Mercury: 20, Jupiter: 50, Venus: 45, Saturn: 80, Rahu: 105 };
 
-describe('Kalathra dosham (Phase 3)', () => {
-  it('clean chart → absent for both genders', () => {
+describe('Kalathra dosham', () => {
+  it('clean chart → absent', () => {
     expect(get(chart(5, CLEAN, 'male'), 'kalathra').status).toBe('absent');
     expect(get(chart(5, CLEAN, 'female'), 'kalathra').status).toBe('absent');
   });
 
-  it('Saturn in the 7th house → present', () => {
-    const d = get(chart(5, { ...CLEAN, Saturn: 190 }, 'male'), 'kalathra');
+  it('a malefic in the 7th → present, and lighter under Guru’s aspect', () => {
+    // Venus in Mithunam: not dignified, so it does not soften the result.
+    const pos = { ...CLEAN, Venus: 75, Saturn: 190 };
+    const d = get(chart(5, pos), 'kalathra');
     expect(d.status).toBe('present');
     expect(d.findings[0]).toMatchObject({
-      key: 'dosham.affliction.joined',
-      terms: { target: 'dosham.target.seventhHouse', planet: 'planet.Saturn' },
+      key: 'dosham.kalathra.inSeventh',
+      terms: { planet: 'planet.Saturn' },
     });
+    // Jupiter in Mithunam aspects Thulam.
+    const eased = get(chart(5, { ...pos, Jupiter: 70 }), 'kalathra');
+    expect(eased.status).toBe('partial');
+    expect(eased.findings.map((f) => f.key)).toContain('dosham.lighter.guruSeventh');
   });
 
-  it('Mars only aspecting the 7th (from Mesham, its 7th aspect) → partial', () => {
-    const d = get(chart(5, { ...CLEAN, Mars: 10 }, 'male'), 'kalathra');
-    expect(d.status).toBe('partial');
-    expect(d.findings.map((f) => f.key)).toEqual(['dosham.affliction.aspect']);
+  it('a malefic only aspecting the 7th does not form it', () => {
+    expect(get(chart(5, { ...CLEAN, Mars: 10 }), 'kalathra').status).toBe('absent');
   });
 
-  it('the karaka follows gender: Saturn with Jupiter counts only for a female chart', () => {
-    // Saturn and Jupiter in Magaram; Saturn's 10th aspect also falls on Thulam (the 7th).
-    const pos = { ...CLEAN, Saturn: 285, Jupiter: 290 };
-    expect(get(chart(5, pos, 'male'), 'kalathra').status).toBe('partial');
-    const f = get(chart(5, pos, 'female'), 'kalathra');
-    expect(f.status).toBe('present');
-    expect(f.findings.some((x) => x.terms?.target === 'dosham.target.karaka.Jupiter')).toBe(true);
+  it('the 7th lord in the 6th, 8th or 12th, or neecham, or a badly placed Venus', () => {
+    const keys = (venus: number) =>
+      get(chart(5, { ...CLEAN, Venus: venus }), 'kalathra').findings.map((f) => f.key);
+    // Venus is the 7th lord for Mesham. Kanni is the 6th and its neecha rasi.
+    expect(keys(160)).toEqual(
+      expect.arrayContaining([
+        'dosham.kalathra.lordHouse',
+        'dosham.kalathra.lordNeecha',
+        'dosham.kalathra.venus',
+      ]),
+    );
   });
 
   it('the 7th lord does not afflict its own house (Kadagam lagna, Saturn in Magaram)', () => {
-    const d = get(chart(95, { Saturn: 280 }, 'male'), 'kalathra');
+    const d = get(chart(95, { Saturn: 280 }), 'kalathra');
     expect(
-      d.findings.some(
-        (x) => x.terms?.target === 'dosham.target.seventhHouse' && x.terms?.planet === 'planet.Saturn',
-      ),
+      d.findings.some((x) => x.key === 'dosham.kalathra.inSeventh' && x.terms?.planet === 'planet.Saturn'),
     ).toBe(false);
   });
 });
@@ -223,15 +237,52 @@ describe('Punarphoo dosham (Phase 3)', () => {
     expect(d.findings[0]).toMatchObject({ key: 'dosham.together', nums: { degrees: 5 } });
   });
 
-  it('7th from each other (mutual aspect) → present; Saturn’s one-way 3rd aspect → absent', () => {
-    expect(get(chart(5, { ...CLEAN, Moon: 245 }), 'punarphoo').findings[0].key).toBe(
-      'dosham.punarphoo.mutualAspect',
+  it('Saturn aspecting the Moon forms it; a sign Saturn does not aspect does not', () => {
+    // Saturn in Mithunam: aspects Simmam (3rd), Dhanusu (7th) and Meenam (10th).
+    expect(get(chart(5, { ...CLEAN, Moon: 125 }), 'punarphoo').findings[0].key).toBe(
+      'dosham.punarphoo.saturnAspect',
     );
-    expect(get(chart(5, { ...CLEAN, Moon: 125 }), 'punarphoo').status).toBe('absent');
+    expect(get(chart(5, { ...CLEAN, Moon: 165 }), 'punarphoo').status).toBe('absent');
   });
 
   it('exchange: Saturn in Kadagam, Moon in Kumbam → present', () => {
     const d = get(chart(5, { ...CLEAN, Saturn: 100, Moon: 310 }), 'punarphoo');
     expect(d.findings.map((f) => f.key)).toEqual(['dosham.punarphoo.exchange']);
+  });
+});
+
+describe("doshams added from the owner's guidebook", () => {
+  it('Mangalya: a woman’s chart with a malefic in the 8th; a benefic aspect removes it', () => {
+    // Mesham lagna, 8th Viruchigam. Jupiter in Mithunam, Venus in Simmam, Mercury in Mesham (8th from
+    // there is Viruchigam but Mercury only aspects the 7th).
+    const pos = { Saturn: 220, Jupiter: 70, Venus: 130, Mercury: 20, Moon: 100 };
+    expect(get(chart(5, pos), 'mangalya').status).toBe('present');
+    expect(get(chart(5, pos, 'male'), 'mangalya').status).toBe('absent');
+    // Venus in Rishabam aspects Viruchigam.
+    expect(get(chart(5, { ...pos, Venus: 45 }), 'mangalya').status).toBe('cancelled');
+    expect(get(chart(5, { ...pos, Saturn: 105 }), 'mangalya').status).toBe('absent');
+  });
+
+  it('Puthra needs all three: a malefic in the 5th, a weak 5th lord and a weak Guru', () => {
+    // Mesham lagna: 5th lord Sun in Thulam (neecham), Jupiter in Kanni (6th), Saturn in Simmam.
+    const pos = { Sun: 185, Jupiter: 165, Saturn: 130, Venus: 300, Mars: 45, Moon: 75 };
+    expect(get(chart(5, pos), 'puthra').status).toBe('present');
+    expect(get(chart(5, { ...pos, Jupiter: 95 }), 'puthra').status).toBe('absent');
+    expect(get(chart(5, { ...pos, Saturn: 105 }), 'puthra').status).toBe('absent');
+  });
+
+  it('Vish yogam: Saturn with the Moon', () => {
+    expect(get(chart(5, { Moon: 100, Saturn: 110, Jupiter: 45 }), 'vish').status).toBe('present');
+    expect(get(chart(5, { Moon: 100, Saturn: 110, Jupiter: 340 }), 'vish').status).toBe('partial');
+    expect(get(chart(5, { Moon: 75, Saturn: 110 }), 'vish').status).toBe('absent');
+  });
+
+  it('Kendrathipathya: a benefic ruling only kendras (Mithunam lagna, Guru rules the 7th and 10th)', () => {
+    const hit = (pos: Partial<Record<PlanetId, number>>) => get(chart(65, pos), 'kendradhipathya');
+    // Waning Moon, so only Guru counts. Jupiter in Simmam (3rd) → present; in Meenam (own) → lighter.
+    expect(hit({ Jupiter: 130, Moon: 300 }).status).toBe('present');
+    expect(hit({ Jupiter: 345, Moon: 300 }).status).toBe('partial');
+    // Mesham lagna: Guru rules the 9th and 12th, Venus the 2nd and 7th, Mercury the 3rd and 6th.
+    expect(get(chart(5, { Moon: 300 }), 'kendradhipathya').status).toBe('absent');
   });
 });

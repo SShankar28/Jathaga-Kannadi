@@ -1,0 +1,9 @@
+{
+  "_about": "Jupiter, Venus and Mercury each in a kendra, trikona or the 2nd, with Jupiter strong. \"Strong\" is own, exalted, moolatrikona or a friend's sign, and not combust (our reading).",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook (Dec 2026), Part 4, important yogams – reviewer to confirm.",
+  "planets": ["Jupiter", "Venus", "Mercury"],
+  "houses": [1, 2, 4, 5, 7, 9, 10],
+  "strongDignities": ["exalted", "moolatrikona", "ownSign", "friend"],
+  "effectKey": "yogam.saraswathi.effect"
+}

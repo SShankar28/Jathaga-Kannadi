@@ -1,0 +1,14 @@
+{
+  "_about": "Judging a planet step by step: dignity, house, state, company and aspects, star lord, dispositor, navamsam, ashtakavarga bindus. Each step is marked good, neutral or bad.",
+  "reviewStatus": "pending",
+  "source": "Owner's guidebook, Part 4 (strength steps) and Part 2 (compound friendship, vakram, asthangam, yuddham). How the steps add up to one word is our reading; astrologer to confirm.",
+  "temporaryFriendPlaces": [2, 3, 4, 10, 11, 12],
+  "goodHouses": [1, 4, 5, 7, 9, 10],
+  "weakHouses": [6, 8, 12],
+  "maleficsDoWellIn": [6],
+  "yuddhamPlanets": ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"],
+  "yuddhamDegrees": 1,
+  "bindus": { "good": 5, "bad": 3 },
+  "margin": 2,
+  "_margin": "Strong when good steps outnumber bad by this many, weak the other way round, else mixed. A combust planet, or a neecham planet with nothing cancelling it, is never strong."
+}

@@ -1,10 +1,19 @@
 {
-  "_about": "Punarphoo dosham: Saturn and the Moon joined, in mutual aspect, or in each other's signs (exchange). Linked to marriage delay.",
+  "_about": "Punarphoo dosham: Saturn joined with the Moon, aspecting it, or exchanging signs with it. Linked to marriage delay. Lighter under Jupiter's aspect.",
   "reviewStatus": "pending",
-  "source": "Build spec §7.3 (Phase 3) – reviewer to add the classical source.",
+  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
   "conditions": [
-    { "id": "conjunction", "enabled": true },
-    { "id": "mutualAspect", "enabled": true },
-    { "id": "exchange", "enabled": true }
+    {
+      "id": "conjunction",
+      "enabled": true
+    },
+    {
+      "id": "saturnAspect",
+      "enabled": true
+    },
+    {
+      "id": "exchange",
+      "enabled": true
+    }
   ]
 }

@@ -1,13 +1,10 @@
 {
-  "_about": "Kalathra dosham: the 7th house, the 7th lord or the spouse karaka afflicted by malefics. Joined in the same rasi → present; aspect only → partial.",
+  "_about": "Kalathra dosham: a malefic in the 7th, the 7th lord in the 6th, 8th or 12th or neecham, or Venus badly placed (6th, 8th, 12th, neecham or combust). Lighter with Jupiter aspecting the 7th, the 7th lord strong in navamsam, or a strong Venus.",
   "reviewStatus": "pending",
-  "source": "Build spec §7.3 (Phase 3) – reviewer to add the classical source.",
+  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
   "malefics": ["Saturn", "Mars", "Rahu", "Ketu", "Sun"],
-  "targets": ["seventhHouse", "seventhLord", "karaka"],
-  "karaka": { "male": ["Venus"], "female": ["Jupiter"] },
-  "_marsForFemale": "Decision 7: also treat Mars as a karaka for female charts (off by default).",
-  "marsForFemale": false,
-  "_ownLordNotAffliction": "The 7th lord joining or aspecting its own house protects it rather than afflicting it.",
-  "ownLordNotAffliction": true,
-  "countAspects": true
+  "weakHouses": [6, 8, 12],
+  "strongDignities": ["exalted", "moolatrikona", "ownSign"],
+  "_ownLordNotAffliction": "A malefic that is itself the 7th lord does not afflict its own house.",
+  "ownLordNotAffliction": true
 }
