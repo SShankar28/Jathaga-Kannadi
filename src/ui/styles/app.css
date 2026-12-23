@@ -1071,3 +1071,16 @@ details.dosham > summary {
 .planet-steps li {
   margin-bottom: 0.35rem;
 }
+
+/* Porutham: the reasons under a house rating, and each wedding day. */
+.house-reason {
+  display: block;
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+.wedding-day h4 {
+  margin-bottom: 0.2rem;
+}
+.wedding-day ul {
+  margin-top: 0.2rem;
+}

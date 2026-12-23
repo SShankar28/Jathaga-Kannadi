@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Settings } from '../../engine/types';
+import { StarLookup } from '../components/StarLookup';
 import { useI18n } from '../i18nContext';
 import { JathagamForm } from './JathagamForm';
 import { PoruthamReport } from './PoruthamReport';
@@ -55,6 +56,7 @@ export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, nowJd
       <section className="porutham-intro">
         <h2>{t('porutham.title')}</h2>
         <p>{t('porutham.intro')}</p>
+        {isBride && <StarLookup />}
         <p className="note">{t('porutham.step', { n: isBride ? 1 : 2 })}</p>
         <label className="check">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{' '}

@@ -1,5 +1,5 @@
 ﻿bride_no,bride_star,groom_no,groom_star,dinam,ganam,mahendram,streeDeergham,yoni,rasi,rasiAthipathi,vasiyam,rajju,vedhai,total,warnings
-1,Aswini,1,Aswini,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+1,Aswini,1,Aswini,0.5,1,0,1,1,1,1,1,0.5,1,8,
 1,Aswini,2,Bharani,1,0.5,0,0,0.5,1,1,1,1,1,7,
 1,Aswini,3,Karthigai,0,0,0,0,0.5,1,1,1,1,1,5.5,
 1,Aswini,4,Rohini,1,0.5,1,0,0.5,0,0.5,0,1,1,5.5,
@@ -27,7 +27,7 @@
 1,Aswini,26,Uthirattathi,1,0.5,0,1,0.5,0.5,1,0,1,1,6.5,
 1,Aswini,27,Revathi,0,1,0,1,0.5,0.5,1,0,0,1,5,rajju
 2,Bharani,1,Aswini,0,1,0,1,0.5,1,1,1,1,1,7.5,
-2,Bharani,2,Bharani,0,1,0,0,1,1,1,1,0,1,6,rajju
+2,Bharani,2,Bharani,0,1,0,1,1,1,1,1,0,1,7,rajju
 2,Bharani,3,Karthigai,1,0,0,0,0.5,1,1,1,1,1,6.5,
 2,Bharani,4,Rohini,0,1,0,0,0.5,0,0.5,0,1,1,4,
 2,Bharani,5,Mirugasirisham,1,1,1,0,0.5,0,0.5,0,1,1,6,
@@ -55,7 +55,7 @@
 2,Bharani,27,Revathi,1,1,0,1,1,0.5,1,0,1,1,7.5,
 3,Karthigai,1,Aswini,1,0.5,0,1,0.5,1,1,1,1,1,8,
 3,Karthigai,2,Bharani,0,0.5,0,1,0.5,1,1,1,1,1,7,
-3,Karthigai,3,Karthigai,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+3,Karthigai,3,Karthigai,0.5,1,0,1,1,1,1,1,0.5,1,8,
 3,Karthigai,4,Rohini,1,0,0,0,0.5,0,0.5,0,1,1,4,
 3,Karthigai,5,Mirugasirisham,0,0,0,0,0.5,0,0.5,0,1,1,3,
 3,Karthigai,6,Thiruvathirai,1,0,1,0,0.5,0.5,0,0,1,1,5,
@@ -83,7 +83,7 @@
 4,Rohini,1,Aswini,0,1,1,1,0.5,0.5,0.5,0,1,1,6.5,
 4,Rohini,2,Bharani,1,1,0,1,0.5,0.5,0.5,0,1,1,6.5,
 4,Rohini,3,Karthigai,0,0,0,1,0.5,0.5,0.5,0,1,1,4.5,
-4,Rohini,4,Rohini,1,1,0,0,1,1,1,1,0,1,7,rajju
+4,Rohini,4,Rohini,1,1,0,1,1,1,1,1,1,1,9,
 4,Rohini,5,Mirugasirisham,1,1,0,0,1,1,1,1,1,1,8,
 4,Rohini,6,Thiruvathirai,0,1,0,0,0.5,0,1,0,0,1,3.5,rajju
 4,Rohini,7,Punarpoosam,1,1,1,0,0.5,0,1,0,1,1,6.5,
@@ -111,7 +111,7 @@
 5,Mirugasirisham,2,Bharani,0,0.5,1,1,0.5,0.5,0.5,0,1,1,6,
 5,Mirugasirisham,3,Karthigai,1,0,0,1,0.5,0.5,0.5,0,1,1,5.5,
 5,Mirugasirisham,4,Rohini,0,0.5,0,1,1,1,1,1,1,1,7.5,
-5,Mirugasirisham,5,Mirugasirisham,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+5,Mirugasirisham,5,Mirugasirisham,0.5,1,0,1,1,1,1,1,0.5,1,8,
 5,Mirugasirisham,6,Thiruvathirai,1,0.5,0,0,0.5,0,1,0,1,1,5,
 5,Mirugasirisham,7,Punarpoosam,0,1,0,0,0.5,0,1,0,1,1,4.5,
 5,Mirugasirisham,8,Poosam,1,1,1,0,0.5,0.5,0,1,1,1,7,
@@ -139,7 +139,7 @@
 6,Thiruvathirai,3,Karthigai,0,0,1,1,0.5,1,0,0,1,1,5.5,
 6,Thiruvathirai,4,Rohini,1,1,0,1,0.5,0.5,1,0,0,1,6,rajju
 6,Thiruvathirai,5,Mirugasirisham,0,1,0,1,0.5,0.5,1,0,1,1,6,
-6,Thiruvathirai,6,Thiruvathirai,1,1,0,0,1,1,1,1,0,1,7,rajju
+6,Thiruvathirai,6,Thiruvathirai,1,1,0,1,1,1,1,1,1,1,9,
 6,Thiruvathirai,7,Punarpoosam,1,1,0,0,0.5,1,1,1,1,1,7.5,
 6,Thiruvathirai,8,Poosam,0,1,0,0,0.5,0,0,0,1,1,3.5,
 6,Thiruvathirai,9,Ayilyam,1,0,1,0,0.5,0,0,0,1,1,4.5,
@@ -167,7 +167,7 @@
 7,Punarpoosam,4,Rohini,0,0.5,1,1,0.5,0.5,1,0,1,1,6.5,
 7,Punarpoosam,5,Mirugasirisham,1,1,0,1,0.5,0.5,1,0,1,1,7,
 7,Punarpoosam,6,Thiruvathirai,0,0.5,0,1,0.5,1,1,1,1,1,7,
-7,Punarpoosam,7,Punarpoosam,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+7,Punarpoosam,7,Punarpoosam,0.5,1,0,1,1,1,1,1,0.5,1,8,
 7,Punarpoosam,8,Poosam,1,1,0,0,0.5,0,0,0,1,1,4.5,
 7,Punarpoosam,9,Ayilyam,0,0,0,0,1,0,0,0,1,1,3,
 7,Punarpoosam,10,Magam,1,0,1,0,0,0.5,0.5,0,1,1,5,
@@ -195,7 +195,7 @@
 8,Poosam,5,Mirugasirisham,0,1,1,1,0.5,1,0,0.5,1,1,7,
 8,Poosam,6,Thiruvathirai,1,0.5,0,1,0.5,0.5,0,0,1,1,5.5,
 8,Poosam,7,Punarpoosam,0,1,0,1,0.5,0.5,0,0,1,1,5,
-8,Poosam,8,Poosam,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+8,Poosam,8,Poosam,0.5,1,0,1,1,1,1,1,0.5,1,8,
 8,Poosam,9,Ayilyam,1,0,0,0,0.5,1,1,1,1,1,6.5,
 8,Poosam,10,Magam,0,0,0,0,0.5,0,1,0,1,1,3.5,
 8,Poosam,11,Pooram,1,0.5,1,0,0.5,0,1,0,0,1,5,rajju
@@ -223,7 +223,7 @@
 9,Ayilyam,6,Thiruvathirai,0,0.5,1,1,0.5,0.5,0,0,1,1,5.5,
 9,Ayilyam,7,Punarpoosam,1,0.5,0,1,1,0.5,0,0,1,1,6,
 9,Ayilyam,8,Poosam,0,0.5,0,1,0.5,1,1,1,1,1,7,
-9,Ayilyam,9,Ayilyam,0,1,0,0,1,1,1,1,0,1,6,rajju
+9,Ayilyam,9,Ayilyam,0,1,0,1,1,1,1,1,0,1,7,rajju
 9,Ayilyam,10,Magam,1,1,0,0,0,0,1,0,0,1,4,rajju
 9,Ayilyam,11,Pooram,0,0,0,0,0,0,1,0,1,1,3,
 9,Ayilyam,12,Uthiram,1,0,1,0,0.5,0,1,0,1,1,5.5,
@@ -251,7 +251,7 @@
 10,Magam,7,Punarpoosam,0,0.5,1,1,0,1,0.5,0,1,1,6,
 10,Magam,8,Poosam,1,0.5,0,1,0.5,0.5,1,0,1,1,6.5,
 10,Magam,9,Ayilyam,0,1,0,1,0,0.5,1,0,0,1,4.5,rajju
-10,Magam,10,Magam,1,1,0,0,1,1,1,1,0,1,7,rajju
+10,Magam,10,Magam,1,1,0,1,1,1,1,1,1,1,9,
 10,Magam,11,Pooram,1,0,0,0,1,1,1,1,1,1,7,
 10,Magam,12,Uthiram,0,0,0,0,0.5,1,1,1,1,1,5.5,
 10,Magam,13,Hastham,1,0,1,0,0.5,0,0.5,0,1,1,5,
@@ -279,7 +279,7 @@
 11,Pooram,8,Poosam,0,1,1,1,0.5,0.5,1,0,0,1,6,rajju
 11,Pooram,9,Ayilyam,1,0,0,1,0,0.5,1,0,1,1,5.5,
 11,Pooram,10,Magam,0,0,0,1,1,1,1,1,1,1,7,
-11,Pooram,11,Pooram,0,1,0,0,1,1,1,1,0,1,6,rajju
+11,Pooram,11,Pooram,0,1,0,1,1,1,1,1,0,1,7,rajju
 11,Pooram,12,Uthiram,1,1,0,0,0.5,1,1,1,1,1,7.5,
 11,Pooram,13,Hastham,0,1,0,0,0.5,0,0.5,0,1,1,4,
 11,Pooram,14,Chithirai,1,0,1,0,0.5,0,0.5,0,1,1,5,
@@ -307,7 +307,7 @@
 12,Uthiram,9,Ayilyam,0,0,1,1,0.5,0.5,1,0,1,1,6,
 12,Uthiram,10,Magam,1,0,0,1,0.5,1,1,1,1,1,7.5,
 12,Uthiram,11,Pooram,0,1,0,1,0.5,1,1,1,1,1,7.5,
-12,Uthiram,12,Uthiram,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+12,Uthiram,12,Uthiram,0.5,1,0,1,1,1,1,1,0.5,1,8,
 12,Uthiram,13,Hastham,1,1,0,0,0.5,0,0.5,0,1,1,5,
 12,Uthiram,14,Chithirai,0,0,0,0,0,0,0.5,0,1,1,2.5,
 12,Uthiram,15,Swathi,1,1,1,0,0.5,0.5,0,0,1,1,6,
@@ -335,7 +335,7 @@
 13,Hastham,10,Magam,0,0,1,1,0.5,0.5,0.5,0,1,1,5.5,
 13,Hastham,11,Pooram,1,0.5,0,1,0.5,0.5,0.5,0,1,1,6,
 13,Hastham,12,Uthiram,0,0.5,0,1,0.5,0.5,0.5,0,1,1,5,
-13,Hastham,13,Hastham,1,1,0,0,1,1,1,1,0,1,7,rajju
+13,Hastham,13,Hastham,1,1,0,1,1,1,1,1,1,1,9,
 13,Hastham,14,Chithirai,1,0,0,0,0.5,1,1,1,1,1,6.5,
 13,Hastham,15,Swathi,0,1,0,0,1,0,1,0,0,1,4,rajju
 13,Hastham,16,Visakam,1,0,1,0,0.5,0,1,0,1,1,5.5,
@@ -363,7 +363,7 @@
 14,Chithirai,11,Pooram,0,0.5,1,1,0.5,0.5,0.5,0,1,1,6,
 14,Chithirai,12,Uthiram,1,0.5,0,1,0,0.5,0.5,0,1,1,5.5,
 14,Chithirai,13,Hastham,0,0.5,0,1,0.5,1,1,1,1,1,7,
-14,Chithirai,14,Chithirai,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+14,Chithirai,14,Chithirai,0.5,1,0,1,1,1,1,1,0.5,1,8,
 14,Chithirai,15,Swathi,1,0,0,0,0.5,0,1,0,1,1,4.5,
 14,Chithirai,16,Visakam,0,1,0,0,1,0,1,0,1,1,5,
 14,Chithirai,17,Anusham,1,0,1,0,0.5,0.5,0,0.5,1,1,5.5,
@@ -391,7 +391,7 @@
 15,Swathi,12,Uthiram,0,0.5,1,1,0.5,1,0,0,1,1,6,
 15,Swathi,13,Hastham,1,1,0,1,1,0.5,1,0,0,1,6.5,rajju
 15,Swathi,14,Chithirai,0,0,0,1,0.5,0.5,1,0,1,1,5,
-15,Swathi,15,Swathi,0,1,0,0,1,1,1,1,0,1,6,rajju
+15,Swathi,15,Swathi,0,1,0,1,1,1,1,1,0,1,7,rajju
 15,Swathi,16,Visakam,1,0,0,0,0.5,1,1,1,1,1,6.5,
 15,Swathi,17,Anusham,0,1,0,0,0.5,0,0.5,0,1,1,4,
 15,Swathi,18,Kettai,1,0,1,0,0.5,0,0.5,0,1,1,5,
@@ -419,7 +419,7 @@
 16,Visakam,13,Hastham,0,0.5,1,1,0.5,0.5,1,0,1,1,6.5,
 16,Visakam,14,Chithirai,1,1,0,1,1,0.5,1,0,1,1,7.5,
 16,Visakam,15,Swathi,0,0.5,0,1,0.5,1,1,1,1,1,7,
-16,Visakam,16,Visakam,1,1,0,0,1,1,1,1,0,1,7,rajju
+16,Visakam,16,Visakam,1,1,0,1,1,1,1,1,1,1,9,
 16,Visakam,17,Anusham,1,0,0,0,0.5,0,0.5,0,1,1,4,
 16,Visakam,18,Kettai,0,1,0,0,0.5,0,0.5,0,1,1,4,
 16,Visakam,19,Moolam,1,1,1,0,0.5,0.5,0,0,1,1,6,
@@ -447,7 +447,7 @@
 17,Anusham,14,Chithirai,0,0,1,1,0.5,1,0,1,1,1,6.5,
 17,Anusham,15,Swathi,1,1,0,1,0.5,0.5,0.5,0,1,1,6.5,
 17,Anusham,16,Visakam,0,0,0,1,0.5,0.5,0.5,0,1,1,4.5,
-17,Anusham,17,Anusham,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+17,Anusham,17,Anusham,0.5,1,0,1,1,1,1,1,0.5,1,8,
 17,Anusham,18,Kettai,1,0,0,0,1,1,1,1,1,1,7,
 17,Anusham,19,Moolam,0,0,0,0,0,0,1,0,1,1,3,
 17,Anusham,20,Pooradam,1,0.5,1,0,0.5,0,1,0,0,1,5,rajju
@@ -475,7 +475,7 @@
 18,Kettai,15,Swathi,0,0.5,1,1,0.5,0.5,0.5,0,1,1,6,
 18,Kettai,16,Visakam,1,1,0,1,0.5,0.5,0.5,0,1,1,6.5,
 18,Kettai,17,Anusham,0,0.5,0,1,1,1,1,1,1,1,7.5,
-18,Kettai,18,Kettai,0,1,0,0,1,1,1,1,0,1,6,rajju
+18,Kettai,18,Kettai,0,1,0,1,1,1,1,1,0,1,7,rajju
 18,Kettai,19,Moolam,1,1,0,0,0,0,1,0,0,1,4,rajju
 18,Kettai,20,Pooradam,0,0,0,0,0.5,0,1,0,1,1,3.5,
 18,Kettai,21,Uthiradam,1,0,1,0,0.5,0,1,0,1,1,5.5,
@@ -503,7 +503,7 @@
 19,Moolam,16,Visakam,0,1,1,1,0.5,1,0,0,1,1,6.5,
 19,Moolam,17,Anusham,1,0.5,0,1,0,0.5,1,0,1,1,6,
 19,Moolam,18,Kettai,0,1,0,1,0,0.5,1,0,0,1,4.5,rajju
-19,Moolam,19,Moolam,0,1,0,0,1,1,1,1,0,1,6,rajju
+19,Moolam,19,Moolam,0,1,0,1,1,1,1,1,0,1,7,rajju
 19,Moolam,20,Pooradam,1,0,0,0,0.5,1,1,1,1,1,6.5,
 19,Moolam,21,Uthiradam,0,0,0,0,0.5,1,1,1,1,1,5.5,
 19,Moolam,22,Thiruvonam,1,0,1,0,0.5,0,0.5,0,1,1,5,
@@ -531,7 +531,7 @@
 20,Pooradam,17,Anusham,0,1,1,1,0.5,0.5,1,0,0,1,6,rajju
 20,Pooradam,18,Kettai,1,0,0,1,0.5,0.5,1,0,1,1,6,
 20,Pooradam,19,Moolam,0,0,0,1,0.5,1,1,1,1,1,6.5,
-20,Pooradam,20,Pooradam,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+20,Pooradam,20,Pooradam,0.5,1,0,1,1,1,1,1,0.5,1,8,
 20,Pooradam,21,Uthiradam,1,1,0,0,0.5,1,1,1,1,1,7.5,
 20,Pooradam,22,Thiruvonam,0,1,0,0,1,0,0.5,0,1,1,4.5,
 20,Pooradam,23,Avittam,1,0,1,0,0.5,0,0.5,0,1,1,5,
@@ -559,7 +559,7 @@
 21,Uthiradam,18,Kettai,0,0,1,1,0.5,0.5,1,0,1,1,6,
 21,Uthiradam,19,Moolam,1,0,0,1,0.5,1,1,1,1,1,7.5,
 21,Uthiradam,20,Pooradam,0,1,0,1,0.5,1,1,1,1,1,7.5,
-21,Uthiradam,21,Uthiradam,0.5,1,0,0,1,1,1,1,0,1,6.5,rajju
+21,Uthiradam,21,Uthiradam,0.5,1,0,1,1,1,1,1,0.5,1,8,
 21,Uthiradam,22,Thiruvonam,1,1,0,0,0.5,0,0.5,0,1,1,5,
 21,Uthiradam,23,Avittam,0,0,0,0,0.5,0,0.5,0,1,1,3,
 21,Uthiradam,24,Sathayam,1,0,1,0,0.5,0.5,0.5,0,1,1,5.5,
@@ -587,7 +587,7 @@
 22,Thiruvonam,19,Moolam,0,0,1,1,0.5,0.5,0.5,0,1,1,5.5,
 22,Thiruvonam,20,Pooradam,1,0.5,0,1,1,0.5,0.5,0,1,1,6.5,
 22,Thiruvonam,21,Uthiradam,0,0.5,0,1,0.5,0.5,0.5,0,1,1,5,
-22,Thiruvonam,22,Thiruvonam,1,1,0,0,1,1,1,1,0,1,7,rajju
+22,Thiruvonam,22,Thiruvonam,1,1,0,1,1,1,1,1,1,1,9,
 22,Thiruvonam,23,Avittam,1,0,0,0,0.5,1,1,1,1,1,6.5,
 22,Thiruvonam,24,Sathayam,0,0,0,0,0.5,0,1,1,0,1,3.5,rajju
 22,Thiruvonam,25,Poorattathi,1,0.5,1,0,0.5,0,1,1,1,1,7,
@@ -615,7 +615,7 @@
 23,Avittam,20,Pooradam,0,0.5,1,1,0.5,0.5,0.5,0,1,1,6,
 23,Avittam,21,Uthiradam,1,0.5,0,1,0.5,0.5,0.5,0,1,1,6,
 23,Avittam,22,Thiruvonam,0,0.5,0,1,0.5,1,1,1,1,1,7,
-23,Avittam,23,Avittam,0,1,0,0,1,1,1,1,0,1,6,rajju
+23,Avittam,23,Avittam,0,1,0,1,1,1,1,1,0,1,7,rajju
 23,Avittam,24,Sathayam,1,1,0,0,0.5,0,1,1,1,1,6.5,
 23,Avittam,25,Poorattathi,0,0,0,0,1,0,1,1,1,1,5,
 23,Avittam,26,Uthirattathi,1,0,1,0,0.5,0.5,0.5,0.5,1,1,6,
@@ -643,7 +643,7 @@
 24,Sathayam,21,Uthiradam,0,0.5,1,1,0.5,1,0.5,0,1,1,6.5,
 24,Sathayam,22,Thiruvonam,1,0.5,0,1,0.5,0.5,1,0.5,0,1,6,rajju
 24,Sathayam,23,Avittam,0,1,0,1,0.5,0.5,1,0.5,1,1,6.5,
-24,Sathayam,24,Sathayam,0,1,0,0,1,1,1,1,0,1,6,rajju
+24,Sathayam,24,Sathayam,0,1,0,1,1,1,1,1,0,1,7,rajju
 24,Sathayam,25,Poorattathi,1,0,0,0,0.5,1,1,1,1,1,6.5,
 24,Sathayam,26,Uthirattathi,0,0,0,0,0.5,0,0.5,1,1,1,4,
 24,Sathayam,27,Revathi,1,0,1,0,0.5,0,0.5,1,1,1,6,
@@ -671,7 +671,7 @@
 25,Poorattathi,22,Thiruvonam,0,1,1,1,0.5,0.5,1,0.5,1,1,7.5,
 25,Poorattathi,23,Avittam,1,0,0,1,1,0.5,1,0.5,1,1,7,
 25,Poorattathi,24,Sathayam,0,0,0,1,0.5,1,1,1,1,1,6.5,
-25,Poorattathi,25,Poorattathi,0,1,0,0,1,1,1,1,0,1,6,rajju
+25,Poorattathi,25,Poorattathi,0,1,0,1,1,1,1,1,0,1,7,rajju
 25,Poorattathi,26,Uthirattathi,1,1,0,0,0.5,0,0.5,1,1,1,6,
 25,Poorattathi,27,Revathi,0,1,0,0,0,0,0.5,1,1,1,4.5,
 26,Uthirattathi,1,Aswini,0,1,0,0,0.5,0,1,0,1,1,4.5,
@@ -699,7 +699,7 @@
 26,Uthirattathi,23,Avittam,0,0,1,1,0.5,1,0.5,1,1,1,7,
 26,Uthirattathi,24,Sathayam,1,0,0,1,0.5,0.5,0.5,0.5,1,1,6,
 26,Uthirattathi,25,Poorattathi,0,1,0,1,0.5,0.5,0.5,0.5,1,1,6,
-26,Uthirattathi,26,Uthirattathi,1,1,0,0,1,1,1,1,0,1,7,rajju
+26,Uthirattathi,26,Uthirattathi,1,1,0,1,1,1,1,1,1,1,9,
 26,Uthirattathi,27,Revathi,1,1,0,0,0.5,1,1,1,1,1,7.5,
 27,Revathi,1,Aswini,1,1,0,0,0.5,0,1,0,0,1,4.5,rajju
 27,Revathi,2,Bharani,0,0.5,0,0,1,0,1,0,1,1,4.5,
@@ -727,4 +727,4 @@
 27,Revathi,24,Sathayam,0,0,1,1,0.5,0.5,0.5,0.5,1,1,6,
 27,Revathi,25,Poorattathi,1,0.5,0,1,0,0.5,0.5,0.5,1,1,6,
 27,Revathi,26,Uthirattathi,0,0.5,0,1,0.5,1,1,1,1,1,7,
-27,Revathi,27,Revathi,1,1,0,0,1,1,1,1,0,1,7,rajju
+27,Revathi,27,Revathi,1,1,0,1,1,1,1,1,1,1,9,

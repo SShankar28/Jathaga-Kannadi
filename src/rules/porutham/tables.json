@@ -1,7 +1,7 @@
 {
   "_about": "Scoring tables for the 10 Tamil poruthams. Counts go FROM the bride's star/rasi TO the groom's, counting the bride's own as 1. Good = 1, middle = 0.5, no = 0. Star attributes (ganam, yoni, rajju, vedhai, nadi) are in src/data/nakshatras.json. Star numbers: 0 = Aswini. Rasi numbers: 0 = Mesham.",
   "reviewStatus": "pending",
-  "source": "Owner's Tamil Jathagam and Porutham guidebook (Dec 2026), Part 7, the owner's final rule. Tables still need checking against a printed panchangam by the astrologer.",
+  "source": "Owner's Thirumana Porutham guidebook (23 Dec 2026), Parts 1 to 5, the owner's final rule. Tables still need checking against a printed panchangam by the astrologer.",
   "dinam": {
     "goodCounts": [2, 4, 6, 8, 9, 11, 13, 15, 18, 20, 24, 26],
     "note": "Tamil list: counts 17, 22 and 27 are rejected. Count 1 (same star) is graded by ekaNakshatram."
@@ -26,7 +26,9 @@
   },
   "streeDeergham": {
     "goodAbove": 13,
-    "mediumFrom": 7
+    "mediumFrom": 7,
+    "sameStarGood": true,
+    "note": "Above 13 good, 7 to 13 middle, 2 to 6 no. The book's one-table view marks count 1 (same star) good."
   },
   "yoni": {
     "enemyPairs": [
@@ -83,6 +85,14 @@
     },
     "reverseOnly": 0.5,
     "note": "Bride's rasi → groom's rasis that agree. Listed, or the same rasi → 1; listed only the other way → 0.5; neither → 0."
+  },
+  "sameRasiNeighbours": {
+    "pairs": [
+      [1, 2],
+      [7, 8],
+      [22, 23]
+    ],
+    "note": "Bharani–Karthigai, Poosam–Ayilyam and Avittam–Sadayam in the same rasi: one panchangam forbids them; the book treats them as middle, shown as advice (marks unchanged, as in the book's lookup tables)."
   },
   "reading": {
     "goodFrom": 7,

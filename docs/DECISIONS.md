@@ -289,3 +289,41 @@ Where these differ from the Phase 3 Kalathra and Punarphoo defaults or the build
 | C13 | Graha yuddham is reported for both planets; no winner is chosen (it needs the planets' latitude, or the other school's lower-degree rule).                                                                            |
 | C14 | Puthra dosham needs all three conditions together. "Venus badly placed" means 6th, 8th or 12th, neecham or combust.                                                                                                   |
 | C15 | Not done yet: the book's five "judging a dasa" steps still to be applied to the timeline (planned with the story rewrite). Gems and pariharam sthalams are not shown.                                                 |
+
+## Owner's Thirumana Porutham guidebook (23 Dec 2026)
+
+This book is dedicated to marriage matching, so it replaces the porutham rules taken from the
+earlier guidebook (G1–G13 above) wherever they differ. Its star data, vedhai pairs, rasi-lord table
+and both "star match lookup" tables agree exactly with the engine (346 entries each). Both of its
+full practice couples are tests.
+
+Changed to follow the book:
+
+- P1 Sthree deergham: the same star (count 1) is good.
+- P2 Same star: the same-star list also decides Rajju, when the groom's padam comes first.
+- P3 Rajju reductions: only "one rising, one falling" (or the same-star list above), and only with a
+  healthy 7th and 8th in both charts. Strong charts alone no longer reduce it.
+- P4 Marriage houses are rated healthy / mixed / weak by the book's own list of strengths and
+  weaknesses (rules/porutham/marriageHouse.ts). The single jathagam still uses the four-sides method.
+- P5 Sevvai, Rahu–Ketu (axes 1–7, 2–8, 5–11 from the lagnam), papa samyam (simple and refined),
+  dasa sandhi, lagnam links, weights of warnings and the three answers as Parts 6 and 7 give them.
+- P6 Mara porutham added. The all-dosham lists were removed from the porutham page; the single
+  jathagam still shows them.
+- P7 Wedding muhurtham (Part 8) and the plain-words result (Part 9) added.
+
+Pending the astrologer (our reading where the book is not exact):
+
+- P8 "Clearly outnumber" = by two or more, or a strength with no weakness.
+- P9 "Strong Budhan" = not debilitated, not combust, no malefic with it.
+- P10 Weak 7th or 8th counts as one moderate warning per person.
+- P11 The papa samyam warning uses the simple count; the refined count is only shown.
+- P12 "Same dasa together … many years" = 5 or more years of overlap within the next 10.
+- P13 "Changes into good dasas are not a problem" = both incoming lords are helpful for their lagnams;
+  it then counts as a reduced warning (serious) or a note (later).
+- P14 A provisional answer: unknown birth time, or a lagnam that changes within 5 minutes.
+- P15 The three neighbouring same-rasi pairs are advice only; marks stay as in the book's lookup.
+- P16 Muhurtham: a time failing one of the four lagnam conditions is listed with it named; a lagnam
+  8th from either person is never listed. Gowri, horai and janma month are not applied yet.
+- P17 Milk trees are the book's group A, although its source page says group B.
+- P18 The gana exceptions "boy Rakshasam" and "same rasi", and the rasi 2/12 exception, are not used:
+  the book gives them as one school's view.

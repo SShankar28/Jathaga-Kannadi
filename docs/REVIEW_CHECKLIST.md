@@ -190,3 +190,11 @@ These replace the earlier porutham items about pass rules and verdict bands.
 - [ ] Which padas of Ayilyam and Kettai should be flagged (C8)
 - [ ] Adhi, Viparita, Saraswathi and Lakshmi conditions (C12)
 - [ ] Native Tamil review of the new `judge.*`, `yogam.*` and `dosham.*` texts
+
+## Thirumana Porutham guidebook (23 Dec 2026) – astrologer
+
+- [ ] Confirm our readings P8–P18 in `docs/DECISIONS.md`
+- [ ] `src/rules/porutham/chart.json` – warning weights and answer limits
+- [ ] `src/rules/porutham/muhurtham.json` – wedding months, stars, thithis and lagnam rules against a printed panchangam
+- [ ] Milk tree group (`src/data/nakshatras.json`, P17)
+- [ ] Native Tamil review of the plain-words result, warnings and wedding-date texts

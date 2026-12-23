@@ -1,8 +1,9 @@
 /**
- * PoruthamReport.tsx – the matching result. The person reads first: the answer (suitable / with
- * caution / not advised), what needs care, both people's Moon placements, the star score and the
- * checks beyond the star match (src/rules/porutham/beyond.ts). The astrologer's details – the ten
- * poruthams with "Why?" lines, the chart comparison, dasa changes, doshams and settings – are folded
+ * PoruthamReport.tsx – the matching result, in the order the owner's porutham guidebook says to
+ * speak (Part 9): the answer, what is naturally good, what will need effort and what to do about it,
+ * timing, and what the family should check for itself. Then the two birth stars, the star score,
+ * the checks beyond the star match and wedding dates. The astrologer's details – the ten poruthams
+ * with "Why?" lines, the chart comparison, exceptions used, dasa changes and settings – are folded
  * away on screen and printed in full.
  */
 import { useMemo } from 'react';
@@ -12,19 +13,22 @@ import type { BirthInput, Chart, Settings } from '../../engine/types';
 import { poruthamFileName } from '../../report/fileName';
 import { PrintFrame } from '../../report/PrintView';
 import { usePrint } from '../../report/usePrint';
-import { computeDoshams, type DoshamResult, type SevvaiPlacement } from '../../rules/doshams/detect';
+import type { SevvaiPlacement } from '../../rules/doshams/detect';
 import { overlays, partnerLikes, saturnOverlap, styleFit, type Overlay } from '../../rules/porutham/beyond';
 import chartSettings from '../../rules/porutham/chart.json';
 import {
   matchCharts,
+  rahuKetuResult,
   type ChartMatch,
   type PersonMatch,
   type Warning,
 } from '../../rules/porutham/chartMatch';
+import type { MarriageHouse } from '../../rules/porutham/marriageHouse';
+import { periodsAt, type Periods } from '../../rules/porutham/periods';
 import { scorePorutham, type PoruthamResult } from '../../rules/porutham/scoring';
-import { DoshamList } from '../components/DoshamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { SettingsUsed } from '../components/SettingsUsed';
+import { WeddingDates } from '../components/WeddingDates';
 import { formatJdDate, formatLocalInput } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
@@ -46,8 +50,8 @@ type Computed =
       groom: Chart;
       result: PoruthamResult;
       match: ChartMatch;
-      brideDoshams: DoshamResult[];
-      groomDoshams: DoshamResult[];
+      bridePeriods: Periods;
+      groomPeriods: Periods;
       overlays: Overlay[];
       saturn: [number, number][];
     }
@@ -80,8 +84,8 @@ export function PoruthamReport({
         groom: g,
         result,
         match: matchCharts(b, g, result, nowJd),
-        brideDoshams: computeDoshams(b),
-        groomDoshams: computeDoshams(g),
+        bridePeriods: periodsAt(b, eph, nowJd),
+        groomPeriods: periodsAt(g, eph, nowJd),
         overlays: overlays(b, g),
         saturn: saturnOverlap(b, g, eph, nowJd),
       };
@@ -106,6 +110,15 @@ export function PoruthamReport({
   return (
     <div className="report porutham-report">
       <PoruthamBody computed={computed} nowJd={nowJd} />
+
+      <WeddingDates
+        bride={computed.bride}
+        groom={computed.groom}
+        eph={eph}
+        settings={settings}
+        nowJd={nowJd}
+        notAdvised={computed.match.answer === 'notAdvised'}
+      />
 
       <Disclaimer />
 
@@ -156,7 +169,8 @@ function PoruthamBody({
 }) {
   const { t } = useI18n();
   const { result, match } = computed;
-  const details = <AstrologerDetails computed={computed} nowJd={nowJd} print={print} />;
+  const details = <AstrologerDetails computed={computed} nowJd={nowJd} />;
+  const rajju = result.rows.find((r) => r.id === 'rajju')!.score;
   return (
     <>
       <h2>{t('porutham.resultTitle')}</h2>
@@ -164,10 +178,14 @@ function PoruthamBody({
       <section className={`card answer answer-${match.answer}`} aria-live="polite">
         <span className="label">{t('porutham.answer.label')}</span>
         <p className="answer-word">{t(`porutham.answer.${match.answer}`)}</p>
+        {match.provisional && <p className="warning soft">{t('porutham.answer.provisional')}</p>}
         <p className="pred-detail">{t(`porutham.answer.${match.answer}.text`)}</p>
       </section>
 
-      <Warnings computed={computed} />
+      <Good computed={computed} />
+      <Effort computed={computed} />
+      <Timing computed={computed} />
+      <Family />
 
       <div className="porutham-people">
         <PersonCard roleKey="porutham.bride" chart={computed.bride} />
@@ -178,14 +196,27 @@ function PoruthamBody({
         <h3>{t('porutham.stars.title')}</h3>
         <p className="big-number">{t('porutham.stars.total', { n: result.total })}</p>
         <p className="pred-detail">
+          <strong>
+            {t('porutham.stars.checks', {
+              rajju: t(`porutham.stars.rajju.${String(rajju).replace('.', '')}`),
+              vedhai: t(
+                result.criticalFailures.includes('vedhai')
+                  ? 'porutham.stars.vedhai.pair'
+                  : 'porutham.stars.vedhai.clear',
+              ),
+              manonmani: t(result.manonmani ? 'porutham.stars.pass' : 'porutham.stars.fail'),
+            })}
+          </strong>
+        </p>
+        <p className="pred-detail">
           {result.criticalFailures.length
             ? t('porutham.reading.critical')
-            : t(`porutham.reading.${result.reading}`)}{' '}
-          {t(result.manonmani ? 'porutham.manonmani.yes' : 'porutham.manonmani.no')}
+            : t(`porutham.reading.${result.reading}`)}
         </p>
         {result.ekaNakshatram && (
           <p className="pred-detail">
-            <strong>{t('porutham.eka.title')}.</strong> {t(`porutham.eka.${result.ekaNakshatram}`)}
+            <strong>{t('porutham.eka.title')}.</strong> {t(`porutham.eka.${result.ekaNakshatram}`)}{' '}
+            {t('porutham.eka.together')}
           </p>
         )}
         {result.orderNote && <p className="pred-detail">{t(`porutham.order.${result.orderNote}`)}</p>}
@@ -204,47 +235,123 @@ function PoruthamBody({
           {details}
         </details>
       )}
+      <p className="note">{t('porutham.fairness')}</p>
     </>
   );
 }
 
-/** Each warning as a sentence with what to do, serious ones first. */
-function Warnings({ computed }: { computed: Done }) {
+/** What agrees, in everyday words. */
+function Good({ computed }: { computed: Done }) {
   const { t } = useI18n();
-  const { match, bride } = computed;
-  const sandhiDate = () => {
-    const limit = chartSettings.dasaSandhi.seriousDays;
-    const closest = match.sandhi.find((c) => c.days <= limit) ?? match.sandhi[0];
-    return formatJdDate(Math.min(closest.brideJd, closest.groomJd), bride.time);
-  };
-  const text = (w: Warning) => {
-    if (w.id === 'rajjuReduced')
-      return t('porutham.warn.rajjuReduced', { why: t(`porutham.rajju.why.${match.rajjuReducedBy}`) });
-    if (w.id === 'dasaSandhi' || w.id === 'dasaSandhiNear')
-      return t(`porutham.warn.${w.id}`, { date: sandhiDate() });
-    if (w.id === 'lowScore') return t('porutham.warn.lowScore', { n: chartSettings.suitableScore });
-    return t(`porutham.warn.${w.id}`);
-  };
-  const sorted = [...match.warnings].sort(
-    (a, b) => Number(b.level === 'serious') - Number(a.level === 'serious'),
-  );
+  const { result, match } = computed;
+  const lines = result.rows.filter((r) => r.score === 1).map((r) => t(`porutham.plain.${r.id}.yes`));
+  if (match.links.seventhLink || match.links.attraction) lines.push(t('porutham.good.attraction'));
   return (
     <section className="card">
-      <h3>{t('porutham.warnings.title')}</h3>
-      {sorted.length === 0 && <p className="pred-detail">{t('porutham.warnings.none')}</p>}
-      {sorted.map((w) => (
-        <p key={w.id} className={w.level === 'serious' ? 'warning serious' : 'warning soft'}>
-          <strong>{t(`porutham.warn.level.${w.level}`)}.</strong> {text(w)}
-        </p>
-      ))}
+      <h3>{t('porutham.good.title')}</h3>
+      {lines.length === 0 ? (
+        <p className="pred-detail">{t('porutham.good.none')}</p>
+      ) : (
+        <ul>
+          {lines.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
 
-/** The ten poruthams, the two charts side by side, dasa changes, doshams and settings. */
-function AstrologerDetails({ computed, nowJd, print }: { computed: Done; nowJd: number; print: boolean }) {
+/** Each warning as a sentence with what to do: serious first, then moderate, then small matters. */
+function Effort({ computed }: { computed: Done }) {
+  const { t } = useI18n();
+  const { match, bride } = computed;
+  const text = (w: Warning) => {
+    const vars: Record<string, string> = {};
+    if (w.who) vars.who = t(`porutham.who.${w.who}`);
+    if (w.jd !== undefined) vars.date = formatJdDate(w.jd, bride.time);
+    const key = w.reduced ? `porutham.warn.${w.id}.reduced` : `porutham.warn.${w.id}`;
+    return t(key, vars);
+  };
+  const main = match.warnings.filter((w) => w.level !== 'light');
+  const small = match.warnings.filter((w) => w.level === 'light');
+  return (
+    <section className="card">
+      <h3>{t('porutham.effort.title')}</h3>
+      {main.length === 0 && <p className="pred-detail">{t('porutham.effort.none')}</p>}
+      {main.map((w) => (
+        <p key={`${w.id}-${w.who}`} className={w.level === 'serious' ? 'warning serious' : 'warning soft'}>
+          <strong>{t(`porutham.warn.level.${w.level}`)}.</strong> {text(w)}
+        </p>
+      ))}
+      {small.length > 0 && (
+        <>
+          <h4>{t('porutham.effort.small')}</h4>
+          <ul>
+            {small.map((w) => (
+              <li key={`${w.id}-${w.who}`}>{text(w)}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** What is running for both now: information for choosing when, not part of the answer. */
+function Timing({ computed }: { computed: Done }) {
+  const { t } = useI18n();
+  const line = (p: Periods) =>
+    [
+      p.dasaSupports === null ? '' : t(p.dasaSupports ? 'porutham.timing.dasaYes' : 'porutham.timing.dasaNo'),
+      t(p.guruSupports ? 'porutham.timing.guruYes' : 'porutham.timing.guruNo'),
+      p.sani ? t(`porutham.timing.${p.sani}`) : '',
+      p.dasaEndsSoon ? t('porutham.timing.endsSoon') : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+  const { bridePeriods, groomPeriods } = computed;
+  return (
+    <section className="card">
+      <h3>{t('porutham.timing.title')}</h3>
+      <p className="pred-detail">
+        <strong>{t('porutham.bride')}.</strong> {line(bridePeriods)}
+      </p>
+      <p className="pred-detail">
+        <strong>{t('porutham.groom')}.</strong> {line(groomPeriods)}
+      </p>
+      {bridePeriods.sani === 'ashtama' && groomPeriods.sani === 'ashtama' && (
+        <p className="warning soft">{t('porutham.timing.ashtamaBoth')}</p>
+      )}
+    </section>
+  );
+}
+
+/** What no chart can tell: the family's own checks. */
+function Family() {
+  const { t } = useI18n();
+  return (
+    <section className="card">
+      <h3>{t('porutham.family.title')}</h3>
+      <ul>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <li key={n}>{t(`porutham.family.${n}`)}</li>
+        ))}
+      </ul>
+      <p className="pred-detail">{t('porutham.family.other')}</p>
+      <p className="warning serious">{t('porutham.family.safety')}</p>
+      <p className="pred-detail">
+        <strong>{t('porutham.family.own')}</strong>
+      </p>
+    </section>
+  );
+}
+
+/** The ten poruthams, the two charts side by side, exceptions used, dasa changes and settings. */
+function AstrologerDetails({ computed, nowJd }: { computed: Done; nowJd: number }) {
   const { t } = useI18n();
   const { result, match, bride, groom } = computed;
+  const next = (lord: string | null) => (lord ? t(`planet.${lord}`) : '–');
   return (
     <>
       <div className="table-scroll">
@@ -278,6 +385,7 @@ function AstrologerDetails({ computed, nowJd, print }: { computed: Done; nowJd: 
       </div>
 
       <ChartTable computed={computed} nowJd={nowJd} />
+      <Exceptions computed={computed} />
 
       <h4>{t('porutham.sandhi.title', { n: chartSettings.dasaSandhi.yearsAhead })}</h4>
       {match.sandhi.length === 0 ? (
@@ -290,32 +398,14 @@ function AstrologerDetails({ computed, nowJd, print }: { computed: Done; nowJd: 
                 bride: formatJdDate(c.brideJd, bride.time),
                 groom: formatJdDate(c.groomJd, groom.time),
                 days: c.days,
+                a: next(c.brideNext),
+                b: next(c.groomNext),
               })}
+              {c.bothGood && ` ${t('porutham.sandhi.bothGood')}`}
             </li>
           ))}
         </ul>
       )}
-
-      <h4>{t('porutham.doshamsTitle')}</h4>
-      <p className="note">{t('dosham.intro')}</p>
-      <div className="porutham-people">
-        <div>
-          <h4>{t('porutham.bride')}</h4>
-          <DoshamList
-            results={computed.brideDoshams}
-            idPrefix={print ? 'print-bride' : 'bride'}
-            print={print}
-          />
-        </div>
-        <div>
-          <h4>{t('porutham.groom')}</h4>
-          <DoshamList
-            results={computed.groomDoshams}
-            idPrefix={print ? 'print-groom' : 'groom'}
-            print={print}
-          />
-        </div>
-      </div>
 
       <h4>{t('settings.title')}</h4>
       <h5>{t('porutham.bride')}</h5>
@@ -327,32 +417,108 @@ function AstrologerDetails({ computed, nowJd, print }: { computed: Done; nowJd: 
   );
 }
 
+/** Which of the book's exceptions changed something, so an astrologer can check each. */
+function Exceptions({ computed }: { computed: Done }) {
+  const { t } = useI18n();
+  const { result, match } = computed;
+  const reason = (id: string) => result.rows.find((r) => r.id === id)!.reasonKey;
+  const used: string[] = [];
+  if (reason('ganam') === 'porutham.reason.rakshasaFar') used.push('rakshasaFar');
+  if (reason('rasi') === 'porutham.reason.shashtashtakamLifted') used.push('rasiLift');
+  if (result.ekaNakshatram && reason('rajju').startsWith('porutham.reason.eka')) used.push('sameStar');
+  if (match.warnings.some((w) => w.id === 'rajju' && w.reduced)) used.push('rajju');
+  if (result.nadi.bride === result.nadi.groom && !result.nadi.warning) used.push('nadi');
+  const sevvai = [match.bride.sevvai, match.groom.sevvai];
+  if (sevvai.some((x) => x.placements.some((p) => p.checks.some((c) => c.id === 'houseSign' && c.applied))))
+    used.push('sevvaiCancelled');
+  if (sevvai.some((x) => x.level === 'reduced' && x.reducers.length)) used.push('sevvaiReduced');
+  if (match.warnings.some((w) => w.id === 'rahuKetuGuru')) used.push('rahuGuru');
+  if (match.sandhi.some((c) => c.bothGood)) used.push('dasaGood');
+  return (
+    <>
+      <h4>{t('porutham.exceptions.title')}</h4>
+      {used.length === 0 ? (
+        <p className="note">{t('porutham.exceptions.none')}</p>
+      ) : (
+        <ul>
+          {used.map((id) => (
+            <li key={id}>{t(`porutham.exception.${id}`)}</li>
+          ))}
+        </ul>
+      )}
+    </>
+  );
+}
+
 function ChartTable({ computed, nowJd }: { computed: Done; nowJd: number }) {
   const { t } = useI18n();
-  const { match, bride, groom } = computed;
+  const { match, bride, groom, result } = computed;
   const unknown = t('porutham.chart.unknown');
-  const sevvai = (list: SevvaiPlacement[]) =>
-    list.length
-      ? list
-          .map((p) => {
-            const place = t('porutham.chart.sevvaiAt', { house: p.house, ref: t(`dosham.ref.${p.ref}`) });
-            return p.cancelled ? t('porutham.chart.excepted', { place }) : place;
-          })
-          .join('; ')
-      : t('porutham.chart.none');
-  const house = (p: PersonMatch, key: 'h5' | 'h7' | 'h8') =>
-    p.houses ? t(`porutham.verdictWord.${p.houses[key].verdict}`) : unknown;
+  const sevvai = (p: PersonMatch) => {
+    const places = p.sevvai.placements
+      .map((x: SevvaiPlacement) =>
+        t('porutham.chart.sevvaiAt', { house: x.house, ref: t(`dosham.ref.${x.ref}`) }),
+      )
+      .join('; ');
+    const level = t(`porutham.sevvaiLevel.${p.sevvai.level}`);
+    return places ? `${level} (${places})` : level;
+  };
+  const house = (h: MarriageHouse | undefined) => {
+    if (!h) return unknown;
+    const why = [
+      ...h.strengths.map((x) => `+ ${t(`porutham.strength.${x}`)}`),
+      ...h.weaknesses.map((x) => `− ${t(`porutham.weakness.${x}`)}`),
+    ];
+    return (
+      <>
+        <strong>{t(`porutham.rating.${h.rating}`)}</strong>
+        {why.map((line) => (
+          <span className="house-reason" key={line}>
+            {line}
+          </span>
+        ))}
+      </>
+    );
+  };
+  const rahuKetu = (p: PersonMatch) => {
+    if (!p.rahuKetu) return unknown;
+    const axis = t(`porutham.axis.${p.rahuKetu.axis ?? 'none'}`);
+    return p.rahuKetu.axis !== null && p.rahuKetu.guru ? `${axis} ${t('porutham.axis.guru')}` : axis;
+  };
   const dasa = (c: Chart) => {
     const d = c.vimshottari.mahadasas.find((x) => x.startJdUt <= nowJd && nowJd < x.endJdUt);
     return d ? `${t(`planet.${d.lord}`)} – ${formatJdDate(d.endJdUt, c.time)}` : unknown;
   };
-  const row = (key: string, cell: (p: PersonMatch, c: Chart) => string) => (
+  const tree = (c: Chart, milk: boolean) => {
+    const star = c.planets.find((p) => p.id === 'Moon')!.nakshatra;
+    return `${t(`tree.${star}`)} (${t(milk ? 'porutham.chart.milk' : 'porutham.chart.noMilk')})`;
+  };
+  const row = (key: string, cell: (p: PersonMatch, c: Chart) => React.ReactNode) => (
     <tr>
       <th scope="row">{t(`porutham.chart.${key}`)}</th>
       <td>{cell(match.bride, bride)}</td>
       <td>{cell(match.groom, groom)}</td>
     </tr>
   );
+  const rk = rahuKetuResult(match.bride.rahuKetu, match.groom.rahuKetu);
+  const { links } = match;
+  const facts = [
+    rk && `${t('porutham.chart.rahuKetu')}: ${t(`porutham.rk.${rk}`)}`,
+    t('porutham.chart.papaDiff', { n: match.papaDiff }),
+    links.lagnaCount &&
+      `${t('porutham.chart.lagnaCount')}: ${t('porutham.chart.lagnaCountValue', {
+        a: links.lagnaCount.fromBride,
+        b: links.lagnaCount.fromGroom,
+      })}`,
+    links.lagnaLords && `${t('porutham.chart.lagnaLords')}: ${t(`porutham.bond.${links.lagnaLords}`)}`,
+    links.navamsa &&
+      `${t('porutham.chart.navamsaLords')}: ${t(`porutham.bond.${links.navamsa.lords}`)}${
+        links.navamsa.sixEight ? ` – ${t('porutham.chart.sixEight')}` : ''
+      }`,
+    links.seventhLink && t('porutham.chart.seventhLink'),
+    links.attraction && t(`porutham.chart.${links.attraction}`),
+    match.sameDasaYears >= 1 && t('porutham.chart.sameDasa', { n: Math.round(match.sameDasaYears) }),
+  ].filter((x): x is string => !!x);
   return (
     <>
       <h4>{t('porutham.chart.title')}</h4>
@@ -366,30 +532,27 @@ function ChartTable({ computed, nowJd }: { computed: Done; nowJd: number }) {
             </tr>
           </thead>
           <tbody>
-            {row('h7', (p) => house(p, 'h7'))}
-            {row('h8', (p) => house(p, 'h8'))}
-            {row('h5', (p) => house(p, 'h5'))}
-            {row('sevvai', (p) => sevvai(p.sevvai))}
-            {row('rahuKetu', (p) =>
-              p.rahuKetu === null
-                ? unknown
-                : t(p.rahuKetu ? 'porutham.chart.present' : 'porutham.chart.absent'),
+            {row('h7', (p) => house(p.houses?.h7))}
+            {row('h8', (p) => house(p.houses?.h8))}
+            {row('h2', (p) => house(p.houses?.h2))}
+            {row('h5', (p) => house(p.houses?.h5))}
+            {row('sevvai', (p) => sevvai(p))}
+            {row('rahuKetu', (p) => rahuKetu(p))}
+            {row('papa', (p) =>
+              t('porutham.chart.papaValue', { a: p.papa.simple, b: Math.round(p.papa.refined * 100) / 100 }),
             )}
-            {row('malefic', (p) => String(p.malefic))}
             {row('navamsa', (p, c) => (p.houses ? t(`rasi.${c.navamsaChart.lagnaRasi}`) : unknown))}
+            {row('nadi', (_, c) => t(`porutham.nadi.${c === bride ? result.nadi.bride : result.nadi.groom}`))}
+            {row('tree', (_, c) => tree(c, c === bride ? result.trees.bride : result.trees.groom))}
             {row('dasaNow', (_, c) => dasa(c))}
           </tbody>
         </table>
       </div>
-      {match.lagnaCount && (
-        <p className="note">
-          {t('porutham.chart.lagnaCount')}:{' '}
-          {t('porutham.chart.lagnaCountValue', {
-            a: match.lagnaCount.fromBride,
-            b: match.lagnaCount.fromGroom,
-          })}
-        </p>
-      )}
+      <ul>
+        {facts.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
     </>
   );
 }

@@ -56,7 +56,7 @@ md.push(
     )
     .join('; ')}. A Rakshasa bride with a count above ${tables.ganam.rakshasaBrideMiddleAbove} is 0.5.`,
   `3. **Mahendram** – counts ${tables.mahendram.goodCounts.join(', ')} → 1, else 0.`,
-  `4. **Stree Deergham** – count > ${tables.streeDeergham.goodAbove} → 1; ${tables.streeDeergham.mediumFrom}–${tables.streeDeergham.goodAbove} → 0.5; below → 0.`,
+  `4. **Stree Deergham** – count > ${tables.streeDeergham.goodAbove}, or the same star → 1; ${tables.streeDeergham.mediumFrom}–${tables.streeDeergham.goodAbove} → 0.5; below → 0.`,
   `5. **Yoni** – same animal 1; enemy pairs (${tables.yoni.enemyPairs.map((p) => p.join('–')).join(', ')}) 0; others ${tables.yoni.otherScore}.`,
   `6. **Rasi** – by rasi count: ${Object.entries(tables.rasi.scoreByCount)
     .map(([c, v]) => `${c}→${v}`)
@@ -67,7 +67,7 @@ md.push(
   `8. **Vasiyam** – ${Object.entries(tables.vasiyam.table)
     .map(([r, l]) => `${rasiTa(Number(r))} → ${l.map(rasiTa).join(', ')}`)
     .join('; ')}. Listed or same rasi 1, listed only in reverse 0.5, else 0.`,
-  '9. **Rajju** – different group 1; same group 0 (serious). Reduced by opposite direction (not head), the same good star, or strong 7th and 8th in both charts.',
+  '9. **Rajju** – different group 1; same group 0 (serious). Same star with the groom padam first: the same-star list decides instead (good 1, middle 0.5, avoid 0). A failure can be reduced only when one star rises and the other descends and both charts are healthy in the 7th and 8th.',
   '10. **Vedhai** – vedhai pair 0 (serious); else 1.',
   '',
   `**Reading of the total** when Rajju and Vedhai pass: ${tables.reading.goodFrom}+ good, ${tables.reading.averageFrom}–${tables.reading.goodFrom - 0.5} average, below ${tables.reading.averageFrom} weak. The final answer also compares the two charts (src/rules/porutham/chart.json).`,

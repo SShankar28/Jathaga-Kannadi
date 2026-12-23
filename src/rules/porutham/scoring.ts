@@ -1,6 +1,7 @@
 /**
- * scoring.ts – the 10 Tamil poruthams, plus the checks that go with them (nadi, the Manonmani
- * rule, same-star grading and what reduces a Rajju failure).
+ * scoring.ts – the 10 Tamil poruthams, plus the checks that go with them (nadi, milk trees, the
+ * Manonmani rule, same-star grading and the rising/falling side of a Rajju failure), as the owner's
+ * Thirumana Porutham guidebook gives them.
  *
  * Input: the bride's and groom's Moon star (0–26), Moon rasi (0–11) and, when known, pada. Pure: no
  * ephemeris needed, so all 27×27 star pairs can be tested directly. Counts go FROM the bride TO the
@@ -72,9 +73,16 @@ export interface PoruthamResult {
   criticalFailures: PoruthamId[];
   /** Set when both have the same star. */
   ekaNakshatram: EkaNakshatram | null;
-  /** Set when both are in the same rajju; `reducedBy` names the star-based reduction that applies. */
-  sameRajju: { group: RajjuGroup; reducedBy: 'direction' | 'sameStar' | null } | null;
+  /**
+   * Set when Rajju fails. `reducedBy` names the star-based reduction that could apply; it counts only
+   * when both charts are also healthy in the 7th and 8th (chartMatch.ts).
+   */
+  sameRajju: { group: RajjuGroup; reducedBy: 'direction' | null } | null;
   nadi: { bride: string; groom: string; warning: boolean };
+  /** Mara porutham: warning when neither star has a milk tree. */
+  trees: { bride: boolean; groom: boolean; warning: boolean };
+  /** Both in one rasi with one of the three neighbouring star pairs the book treats as middle. */
+  neighbourPair: boolean;
   /** One of Dinam/Ganam, one of Mahendram/Rasi/Nadi, and all of Yoni, Rajju, Vedhai. */
   manonmani: boolean;
   /** Advice on the order of the two stars or padams, when the tradition prefers the other order. */
@@ -88,6 +96,7 @@ const YONI = nakshatraData.yoni as { animal: string; sex: 'm' | 'f' }[];
 const RAJJU = nakshatraData.rajju as RajjuGroup[];
 const DIRECTION = nakshatraData.rajjuDirection as ('up' | 'down' | null)[];
 const NADI = nakshatraData.nadi as string[];
+const MILK = nakshatraData.milkTree as boolean[];
 const VEDHAI = nakshatraData.vedhaiGroups as number[][];
 const FRIENDSHIP = planetData.naturalFriendship as Record<
   string,
@@ -167,7 +176,8 @@ function mahendram(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
 function streeDeergham(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   const count = starCount(b.star, g.star);
   const t = tables.streeDeergham;
-  return starRow('streeDeergham', b, g, count > t.goodAbove ? 1 : count >= t.mediumFrom ? 0.5 : 0);
+  const good = count > t.goodAbove || (count === 1 && t.sameStarGood);
+  return starRow('streeDeergham', b, g, good ? 1 : count >= t.mediumFrom ? 0.5 : 0);
 }
 
 function yoni(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
@@ -197,8 +207,8 @@ function relation(from: string, to: string): Relation {
   return 'neutral';
 }
 
-/** How the two rasi lords stand: the same planet, friends both ways, any enmity, or in between. */
-function lords(b: number, g: number): 'same' | 'friends' | 'neutral' | 'enemies' {
+/** How two rasi lords stand: the same planet, friends both ways, any enmity, or in between. */
+export function lordBond(b: number, g: number): 'same' | 'friends' | 'neutral' | 'enemies' {
   const [x, y] = [rasiLord(b), rasiLord(g)];
   if (x === y) return 'same';
   const there = relation(x, y);
@@ -221,7 +231,7 @@ function rasi(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
     score = 0.5;
     reasonKey = reason(score);
   }
-  const bond = lords(b.rasi, g.rasi);
+  const bond = lordBond(b.rasi, g.rasi);
   if (t.friendlyLordsLift.includes(count) && (bond === 'same' || bond === 'friends')) {
     score = 0.5;
     reasonKey = 'porutham.reason.shashtashtakamLifted';
@@ -238,7 +248,7 @@ function rasi(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
 }
 
 function rasiAthipathi(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
-  const bond = lords(b.rasi, g.rasi);
+  const bond = lordBond(b.rasi, g.rasi);
   const [score, reasonKey]: [Score, string] = {
     same: [1, 'porutham.reason.sameLord'],
     friends: [1, 'porutham.reason.lordsFriends'],
@@ -273,15 +283,34 @@ function vasiyam(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   };
 }
 
+/**
+ * The same-star conditions: different padams, the groom's first. An unknown padam is not held
+ * against the match.
+ */
+export function sameStarOrderOk(b: MoonPlacement, g: MoonPlacement): boolean {
+  return b.pada === undefined || g.pada === undefined || g.pada < b.pada;
+}
+
+/**
+ * Same star: the same-star list replaces the usual rajju rule, when the padam conditions are met
+ * (good 1, middle 0.5, avoid 0).
+ */
 function rajju(b: MoonPlacement, g: MoonPlacement): PoruthamRow {
   const same = RAJJU[b.star] === RAJJU[g.star];
+  let score: Score = same ? 0 : 1;
+  let reasonKey = same ? 'porutham.reason.sameRajju' : 'porutham.reason.differentRajju';
+  if (b.star === g.star && sameStarOrderOk(b, g)) {
+    const grade = ekaGrade(b.star);
+    score = grade === 'good' ? 1 : grade === 'middle' ? 0.5 : 0;
+    reasonKey = `porutham.reason.eka.${grade}`;
+  }
   return {
     id: 'rajju',
-    score: same ? 0 : 1,
+    score,
     bride: [star(b.star), `rajju.${RAJJU[b.star]}`],
     groom: [star(g.star), `rajju.${RAJJU[g.star]}`],
-    reasonKey: same ? 'porutham.reason.sameRajju' : 'porutham.reason.differentRajju',
-    critical: same,
+    reasonKey,
+    critical: score === 0,
   };
 }
 
@@ -302,12 +331,10 @@ export function readingOf(total: number): Reading {
   return total >= t.goodFrom ? 'good' : total >= t.averageFrom ? 'average' : 'weak';
 }
 
-function rajjuDetail(b: MoonPlacement, g: MoonPlacement): PoruthamResult['sameRajju'] {
-  if (RAJJU[b.star] !== RAJJU[g.star]) return null;
+function rajjuDetail(b: MoonPlacement, g: MoonPlacement, failed: boolean): PoruthamResult['sameRajju'] {
+  if (!failed) return null;
   const [x, y] = [DIRECTION[b.star], DIRECTION[g.star]];
-  const reducedBy =
-    x && y && x !== y ? 'direction' : b.star === g.star && ekaGrade(b.star) === 'good' ? 'sameStar' : null;
-  return { group: RAJJU[b.star], reducedBy };
+  return { group: RAJJU[b.star], reducedBy: x && y && x !== y ? 'direction' : null };
 }
 
 export function scorePorutham(bride: MoonPlacement, groom: MoonPlacement): PoruthamResult {
@@ -339,8 +366,18 @@ export function scorePorutham(bride: MoonPlacement, groom: MoonPlacement): Porut
     score('yoni') > 0 &&
     score('rajju') > 0 &&
     score('vedhai') > 0;
+  const trees = {
+    bride: MILK[bride.star],
+    groom: MILK[groom.star],
+    warning: !MILK[bride.star] && !MILK[groom.star],
+  };
+  const neighbourPair =
+    sameRasi &&
+    tables.sameRasiNeighbours.pairs.some(
+      (p) => p.includes(bride.star) && p.includes(groom.star) && !sameStar,
+    );
   const orderNote =
-    sameStar && bride.pada !== undefined && groom.pada !== undefined && groom.pada >= bride.pada
+    sameStar && !sameStarOrderOk(bride, groom)
       ? 'boyPadaFirst'
       : !sameStar && sameRasi && groom.star > bride.star
         ? 'boyStarFirst'
@@ -351,8 +388,10 @@ export function scorePorutham(bride: MoonPlacement, groom: MoonPlacement): Porut
     reading: readingOf(total),
     criticalFailures: rows.filter((r) => r.critical).map((r) => r.id),
     ekaNakshatram: sameStar ? ekaGrade(bride.star) : null,
-    sameRajju: rajjuDetail(bride, groom),
+    sameRajju: rajjuDetail(bride, groom, score('rajju') === 0),
     nadi,
+    trees,
+    neighbourPair,
     manonmani,
     orderNote,
   };

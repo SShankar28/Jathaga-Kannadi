@@ -336,7 +336,34 @@
     "yogam.ms.durudhura",
     "yogam.sakatai",
     "yogam.saraswathi",
-    "yogam.lakshmi"
+    "yogam.lakshmi",
+    "tree.0",
+    "tree.1",
+    "tree.2",
+    "tree.3",
+    "tree.4",
+    "tree.5",
+    "tree.6",
+    "tree.7",
+    "tree.8",
+    "tree.9",
+    "tree.10",
+    "tree.11",
+    "tree.12",
+    "tree.13",
+    "tree.14",
+    "tree.15",
+    "tree.16",
+    "tree.17",
+    "tree.18",
+    "tree.19",
+    "tree.20",
+    "tree.21",
+    "tree.22",
+    "tree.23",
+    "tree.24",
+    "tree.25",
+    "tree.26"
   ],
   "terms": {
     "planet.Sun": {
@@ -2018,6 +2045,141 @@
       "en": "Lakshmi yogam",
       "ta": "லட்சுமி யோகம்",
       "tanglish": "Latchumi yogam"
+    },
+    "tree.0": {
+      "en": "Etti",
+      "ta": "எட்டி",
+      "tanglish": "Etti"
+    },
+    "tree.1": {
+      "en": "Nelli",
+      "ta": "நெல்லி",
+      "tanglish": "Nelli"
+    },
+    "tree.2": {
+      "en": "Athi",
+      "ta": "அத்தி",
+      "tanglish": "Aththi"
+    },
+    "tree.3": {
+      "en": "Naval",
+      "ta": "நாவல்",
+      "tanglish": "Naaval"
+    },
+    "tree.4": {
+      "en": "Karungali",
+      "ta": "கருங்காலி",
+      "tanglish": "Karungaali"
+    },
+    "tree.5": {
+      "en": "Sengarungali",
+      "ta": "செங்கருங்காலி",
+      "tanglish": "Sengarungaali"
+    },
+    "tree.6": {
+      "en": "Moongil",
+      "ta": "மூங்கில்",
+      "tanglish": "Moongil"
+    },
+    "tree.7": {
+      "en": "Arasu",
+      "ta": "அரசு",
+      "tanglish": "Arasu"
+    },
+    "tree.8": {
+      "en": "Punnai",
+      "ta": "புன்னை",
+      "tanglish": "Punnai"
+    },
+    "tree.9": {
+      "en": "Aal",
+      "ta": "ஆல்",
+      "tanglish": "Aal"
+    },
+    "tree.10": {
+      "en": "Palaa",
+      "ta": "பலா",
+      "tanglish": "Palaa"
+    },
+    "tree.11": {
+      "en": "Alari",
+      "ta": "அலரி",
+      "tanglish": "Alari"
+    },
+    "tree.12": {
+      "en": "Velam",
+      "ta": "வேலம்",
+      "tanglish": "Velam"
+    },
+    "tree.13": {
+      "en": "Vilvam",
+      "ta": "வில்வம்",
+      "tanglish": "Vilvam"
+    },
+    "tree.14": {
+      "en": "Marutham",
+      "ta": "மருதம்",
+      "tanglish": "Marudham"
+    },
+    "tree.15": {
+      "en": "Vila",
+      "ta": "விளா",
+      "tanglish": "Vilaa"
+    },
+    "tree.16": {
+      "en": "Magil",
+      "ta": "மகிழ்",
+      "tanglish": "Magizh"
+    },
+    "tree.17": {
+      "en": "Piraai",
+      "ta": "பிராய்",
+      "tanglish": "Piraay"
+    },
+    "tree.18": {
+      "en": "Maa",
+      "ta": "மா",
+      "tanglish": "Maa"
+    },
+    "tree.19": {
+      "en": "Vanji",
+      "ta": "வஞ்சி",
+      "tanglish": "Vanji"
+    },
+    "tree.20": {
+      "en": "Palaa",
+      "ta": "பலா",
+      "tanglish": "Palaa"
+    },
+    "tree.21": {
+      "en": "Erukku",
+      "ta": "எருக்கு",
+      "tanglish": "Erukku"
+    },
+    "tree.22": {
+      "en": "Vanni",
+      "ta": "வன்னி",
+      "tanglish": "Vanni"
+    },
+    "tree.23": {
+      "en": "Kadambu",
+      "ta": "கடம்பு",
+      "tanglish": "Kadambu"
+    },
+    "tree.24": {
+      "en": "Thema",
+      "ta": "தேமா",
+      "tanglish": "Themaa"
+    },
+    "tree.25": {
+      "en": "Vembu",
+      "ta": "வேம்பு",
+      "tanglish": "Vembu"
+    },
+    "tree.26": {
+      "en": "Iluppai",
+      "ta": "இலுப்பை",
+      "tanglish": "Iluppai"
     }
   }
 }

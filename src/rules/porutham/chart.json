@@ -1,22 +1,45 @@
 {
-  "_about": "Chart-level matching and the final answer (suitable / with caution / not advised).",
+  "_about": "Full chart matching and the final answer (suitable / with caution / not advised). Planet names are the engine ids; house numbers are whole-sign from the reference.",
   "reviewStatus": "pending",
-  "source": "Owner's guidebook (Dec 2026), Part 7: chart-level matching and final decision method.",
-  "maleficPoints": {
+  "source": "Owner's Thirumana Porutham guidebook (23 Dec 2026), Parts 6 and 7. The book calls the healthy/mixed/weak rating, the warning weights, the papa samyam range and the three-answer method its own working method.",
+  "marriageHouses": {
+    "lordGoodHouses": [1, 4, 5, 7, 9, 10, 11],
+    "lordBadHouses": [6, 8, 12],
+    "clearBy": 2,
+    "note": "Healthy: strengths outnumber weaknesses by 2 or more, or there is a strength and no weakness. Weak: weaknesses outnumber strengths by 2 or more. Otherwise mixed."
+  },
+  "papaSamyam": {
     "planets": ["Sun", "Mars", "Saturn", "Rahu", "Ketu"],
     "houses": [1, 2, 4, 7, 8, 12],
     "weights": { "lagna": 1, "moon": 0.5, "venus": 0.25 },
-    "note": "The groom's total should be equal or a little higher. The book gives no upper limit, so none is applied."
+    "dignity": { "exalted": 0, "own": 0.5, "friend": 0.75, "other": 1, "debilitated": 1.25 },
+    "balancedFrom": -0.5,
+    "balancedTo": 1.5,
+    "note": "Groom's total minus bride's. The warning uses the simple count; the refined count (dignity) is shown beside it."
   },
-  "lagnaAvoidCounts": [6, 8],
+  "rahuKetuAxes": [
+    [1, 7],
+    [2, 8],
+    [5, 11]
+  ],
+  "lagnaWatch": { "moderate": [6, 8], "light": [2, 12] },
+  "rasiCountsWithUnfriendlyLords": [2, 6, 8],
+  "lowScoreBelow": 5,
+  "moderateForCaution": 2,
+  "moderateForNotAdvised": 4,
   "dasaSandhi": {
     "yearsAhead": 40,
+    "earlyYears": 10,
     "seriousDays": 183,
-    "cautionDays": 366,
-    "note": "Both major dasas changing within 6 months is serious; within 1 year is a caution."
+    "noteDays": 366,
+    "note": "Gap under 6 months: serious within the first 10 years, moderate later. 6 to 12 months is a note. If both incoming dasas are good for their lagnams it is treated as reduced."
   },
-  "suitableScore": 5,
-  "seriousForNotAdvised": 2,
-  "otherwise": "caution",
-  "otherwiseNote": "The book's table does not cover every case, e.g. one serious warning with charts that are only mixed. Those are answered 'with caution'."
+  "sameDasa": {
+    "planets": ["Rahu", "Ketu", "Saturn"],
+    "lordOfHouses": [6, 8, 12],
+    "unlessAlsoLordOf": [1, 5, 9],
+    "years": 5,
+    "withinYears": 10,
+    "note": "'Many years at once' read as 5 or more years of overlap within the next 10."
+  }
 }

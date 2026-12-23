@@ -95,9 +95,10 @@ describe('porutham', () => {
     expect(byRasi(10, 4, 'vasiyam').score).toBe(0);
   });
 
-  it('rajju fails exactly when both stars are in the same rajju group, and is critical', () => {
+  it('rajju fails exactly when two different stars share a rajju group, and is critical', () => {
     for (let b = 0; b < 27; b++)
       for (let g = 0; g < 27; g++) {
+        if (b === g) continue;
         const r = row(b, g, 'rajju');
         const same = nakshatraData.rajju[b] === nakshatraData.rajju[g];
         expect(r.score).toBe(same ? 0 : 1);
@@ -106,13 +107,40 @@ describe('porutham', () => {
     expect(row(4, 22, 'rajju').score).toBe(0); // Mirugaseeridam–Avittam: both head
   });
 
-  it('rajju reductions: opposite direction or the same good star, never for the head group', () => {
+  it('same star: the same-star list replaces the rajju rule when the groom padam comes first', () => {
+    expect([row(3, 3, 'rajju').score, row(0, 0, 'rajju').score, row(1, 1, 'rajju').score]).toEqual([
+      1, 0.5, 0,
+    ]);
+    const rohini = (bride: number, groom: number) =>
+      pick({ star: 3, rasi: 1, pada: bride }, { star: 3, rasi: 1, pada: groom }, 'rajju');
+    expect(rohini(3, 1).score).toBe(1); // the book's Example 5
+    expect(rohini(1, 3).critical).toBe(true);
+    expect(rohini(2, 2).critical).toBe(true);
+    expect(row(3, 3, 'streeDeergham').score).toBe(1);
+  });
+
+  it('a rising and a falling star is the only star-based rajju reduction', () => {
     const rajju = (b: number, g: number) => scorePorutham(place(b), place(g)).sameRajju;
     expect(rajju(3, 5)?.reducedBy).toBe('direction'); // Rohini up, Thiruvathirai down
     expect(rajju(3, 21)?.reducedBy).toBeNull(); // Rohini and Thiruvonam both up
-    expect(rajju(3, 3)?.reducedBy).toBe('sameStar');
     expect(rajju(4, 13)?.reducedBy).toBeNull(); // head
     expect(rajju(0, 1)).toBeNull();
+    expect(rajju(3, 3)).toBeNull(); // same good star: not a failure
+  });
+
+  it('mara porutham warns only when neither star has a milk tree', () => {
+    const trees = (b: number, g: number) => scorePorutham(place(b), place(g)).trees;
+    expect(nakshatraData.milkTree.filter(Boolean)).toHaveLength(15);
+    expect(trees(0, 1).warning).toBe(true); // Etti and Nelli
+    expect(trees(0, 2).warning).toBe(false); // Athi is a milk tree
+  });
+
+  it('flags the three neighbouring pairs in one rasi', () => {
+    const pair = (b: number, g: number, rasi: number) =>
+      scorePorutham({ star: b, rasi }, { star: g, rasi }).neighbourPair;
+    expect(pair(1, 2, 0)).toBe(true); // Bharani–Karthigai
+    expect(pair(8, 7, 3)).toBe(true); // Ayilyam–Poosam
+    expect(pair(0, 1, 0)).toBe(false);
   });
 
   it('vedhai pairs fail both ways, including the Mirugaseeridam–Chithirai–Avittam triple', () => {
@@ -152,6 +180,18 @@ describe('porutham', () => {
   it('the guidebook star examples total 5 and 8.5', () => {
     expect(scorePorutham(place(21, 9), place(3)).total).toBe(5);
     expect(scorePorutham(place(11, 5), place(3)).total).toBe(8.5);
+  });
+
+  it('the book: a high score that fails, a vedhai pair and a same-star pair (Examples 2, 4, 5)', () => {
+    const two = scorePorutham({ star: 12, rasi: 5 }, { star: 3, rasi: 1 });
+    expect(two.rows.map((r) => r.score)).toEqual([0, 0.5, 1, 1, 0.5, 1, 1, 1, 0, 1]);
+    expect([two.total, two.criticalFailures]).toEqual([7, ['rajju']]);
+    const four = scorePorutham({ star: 2, rasi: 0 }, { star: 15, rasi: 7 });
+    expect(four.rows.map((r) => r.score)).toEqual([0, 1, 0, 1, 0.5, 0.5, 1, 1, 0, 0]);
+    expect([four.total, four.criticalFailures]).toEqual([5, ['rajju', 'vedhai']]);
+    const five = scorePorutham({ star: 3, rasi: 1, pada: 3 }, { star: 3, rasi: 1, pada: 1 });
+    expect(five.criticalFailures).toEqual([]);
+    expect([five.rows[0].score, five.rows[8].score, five.orderNote]).toEqual([1, 1, null]);
   });
 
   it('says when the tradition prefers the other order', () => {
