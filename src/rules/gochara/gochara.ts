@@ -44,7 +44,8 @@ export interface SaturnPeriod {
 }
 
 type Settings = Chart['settings'];
-const GOOD = cfg.good as Record<GrahaId, Record<string, number>>;
+/** Good house → its vedhai house, or null where none is given (Rahu and Ketu). */
+const GOOD = cfg.good as Record<GrahaId, Record<string, number | null>>;
 const SATURN = cfg.saturn as Record<string, { kind: SaturnKind; phase?: SaturnPhase }>;
 const YEAR = 365.25;
 
@@ -73,7 +74,8 @@ export function vedhaStatus(
   const blocker = (house: number) =>
     others.find((o) => o.id !== id && o.house === house && !noVedha(id, o.id));
   if (String(h) in table) {
-    const b = blocker(table[String(h)]);
+    const vedhaHouse = table[String(h)];
+    const b = vedhaHouse === null ? undefined : blocker(vedhaHouse);
     return b
       ? { status: 'goodObstructed', vedha: { by: b.id, house: b.house } }
       : { status: 'good', vedha: null };

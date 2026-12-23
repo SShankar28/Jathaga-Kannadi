@@ -1,9 +1,9 @@
 {
-  "_about": "Rahu-Ketu (Sarpa / Naga) dosham: Rahu or Ketu in one of `houses` from lagna (present) or only from the Moon (partial).",
+  "_about": "Rahu-Ketu (Sarpa / Naga) dosham: Rahu or Ketu in one of `houses` from the lagnam.",
   "reviewStatus": "pending",
-  "source": "Owner's guidebook (Dec 2026), Part 6 – reviewer to confirm.",
+  "source": "Owner's guidebook (Dec 2026), Part 6: 1st, 2nd, 5th, 7th or 8th from lagnam. Some add the 4th and 12th (not used).",
   "houses": [1, 2, 5, 7, 8],
-  "references": ["lagna", "moon"],
+  "references": ["lagna"],
   "cancellations": [],
   "note": "No cancellation list yet – to be supplied by the owner's astrologer.",
   "_lighter": "Jupiter's aspect on the node, or a strong lord of the node's rasi (own, exalted or moolatrikona), is mentioned as making it lighter. The status is not changed."

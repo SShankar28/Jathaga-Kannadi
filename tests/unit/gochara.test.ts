@@ -62,10 +62,21 @@ describe('gochara rules', () => {
     const cfg = (await import('../../src/rules/gochara/gochara.json')).default;
     for (const [id, table] of Object.entries(cfg.good)) {
       for (const [g, v] of Object.entries(table)) {
-        for (const h of [Number(g), v]) expect(h >= 1 && h <= 12, `${id} ${g}→${v}`).toBe(true);
+        expect(Number(g) >= 1 && Number(g) <= 12, `${id} ${g}`).toBe(true);
+        // The book gives no vedhai for Rahu and Ketu.
+        if (id === 'Rahu' || id === 'Ketu') {
+          expect(v).toBeNull();
+          continue;
+        }
+        expect(v! >= 1 && v! <= 12, `${id} ${g}→${v}`).toBe(true);
         expect(v, `${id} ${g}`).not.toBe(Number(g));
       }
     }
+  });
+  it('follows the book’s vedhai pairs for Sukran, and never blocks Rahu', () => {
+    expect(vedhaStatus('Venus', 11, [{ id: 'Sun', house: 3 }]).status).toBe('goodObstructed');
+    expect(vedhaStatus('Venus', 12, [{ id: 'Sun', house: 6 }]).status).toBe('goodObstructed');
+    expect(vedhaStatus('Rahu', 3, [{ id: 'Sun', house: 12 }]).status).toBe('good');
   });
 });
 

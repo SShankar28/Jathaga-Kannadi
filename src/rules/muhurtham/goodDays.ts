@@ -1,14 +1,15 @@
 /**
- * goodDays.ts – the good-day (muhurtham) filter from the owner's methodology document: test every
- * day of a date range at the planned local time and place, keep the days that pass all checks –
- * waxing thithi 2–13 without 4, 8, 9; no chandrashtamam for anyone; tara balam for each person;
- * a preferred weekday (optional); the time outside Rahu kalam (and optionally Yamagandam) – then
- * put the days with an especially auspicious star first. Tables in goodDays.json (pending review).
+ * goodDays.ts – the good-day filter of the owner's guidebook (Part 1): test every day of a date
+ * range at the planned local time and place, keep the days that pass all checks – no Rikthai,
+ * Ashtami, Navami or Amavasai thithi; no bad yogam; no Bhadrai or fixed karanam; no chandrashtamam
+ * and a good tharabalam for everyone; a preferred weekday (optional); the time outside Rahu kalam and
+ * Yamagandam – then put first the days with the most supports: Amirtha siddhi yogam, a star facing the
+ * right way for the event, a good Gowri slot and a preferred horai. Tables in goodDays.json.
  *
  * People are given by birth star (0–26) and Moon rasi (0–11) only: nothing else is needed.
  */
 import type { Ephemeris } from '../../engine/ephemeris';
-import { computePanchangam } from '../../engine/panchangam';
+import { computePanchangam, gowriGood, gowriRow, horaiLord, horaiPreferred } from '../../engine/panchangam';
 import { resolveBirthTime } from '../../engine/time';
 import { transitPosition } from '../../engine/transit';
 import type { Place, Settings, TimeResolution } from '../../engine/types';
@@ -30,9 +31,22 @@ export interface GoodDaysQuery {
   /** Keep only Monday, Wednesday, Thursday and Friday. */
   preferredWeekdaysOnly: boolean;
   avoidYamagandam: boolean;
+  /** Event id; some events prefer stars of one direction (nokku). */
+  event?: string;
 }
 
-export type Fail = 'thithi' | 'chandrashtamam' | 'tara' | 'weekday' | 'rahuKalam' | 'yamagandam' | 'time';
+export type Fail =
+  | 'thithi'
+  | 'yogam'
+  | 'karanam'
+  | 'chandrashtamam'
+  | 'tara'
+  | 'weekday'
+  | 'rahuKalam'
+  | 'yamagandam'
+  | 'time';
+export type Support = 'amirtha' | 'nokku' | 'gowri' | 'horai';
+export type Nokku = 'mel' | 'keezh' | 'sama';
 
 export interface DayCheck {
   date: { year: number; month: number; day: number };
@@ -44,7 +58,10 @@ export interface DayCheck {
   moonRasi: number;
   /** Tara (1–9) of the day for each person, in order. */
   taras: number[];
-  bonus: boolean;
+  supports: Support[];
+  /** Gowri slot and horai lord at the planned time; null in polar regions. */
+  gowri: string | null;
+  horai: string | null;
   rahuKalam: { startJdUt: number; endJdUt: number } | null;
   fails: Fail[];
 }
@@ -55,14 +72,16 @@ export function taraOf(birthStar: number, dayStar: number): { count: number; tar
   return { count, tara: count % 9 === 0 ? 9 : count % 9 };
 }
 
-export function taraFails(birthStar: number, dayStar: number): boolean {
-  const { count, tara } = taraOf(birthStar, dayStar);
-  return count === 1 || t.taraBad.includes(tara);
-}
+export const taraFails = (birthStar: number, dayStar: number) =>
+  t.taraBad.includes(taraOf(birthStar, dayStar).tara);
+
+export const nokkuOf = (star: number): Nokku =>
+  (['mel', 'keezh', 'sama'] as const).find((n) => t.nokku[n].includes(star))!;
+export const soolamOf = (weekday: number) => t.soolam[weekday];
 
 export const isChandrashtamam = (person: Person, moonRasi: number) => moonRasi === (person.rasi + 7) % 12;
 
-export const thithiAllowed = (thithi: number) => t.thithiAllowed.includes(thithi);
+export const thithiAllowed = (thithi: number) => !t.thithiAvoid.includes(thithi);
 
 const within = (jd: number, w: { startJdUt: number; endJdUt: number } | null) =>
   !!w && jd >= w.startJdUt && jd < w.endJdUt;
@@ -71,6 +90,30 @@ const within = (jd: number, w: { startJdUt: number; endJdUt: number } | null) =>
 export function addDays(d: { year: number; month: number; day: number }, n: number) {
   const x = new Date(Date.UTC(d.year, d.month - 1, d.day + n));
   return { year: x.getUTCFullYear(), month: x.getUTCMonth() + 1, day: x.getUTCDate() };
+}
+
+/**
+ * The Gowri slot and horai lord at a moment. After sunset the night row applies; before sunrise the
+ * moment belongs to the previous weekday.
+ */
+export function gowriAndHorai(
+  jd: number,
+  p: {
+    sunriseJdUt: number | null;
+    sunsetJdUt: number | null;
+    nextSunriseJdUt: number | null;
+    vaaram: number;
+  },
+): { gowri: string; horai: string } | null {
+  const { sunriseJdUt: rise, sunsetJdUt: set, nextSunriseJdUt: next, vaaram } = p;
+  if (rise === null || set === null || next === null || jd < rise) return null;
+  const day = jd < set;
+  const [from, to] = day ? [rise, set] : [set, next];
+  const slot = Math.min(7, Math.floor(((jd - from) / (to - from)) * 8));
+  return {
+    gowri: gowriRow(vaaram, day ? 'day' : 'night')[slot],
+    horai: horaiLord(vaaram, Math.floor((jd - rise) * 24)),
+  };
 }
 
 export function checkDay(
@@ -96,7 +139,9 @@ export function checkDay(
       star: 0,
       moonRasi: 0,
       taras: [],
-      bonus: false,
+      supports: [],
+      gowri: null,
+      horai: null,
       rahuKalam: null,
       fails: ['time'],
     };
@@ -107,11 +152,20 @@ export function checkDay(
   const star = p.nakshatram.index;
   const fails: Fail[] = [];
   if (!thithiAllowed(thithi)) fails.push('thithi');
+  if (t.yogamAvoid.includes(p.yogam.index)) fails.push('yogam');
+  if (t.karanamAvoid.includes(p.karanam.index)) fails.push('karanam');
   if (q.people.some((x) => isChandrashtamam(x, moonRasi))) fails.push('chandrashtamam');
   if (q.people.some((x) => taraFails(x.star, star))) fails.push('tara');
   if (q.preferredWeekdaysOnly && !t.preferredWeekdays.includes(p.civilWeekday)) fails.push('weekday');
   if (within(time.jdUt, p.rahuKalam)) fails.push('rahuKalam');
   if (q.avoidYamagandam && within(time.jdUt, p.yamagandam)) fails.push('yamagandam');
+  const hour = gowriAndHorai(time.jdUt, p);
+  const supports: Support[] = [];
+  if (t.amirthaSiddhi[p.vaaram] === star) supports.push('amirtha');
+  const facing = (t.eventNokku as Record<string, string>)[q.event ?? ''];
+  if (facing && facing === nokkuOf(star)) supports.push('nokku');
+  if (hour && gowriGood(hour.gowri)) supports.push('gowri');
+  if (hour && horaiPreferred(hour.horai)) supports.push('horai');
   return {
     date,
     time,
@@ -120,13 +174,15 @@ export function checkDay(
     star,
     moonRasi,
     taras: q.people.map((x) => taraOf(x.star, star).tara),
-    bonus: t.bonusStars.includes(star),
+    supports,
+    gowri: hour?.gowri ?? null,
+    horai: hour?.horai ?? null,
     rahuKalam: p.rahuKalam,
     fails,
   };
 }
 
-/** Every day of the range, checked; `good` holds the passing days, bonus stars first, then by date. */
+/** Every day of the range, checked; `good` holds the passing days, most supports first, then by date. */
 export function goodDays(
   eph: Ephemeris,
   q: GoodDaysQuery,
@@ -136,6 +192,6 @@ export function goodDays(
   const all = Array.from({ length: n }, (_, i) => checkDay(eph, q, addDays(q.start, i), settings));
   const good = all
     .filter((d) => d.fails.length === 0)
-    .sort((a, b) => Number(b.bonus) - Number(a.bonus) || a.time!.jdUt - b.time!.jdUt);
+    .sort((a, b) => b.supports.length - a.supports.length || a.time!.jdUt - b.time!.jdUt);
   return { all, good };
 }

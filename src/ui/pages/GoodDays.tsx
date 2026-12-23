@@ -10,7 +10,7 @@ import type { Ephemeris } from '../../engine/ephemeris';
 import { DEFAULT_SETTINGS } from '../../engine/settings';
 import type { Place } from '../../engine/types';
 import { thithiKey } from '../../i18n/t';
-import { goodDays, type DayCheck, type Person } from '../../rules/muhurtham/goodDays';
+import { goodDays, nokkuOf, soolamOf, type DayCheck, type Person } from '../../rules/muhurtham/goodDays';
 import { PlaceSearch } from '../components/PlaceSearch';
 import { formatCivilDate, formatJdTime } from '../format';
 import { useI18n } from '../i18nContext';
@@ -18,7 +18,7 @@ import { useI18n } from '../i18nContext';
 const CHENNAI: Place = { name: 'Chennai', latitude: 13.0878, longitude: 80.2785, timeZone: 'Asia/Kolkata' };
 const STARS = Array.from({ length: 27 }, (_, i) => i);
 const RANGES = [30, 60, 90, 180, 365];
-const EVENTS = ['proposal', 'launch', 'enrolment', 'travel', 'other'];
+const EVENTS = ['proposal', 'launch', 'enrolment', 'travel', 'vehicle', 'building', 'digging', 'other'];
 const TARA_NAMES = [
   '',
   'janma',
@@ -63,7 +63,7 @@ export function GoodDays({
   const [clock, setClock] = useState('10:00');
   const [event, setEvent] = useState('proposal');
   const [weekdays, setWeekdays] = useState(true);
-  const [yama, setYama] = useState(false);
+  const [yama, setYama] = useState(true);
   const [result, setResult] = useState<{ all: DayCheck[]; good: DayCheck[]; people: Person[] } | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -91,6 +91,7 @@ export function GoodDays({
             people: ps,
             preferredWeekdaysOnly: weekdays,
             avoidYamagandam: yama,
+            event,
           },
           DEFAULT_SETTINGS,
         ),
@@ -113,7 +114,13 @@ export function GoodDays({
       <div className="card">
         <label className="field">
           {t('good.event')}
-          <select value={event} onChange={(e) => setEvent(e.target.value)}>
+          <select
+            value={event}
+            onChange={(e) => {
+              setEvent(e.target.value);
+              setResult(null);
+            }}
+          >
             {EVENTS.map((e) => (
               <option key={e} value={e}>
                 {t(`good.event.${e}`)}
@@ -265,11 +272,30 @@ export function GoodDays({
                       </td>
                       <td>
                         {t(`nakshatra.${d.star}`)}
-                        {d.bonus && <span className="tag good">{t('good.bonus')}</span>}
+                        <br />
+                        <span className="muted">{t(`good.nokku.${nokkuOf(d.star)}`)}</span>
+                        {d.supports.map((s) => (
+                          <span key={s} className="tag good">
+                            {t(`good.support.${s}`)}
+                          </span>
+                        ))}
+                        {d.gowri && d.horai && (
+                          <span className="muted">
+                            <br />
+                            {t('good.hour', { gowri: t(`gowri.${d.gowri}`), horai: t(`planet.${d.horai}`) })}
+                          </span>
+                        )}
+                        {(event === 'travel' || event === 'vehicle') && (
+                          <span className="muted">
+                            <br />
+                            {t('good.soolam', { direction: t(`good.direction.${soolamOf(d.weekday)}`) })}
+                          </span>
+                        )}
                       </td>
                       <td>{t(`rasi.${d.moonRasi}`)}</td>
                       <td>
-                        {t('paksham.valarpirai')} {t(thithiKey(d.thithi - 1))}
+                        {t(d.thithi <= 15 ? 'paksham.valarpirai' : 'paksham.theipirai')}{' '}
+                        {t(thithiKey(d.thithi - 1))}
                       </td>
                       <td>
                         {d.taras
