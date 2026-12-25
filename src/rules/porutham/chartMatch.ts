@@ -126,25 +126,17 @@ const planet = (c: Chart, id: PlanetId) => c.planets.find((p) => p.id === id)!;
  * placement counted only from Sukran is light; the book's reductions make any placement light.
  */
 export function sevvaiOf(chart: Chart): PersonMatch['sevvai'] {
-  const v = new ChartView(chart);
   const placements = sevvaiPlacements(chart).filter(
     (p) => known(chart) || SEVVAI_REFS_WITHOUT_TIME.includes(p.ref),
   );
-  const open = placements.filter((p) => !p.checks.some((c) => c.id === 'houseSign' && c.applied));
-  const mars = v.p('Mars');
-  const reducers: string[] = [];
-  if (['exalted', 'moolatrikona', 'ownSign'].includes(dignityOf('Mars', mars.longitude).dignity))
-    reducers.push('ownOrExalted');
-  if ([3, 4, 10].includes(mars.rasi)) reducers.push('kadagamSimmam');
-  if (v.p('Jupiter').rasi === mars.rasi || v.p('Moon').rasi === mars.rasi) reducers.push('joined');
-  if (v.aspects('Jupiter', mars.rasi)) reducers.push('guruAspect');
-  if (known(chart) && (['Jupiter', 'Venus'] as const).some((id) => v.house(id) === 1))
-    reducers.push('lagnaBenefic');
+  const open = placements.filter((p) => !p.cancelled);
+  const reducers = [...new Set(open.flatMap((p) => p.checks.filter((c) => c.applied).map((c) => c.id)))];
+  // The guide: medium (from Chandran) reads as reduced if any reduction applies, otherwise as full.
   const level: SevvaiLevel = !open.length
     ? 'none'
-    : reducers.length || open.every((p) => p.ref === 'venus')
-      ? 'reduced'
-      : 'full';
+    : open.some((p) => !p.reduced && p.ref !== 'venus')
+      ? 'full'
+      : 'reduced';
   return { level, placements, reducers };
 }
 

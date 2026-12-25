@@ -1,20 +1,16 @@
 /**
- * StrengthView.tsx – the Strength tab (build spec §5.7): Ashtakavarga (each planet's bindus per rasi
- * and the Sarvashtakavarga total) and the Sripati bhava chart (bhava middles and starts, and planets
- * whose bhava differs from their rasi house). Shadbala joins here once it is matched against JHora.
+ * StrengthView.tsx – the Strength tab, the guide's Part 4: each bhavam judged from four sides, and
+ * Ashtakavargam (each graham's bindus per rasi and the Sarvashtakavargam total).
  */
 import { useMemo } from 'react';
-import { computeBhavaChart } from '../../engine/bhava';
-import type { Ephemeris } from '../../engine/ephemeris';
 import { AV_PLANETS, computeAshtakavarga } from '../../engine/strength/ashtakavarga';
 import type { Chart } from '../../engine/types';
-import { formatDegree } from '../format';
 import { useI18n } from '../i18nContext';
 import { JudgementView } from './JudgementView';
 
 const RASIS = Array.from({ length: 12 }, (_, i) => i);
 
-export function StrengthView({ chart, eph, print }: { chart: Chart; eph: Ephemeris; print?: boolean }) {
+export function StrengthView({ chart, print }: { chart: Chart; print?: boolean }) {
   const { t } = useI18n();
   const av = useMemo(() => {
     const rasiOf = (id: string) => chart.planets.find((p) => p.id === id)!.rasi;
@@ -29,9 +25,6 @@ export function StrengthView({ chart, eph, print }: { chart: Chart; eph: Ephemer
       Lagna: chart.lagna.rasi,
     });
   }, [chart]);
-  const bhava = useMemo(() => computeBhavaChart(chart, eph), [chart, eph]);
-  const pos = (lon: number) => `${t(`rasiShort.${Math.floor(lon / 30) % 12}`)} ${formatDegree(lon % 30)}`;
-  const moved = bhava.planets.filter((p) => p.bhava !== p.rasiHouse);
 
   return (
     <div className="strength">
@@ -77,51 +70,6 @@ export function StrengthView({ chart, eph, print }: { chart: Chart; eph: Ephemer
         </table>
       </div>
       <p className="note">{t('strength.av.savNote')}</p>
-
-      <h3>{t('strength.bhava.title')}</h3>
-      <p className="note">{t('strength.bhava.note')}</p>
-      <div className="table-scroll">
-        <table className="data">
-          <thead>
-            <tr>
-              <th>{t('col.house')}</th>
-              <th>{t('strength.bhava.start')}</th>
-              <th>{t('strength.bhava.middle')}</th>
-              <th>{t('strength.bhava.planets')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bhava.madhya.map((m, i) => (
-              <tr key={i}>
-                <th scope="row">{i + 1}</th>
-                <td className="num">{pos(bhava.sandhi[i])}</td>
-                <td className="num">{pos(m)}</td>
-                <td>
-                  {bhava.planets
-                    .filter((p) => p.bhava === i + 1)
-                    .map((p) => t(`planetShort.${p.id}`))
-                    .join(' ') || '—'}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p>
-        {moved.length
-          ? t('strength.bhava.moved', {
-              list: moved
-                .map((p) =>
-                  t('strength.bhava.movedItem', {
-                    planet: t(`planet.${p.id}`),
-                    from: p.rasiHouse,
-                    to: p.bhava,
-                  }),
-                )
-                .join(', '),
-            })
-          : t('strength.bhava.none')}
-      </p>
     </div>
   );
 }

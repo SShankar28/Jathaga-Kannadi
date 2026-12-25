@@ -37,21 +37,13 @@ export function navamsaRasiShortcut(longitude: number): number {
 // Phase 4: the other divisional charts (BPHS ch. 6, Parashari; pending review – DECISIONS W1–W3)
 // ---------------------------------------------------------------------------
 
-export const VARGAS = [1, 2, 3, 4, 7, 9, 10, 12, 16, 20, 24, 27, 30, 40, 45, 60] as const;
+/** The charts the guide's Part 3 lists: Rasi, Horai, Drekkanam, D4, D7, Navamsam, D10, D12, D30. */
+export const VARGAS = [1, 2, 3, 4, 7, 9, 10, 12, 30] as const;
 export type Varga = (typeof VARGAS)[number];
 
 const isOdd = (rasi: number) => rasi % 2 === 0; // Mesham (0) is the 1st, an odd sign
-const MESHAM = 0;
 const KADAGAM = 3;
 const SIMMAM = 4;
-const THULAM = 6;
-const DHANUSU = 8;
-
-/** Starting sign by modality: [movable, fixed, dual]. */
-function byModality(rasi: number, starts: [number, number, number]): number {
-  const m = rasiModality(rasi);
-  return m === 'movable' ? starts[0] : m === 'fixed' ? starts[1] : starts[2];
-}
 
 /**
  * Rasi (0–11) of a sidereal longitude in the given divisional chart.
@@ -59,17 +51,9 @@ function byModality(rasi: number, starts: [number, number, number]): number {
  *  D3 Drekkana: the sign, the 5th, the 9th.            D4 Chaturthamsa: the sign, 4th, 7th, 10th.
  *  D7 Saptamsa: odd from the sign, even from the 7th.  D9 Navamsa: see navamsaRasi.
  *  D10 Dasamsa: odd from the sign, even from the 9th.  D12 Dwadasamsa: from the sign.
- *  D16 Shodasamsa: movable from Mesham, fixed from Simmam, dual from Dhanusu.
- *  D20 Vimsamsa: movable from Mesham, fixed from Dhanusu, dual from Simmam.
- *  D24 Chaturvimsamsa: odd from Simmam, even from Kadagam.
- *  D27 Bhamsa: fire signs from Mesham, earth from Kadagam, air from Thulam, water from Magaram
- *      (the same as counting 27 parts per sign continuously round the zodiac).
  *  D30 Trimsamsa (unequal): odd 0–5 Mesham (Mars), 5–10 Kumbam (Saturn), 10–18 Dhanusu (Jupiter),
  *      18–25 Mithunam (Mercury), 25–30 Thulam (Venus); even 0–5 Rishabam (Venus), 5–12 Kanni (Mercury),
  *      12–20 Meenam (Jupiter), 20–25 Magaram (Saturn), 25–30 Viruchigam (Mars).
- *  D40 Khavedamsa: odd from Mesham, even from Thulam.
- *  D45 Akshavedamsa: movable from Mesham, fixed from Simmam, dual from Dhanusu.
- *  D60 Shashtiamsa: from the sign itself.
  */
 export function vargaRasi(division: Varga, longitude: number): number {
   const lon = norm360(longitude);
@@ -94,22 +78,8 @@ export function vargaRasi(division: Varga, longitude: number): number {
       return from(isOdd(rasi) ? rasi : rasi + 8);
     case 12:
       return from(rasi);
-    case 16:
-      return from(byModality(rasi, [MESHAM, SIMMAM, DHANUSU]));
-    case 20:
-      return from(byModality(rasi, [MESHAM, DHANUSU, SIMMAM]));
-    case 24:
-      return from(isOdd(rasi) ? SIMMAM : KADAGAM);
-    case 27:
-      return from([MESHAM, KADAGAM, THULAM, 9][rasi % 4]);
     case 30:
       return trimsamsa(rasi, deg);
-    case 40:
-      return from(isOdd(rasi) ? MESHAM : THULAM);
-    case 45:
-      return from(byModality(rasi, [MESHAM, SIMMAM, DHANUSU]));
-    case 60:
-      return from(rasi);
   }
 }
 

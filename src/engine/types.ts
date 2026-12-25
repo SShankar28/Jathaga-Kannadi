@@ -65,8 +65,7 @@ export type TimeSource = 'certificate' | 'family' | 'unknown';
  */
 export type AyanamsaMode = number;
 
-export type PanchangamMethod = 'thirukanitha' | 'vakya'; // vakya: Phase 4
-export type AstroSystem = 'parashari' | 'kp';
+export type PanchangamMethod = 'thirukanitha';
 export type NodeType = 'mean' | 'true';
 
 /** How "sunrise" is defined. Default: centre of the Sun's disc on the horizon, no refraction ("Hindu rising"). */
@@ -78,7 +77,6 @@ export type TamilMonthDayOneRule = 'beforeSunset' | 'beforeMidnight';
 export interface Settings {
   ayanamsa: AyanamsaMode;
   panchangamMethod: PanchangamMethod;
-  system: AstroSystem;
   nodeType: NodeType;
   /** Show Rahu/Ketu as retrograde (tradition). */
   rahuKetuAlwaysRetrograde: boolean;
@@ -89,7 +87,6 @@ export interface Settings {
   /** Length of a dasa year in days (default 365.2425). */
   dasaYearDays: number;
   /** Show Uranus, Neptune, Pluto in tables (hidden by default). */
-  showOuterPlanets: boolean;
 }
 
 // ---------------------------------------------------------------------------

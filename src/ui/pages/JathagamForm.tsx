@@ -8,7 +8,7 @@
 import { useMemo, useState } from 'react';
 import { IANAZone } from 'luxon';
 import { formatOffset, resolveBirthTime } from '../../engine/time';
-import type { BirthInput, Gender, OverlapChoice, Place, Settings, TimeSource } from '../../engine/types';
+import type { BirthInput, Gender, OverlapChoice, Place, TimeSource } from '../../engine/types';
 import {
   MAX_YEAR,
   MIN_YEAR,
@@ -18,16 +18,12 @@ import {
   type FormErrors,
 } from '../../engine/validate';
 import { PlaceSearch } from '../components/PlaceSearch';
-import { SettingsPanel } from '../components/SettingsPanel';
 import { formatLocalInput, formatUtcGmt } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
 interface Props {
   initial: BirthInput | null;
-  settings: Settings;
-  onSettingsChange: (s: Settings) => void;
-  ayanamsaNames: Record<number, string>;
   onConfirm: (input: BirthInput) => void;
   /** Heading key; defaults to 'form.title'. */
   titleKey?: string;
@@ -132,9 +128,6 @@ function allTimeZones(): string[] {
 
 export function JathagamForm({
   initial,
-  settings,
-  onSettingsChange,
-  ayanamsaNames,
   onConfirm,
   titleKey = 'form.title',
   fixedGender,
@@ -459,23 +452,6 @@ export function JathagamForm({
           </>
         )}
       </fieldset>
-
-      <details className="advanced">
-        <summary>{t('form.advanced')}</summary>
-        <SettingsPanel settings={settings} onChange={onSettingsChange} ayanamsaNames={ayanamsaNames} />
-        <label className="field">
-          {t('form.manualOffset')}
-          <input
-            type="text"
-            inputMode="text"
-            placeholder="+05:30"
-            value={f.offsetText}
-            onChange={(e) => set('offsetText', e.target.value)}
-          />
-          <span className="help">{t('form.manualOffsetHelp')}</span>
-          {err('offset')}
-        </label>
-      </details>
 
       {timeError && (
         <p className="warning" role="alert">

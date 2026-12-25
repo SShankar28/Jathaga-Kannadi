@@ -14,7 +14,6 @@ import { poruthamFileName } from '../../report/fileName';
 import { PrintFrame } from '../../report/PrintView';
 import { usePrint } from '../../report/usePrint';
 import type { SevvaiPlacement } from '../../rules/doshams/detect';
-import { overlays, partnerLikes, saturnOverlap, styleFit, type Overlay } from '../../rules/porutham/beyond';
 import chartSettings from '../../rules/porutham/chart.json';
 import {
   matchCharts,
@@ -52,8 +51,6 @@ type Computed =
       match: ChartMatch;
       bridePeriods: Periods;
       groomPeriods: Periods;
-      overlays: Overlay[];
-      saturn: [number, number][];
     }
   | { error: string };
 
@@ -86,8 +83,6 @@ export function PoruthamReport({
         match: matchCharts(b, g, result, nowJd),
         bridePeriods: periodsAt(b, eph, nowJd),
         groomPeriods: periodsAt(g, eph, nowJd),
-        overlays: overlays(b, g),
-        saturn: saturnOverlap(b, g, eph, nowJd),
       };
     } catch (e) {
       return { error: e instanceof Error && e.message.includes('.') ? e.message : 'error.calculation' };
@@ -224,8 +219,6 @@ function PoruthamBody({
         )}
         {result.orderNote && <p className="pred-detail">{t(`porutham.order.${result.orderNote}`)}</p>}
       </section>
-
-      <Beyond computed={computed} print={print} />
 
       {print ? (
         <section className="print-section">
@@ -593,71 +586,6 @@ function PersonCard({ roleKey, chart }: { roleKey: string; chart: Chart }) {
           {chart.input.timeSource === 'unknown' ? t('porutham.chart.unknown') : t(`rasi.${chart.lagna.rasi}`)}
         </dd>
       </dl>
-    </section>
-  );
-}
-
-/** Matching beyond the star porutham, written as short paragraphs. */
-function Beyond({ computed, print }: { computed: Done; print: boolean }) {
-  const { t } = useI18n();
-  const { bride, groom } = computed;
-  const style = styleFit(bride, groom);
-  const timeUnknown = bride.input.timeSource === 'unknown' || groom.input.timeSource === 'unknown';
-  const date = (jd: number) => formatJdDate(jd, bride.time);
-  const likes = (roleKey: string, chart: Chart) => {
-    const l = partnerLikes(chart);
-    return (
-      <div>
-        <h4>{t(roleKey)}</h4>
-        <p className="pred-detail">
-          {t(`match.likes.venus.${l.venus}`)} {t(`match.needs.moon.${l.moon}`)}
-        </p>
-      </div>
-    );
-  };
-  return (
-    <section
-      className={print ? 'card print-section' : 'card'}
-      aria-labelledby={print ? undefined : 'beyond-h'}
-    >
-      <h3 id={print ? undefined : 'beyond-h'}>{t('match.beyond.title')}</h3>
-      <p className="note">{t('match.beyond.intro')}</p>
-
-      <h4>{t('match.overlay.title')}</h4>
-      <p className="pred-detail">
-        {computed.overlays.length
-          ? computed.overlays.map((o) => t(`match.overlay.${o}`)).join(' ')
-          : t('match.overlay.none')}{' '}
-        {timeUnknown && t('match.overlay.timeNote')}
-      </p>
-
-      <h4>{t('match.saturn.title')}</h4>
-      <p className="pred-detail">
-        {computed.saturn.length
-          ? t('match.saturn.overlap', {
-              spans: computed.saturn
-                .map(([a, b]) => t('pred.timing.dates', { start: date(a), end: date(b) }))
-                .join('; '),
-            })
-          : t('match.saturn.apart')}
-      </p>
-
-      <h4>{t('match.style.title')}</h4>
-      <p className="pred-detail">
-        {'same' in style
-          ? t('match.style.same', { element: t(`temp.value.${style.same}`) })
-          : t(`match.style.${style.pair}`)}
-      </p>
-
-      <h4>{t('match.likes.title')}</h4>
-      <div className="porutham-people">
-        {likes('porutham.bride', bride)}
-        {likes('porutham.groom', groom)}
-      </div>
-      <p className="note">{t('match.likes.respect')}</p>
-      <p>
-        <strong>{t('match.closing')}</strong>
-      </p>
     </section>
   );
 }

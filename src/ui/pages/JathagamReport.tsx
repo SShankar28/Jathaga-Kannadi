@@ -9,24 +9,20 @@ import { computeChart } from '../../engine/chart';
 import { runningPeriods } from '../../engine/dasa/vimshottari';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Chart, PlanetId, Settings } from '../../engine/types';
-import { jathagamFileName, reviewFileName } from '../../report/fileName';
+import { jathagamFileName } from '../../report/fileName';
 import { JathagamPrint } from '../../report/PrintView';
 import { usePrint } from '../../report/usePrint';
-import { ValidationSheet } from '../../report/ValidationSheet';
 import { computeDoshams } from '../../rules/doshams/detect';
 import { computeYogams } from '../../rules/yogams/detect';
-import { DasaSystems } from '../components/OtherDasas';
+import { DasaTable } from '../components/DasaTable';
 import { VargaCharts } from '../components/VargaCharts';
 import { DoshamList } from '../components/DoshamList';
-import { KpView } from '../components/KpView';
 import { GocharaView } from '../components/GocharaView';
-import { GuidanceView } from '../components/GuidanceView';
 import { StoryView } from '../components/StoryView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
 import { PlanetTable } from '../components/PlanetTable';
-import { SettingsPanel } from '../components/SettingsPanel';
 import { SettingsUsed } from '../components/SettingsUsed';
 import { SouthIndianChart } from '../components/SouthIndianChart';
 import { StrengthView } from '../components/StrengthView';
@@ -34,53 +30,31 @@ import { formatLocalInput } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
-type Tab =
-  | 'charts'
-  | 'panchangam'
-  | 'planets'
-  | 'strength'
-  | 'dasa'
-  | 'doshams'
-  | 'story'
-  | 'guidance'
-  | 'kp'
-  | 'gochara';
+type Tab = 'charts' | 'panchangam' | 'planets' | 'strength' | 'dasa' | 'doshams' | 'story' | 'gochara';
 /** Tabs that need only the Moon, shown when the birth time is unknown. */
 const MOON_TABS: Tab[] = ['planets', 'dasa', 'gochara'];
 type Group = 'story' | 'chart' | 'astrologer';
 const GROUPS: { id: Group; tabs: Tab[] }[] = [
   { id: 'story', tabs: ['story'] },
   { id: 'chart', tabs: ['charts', 'panchangam'] },
-  { id: 'astrologer', tabs: ['planets', 'strength', 'dasa', 'doshams', 'gochara', 'guidance', 'kp'] },
+  { id: 'astrologer', tabs: ['planets', 'strength', 'dasa', 'doshams', 'gochara'] },
 ];
+/** The guide reads the nine grahas only. */
 const OUTER: PlanetId[] = ['Uranus', 'Neptune', 'Pluto'];
 
 interface Props {
   input: BirthInput;
   settings: Settings;
-  onSettingsChange: (s: Settings) => void;
   eph: Ephemeris;
   nowJd: number;
-  ayanamsaNames: Record<number, string>;
   onStartAgain: () => void;
 }
 
-export function JathagamReport({
-  input,
-  settings,
-  onSettingsChange,
-  eph,
-  nowJd,
-  ayanamsaNames,
-  onStartAgain,
-}: Props) {
+export function JathagamReport({ input, settings, eph, nowJd, onStartAgain }: Props) {
   const { t } = useI18n();
   const [tab, setTab] = useState<Tab>('story');
   const [showDegrees, setShowDegrees] = useState(false);
-  const [showOuter, setShowOuter] = useState(false);
   const { printing, print } = usePrint();
-  /** Which printout: the full jathagam, or the astrologer review sheet. */
-  const [printSheet, setPrintSheet] = useState(false);
 
   const result = useMemo((): { chart: Chart } | { error: string } => {
     try {
@@ -104,7 +78,6 @@ export function JathagamReport({
     );
   }
   const chart = result.chart;
-  const hidden = showOuter ? [] : OUTER;
   // Birth time unknown (owner's methodology document): only Moon-based results.
   const timeUnknown = chart.input.timeSource === 'unknown';
   const groups = GROUPS.map((g) => ({
@@ -206,10 +179,6 @@ export function JathagamReport({
                 />{' '}
                 {t('report.showDegrees')}
               </label>
-              <label>
-                <input type="checkbox" checked={showOuter} onChange={(e) => setShowOuter(e.target.checked)} />{' '}
-                {t('report.showOuter')}
-              </label>
             </div>
             <div className="charts">
               <SouthIndianChart
@@ -217,33 +186,27 @@ export function JathagamReport({
                 squares={chart.rasiChart}
                 planets={chart.planets}
                 showDegrees={showDegrees}
-                hidden={hidden}
+                hidden={OUTER}
               />
               <SouthIndianChart
                 titleKey="chart.navamsa"
                 squares={chart.navamsaChart}
                 planets={chart.planets}
                 showDegrees={false}
-                hidden={hidden}
+                hidden={OUTER}
               />
             </div>
-            <VargaCharts chart={chart} eph={eph} hidden={hidden} />
+            <VargaCharts chart={chart} eph={eph} hidden={OUTER} />
           </>
         )}
         {shown === 'panchangam' && <PanchangamTable chart={chart} />}
         {shown === 'planets' && (
           <>
-            <div className="toggles">
-              <label>
-                <input type="checkbox" checked={showOuter} onChange={(e) => setShowOuter(e.target.checked)} />{' '}
-                {t('report.showOuter')}
-              </label>
-            </div>
-            <PlanetTable chart={chart} showOuter={showOuter} />
+            <PlanetTable chart={chart} />
           </>
         )}
-        {shown === 'strength' && <StrengthView chart={chart} eph={eph} />}
-        {shown === 'dasa' && <DasaSystems chart={chart} nowJd={nowJd} />}
+        {shown === 'strength' && <StrengthView chart={chart} />}
+        {shown === 'dasa' && <DasaTable chart={chart} nowJd={nowJd} />}
         {shown === 'doshams' && (
           <>
             <p className="note">{t('dosham.intro')}</p>
@@ -254,15 +217,8 @@ export function JathagamReport({
           </>
         )}
         {shown === 'story' && <StoryView chart={chart} eph={eph} nowJd={nowJd} />}
-        {shown === 'guidance' && <GuidanceView chart={chart} eph={eph} nowJd={nowJd} />}
-        {shown === 'kp' && <KpView chart={chart} eph={eph} />}
         {shown === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
       </section>
-
-      <details className="card advanced">
-        <summary>{t('form.advanced')}</summary>
-        <SettingsPanel settings={settings} onChange={onSettingsChange} ayanamsaNames={ayanamsaNames} />
-      </details>
 
       <SettingsUsed chart={chart} />
       <Disclaimer />
@@ -271,24 +227,10 @@ export function JathagamReport({
         <button
           type="button"
           className="secondary"
-          onClick={() => {
-            setPrintSheet(false);
-            print(jathagamFileName(input.name, input.local));
-          }}
+          onClick={() => print(jathagamFileName(input.name, input.local))}
           aria-describedby="pdf-hint"
         >
           {t('report.downloadPdf')}
-        </button>
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => {
-            setPrintSheet(true);
-            print(reviewFileName(input.local));
-          }}
-          aria-describedby="sheet-hint"
-        >
-          {t('sheet.button')}
         </button>
         <button type="button" className="primary" onClick={onStartAgain}>
           {t('report.startAgain')}
@@ -297,19 +239,14 @@ export function JathagamReport({
       <p className="note" id="pdf-hint">
         {t('print.hint')}
       </p>
-      <p className="note" id="sheet-hint">
-        {t('sheet.hint')}
-      </p>
-      {printing && printSheet && <ValidationSheet chart={chart} eph={eph} nowJd={nowJd} />}
-      {printing && !printSheet && (
+      {printing && (
         <JathagamPrint
           chart={chart}
           nowJd={nowJd}
           cover={<SummaryCard chart={chart} nowJd={nowJd} />}
           predictions={timeUnknown ? undefined : <StoryView chart={chart} eph={eph} nowJd={nowJd} print />}
-          kp={timeUnknown ? undefined : <KpView chart={chart} eph={eph} />}
           gochara={<GocharaView chart={chart} eph={eph} nowJd={nowJd} print />}
-          strength={timeUnknown ? undefined : <StrengthView chart={chart} eph={eph} print />}
+          strength={timeUnknown ? undefined : <StrengthView chart={chart} print />}
         />
       )}
     </div>

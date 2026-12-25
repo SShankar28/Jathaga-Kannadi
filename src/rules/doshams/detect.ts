@@ -15,11 +15,9 @@ import { rasiLord } from '../../engine/nakshatra';
 import { dignityOf, isCombust } from '../../engine/planets';
 import type { GrahaId, PlanetId } from '../../engine/types';
 import { ChartView, planetTerm, rasiTerm, round1, type Finding, type RuleChart } from '../chartView';
-import { judgeHouse, planetMark } from '../judge/house';
+import { planetMark } from '../judge/house';
 import { housesRuled } from '../judge/lordship';
 import planetData from '../../data/planets.json';
-import brahmahathiRules from './brahmahathi.json';
-import gandantaRules from './gandanta.json';
 import kalathraRules from './kalathra.json';
 import kendradhipathyaRules from './kendradhipathya.json';
 import mangalyaRules from './mangalya.json';
@@ -31,7 +29,6 @@ import kalaSarpaRules from './kalaSarpa.json';
 import nakshatraRules from './nakshatraDosham.json';
 import pitruRules from './pitru.json';
 import rahuKetuRules from './rahuKetu.json';
-import saniRules from './sani.json';
 import sevvaiRules from './sevvai.json';
 
 export type DoshamStatus = 'present' | 'partial' | 'cancelled' | 'absent';
@@ -43,12 +40,9 @@ export type DoshamId =
   | 'rahuKetu'
   | 'kalaSarpa'
   | 'nakshatra'
-  | 'gandanta'
   | 'pitru'
   | 'grahana'
   | 'guruChandala'
-  | 'brahmahathi'
-  | 'sani'
   | 'kalathra'
   | 'punarphoo'
   | 'mangalya'
@@ -97,16 +91,16 @@ const waxing = (v: ChartView) => norm360(v.p('Moon').longitude - v.p('Sun').long
 
 // ---------- Sevvai ----------
 
-type SevvaiCancel = { id: string; enabled: boolean; rasis?: number[]; table?: Record<string, number[]> };
+type SevvaiCancel = { id: string; rasis?: number[]; table?: Record<string, number[]> };
 export type SevvaiRef = 'lagna' | 'moon' | 'venus';
 
 export interface SevvaiPlacement {
   ref: SevvaiRef;
   house: number;
-  /** True when an exception removes the dosham for this placement. */
+  /** True when Mars's rasi means there is no dosham in this house. */
   cancelled: boolean;
-  /** True when a general exception fits but is not used because the 7th bhavam is not strong. */
-  blocked: boolean;
+  /** True when the dosham stands here but one of the reductions applies. */
+  reduced: boolean;
   checks: CancellationCheck[];
 }
 
@@ -124,7 +118,7 @@ export function sevvaiPlacements(chart: DoshamChart): SevvaiPlacement[] {
     .filter((h) => sevvaiRules.houses.includes(h.house));
   if (hits.length === 0) return [];
 
-  const strong7th = judgeHouse(chart, 7, ['Mars']).verdict === 'strong';
+  const known = chart.input.timeSource !== 'unknown';
   const rasi = { rasi: rasiTerm(mars.rasi) };
   const met = (c: SevvaiCancel, house: number): CancellationCheck => {
     switch (c.id) {
@@ -135,43 +129,39 @@ export function sevvaiPlacements(chart: DoshamChart): SevvaiPlacement[] {
           finding: { key: 'dosham.cancel.houseSign', nums: { house }, terms: rasi },
         };
       case 'ownOrExalted':
-      case 'kadagamSimmam':
-      case 'movableRasi':
+      case 'kadagamSimmamKumbam':
         return {
           id: c.id,
           applied: c.rasis!.includes(mars.rasi),
           finding: { key: `dosham.cancel.${c.id}`, terms: rasi },
         };
-      case 'beneficLink':
+      case 'joined':
         return {
           id: c.id,
-          applied:
-            (['Jupiter', 'Moon', 'Mercury'] as PlanetId[]).some((id) => v.p(id).rasi === mars.rasi) ||
-            v.aspects('Jupiter', mars.rasi),
-          finding: { key: 'dosham.cancel.beneficLink' },
+          applied: (['Jupiter', 'Moon'] as PlanetId[]).some((id) => v.p(id).rasi === mars.rasi),
+          finding: { key: 'dosham.cancel.joined' },
         };
-      case 'lagnaRasi':
+      case 'guruAspect':
         return {
           id: c.id,
-          applied: c.rasis!.includes(v.lagnaRasi),
-          finding: { key: 'dosham.cancel.lagnaRasi', terms: { rasi: rasiTerm(v.lagnaRasi) } },
+          applied: v.aspects('Jupiter', mars.rasi),
+          finding: { key: 'dosham.cancel.guruAspect' },
+        };
+      case 'lagnaBenefic':
+        return {
+          id: c.id,
+          applied: known && (['Jupiter', 'Venus'] as PlanetId[]).some((id) => v.house(id) === 1),
+          finding: { key: 'dosham.cancel.lagnaBenefic' },
         };
       default:
         throw new Error(`Unknown Sevvai cancellation ${c.id}`);
     }
   };
   return hits.map(({ ref, house }) => {
-    let blocked = false;
-    const checks = (sevvaiRules.cancellations as SevvaiCancel[])
-      .filter((c) => c.enabled)
-      .map((c) => {
-        const check = met(c, house);
-        if (c.id === 'houseSign' || !check.applied || strong7th) return check;
-        blocked = true;
-        return { ...check, applied: false };
-      });
-    const cancelled = checks.some((c) => c.applied);
-    return { ref, house, cancelled, blocked: blocked && !cancelled, checks };
+    const checks = (sevvaiRules.cancellations as SevvaiCancel[]).map((c) => met(c, house));
+    const cancelled = checks.some((c) => c.id === 'houseSign' && c.applied);
+    const reduced = !cancelled && checks.some((c) => c.id !== 'houseSign' && c.applied);
+    return { ref, house, cancelled, reduced, checks };
   });
 }
 
@@ -192,13 +182,14 @@ function sevvai(v: ChartView, chart: DoshamChart): DoshamResult {
     for (const c of h.checks)
       if (!cancellations.some((x) => x.id === c.id && x.applied === c.applied)) cancellations.push(c);
   }
-  if (hits.some((h) => h.blocked)) findings.push({ key: 'dosham.sevvai.generalBlocked' });
   const open = hits.filter((h) => !h.cancelled);
-  const status: DoshamStatus = open.some((h) => h.ref === 'lagna')
-    ? 'present'
-    : open.length
-      ? 'partial'
-      : 'cancelled';
+  // Full from the lagnam or medium from Chandran with no reduction is present; a reduced placement,
+  // or one only from Sukran (light), is partial.
+  const status: DoshamStatus = !open.length
+    ? 'cancelled'
+    : open.some((h) => !h.reduced && h.ref !== 'venus')
+      ? 'present'
+      : 'partial';
   return result('sevvai', status, findings, dedupeChecks(cancellations));
 }
 
@@ -308,35 +299,7 @@ function nakshatra(v: ChartView): DoshamResult {
   });
 }
 
-// ---------- Gandanta ----------
-
-function gandanta(v: ChartView): DoshamResult {
-  const check = (lon: number) => {
-    for (const j of gandantaRules.junctions) {
-      const d = angularDistance(lon, j.longitude);
-      if (d <= gandantaRules.zoneDegrees) return { junction: j.id, minutes: round1(d * 60) };
-    }
-    return null;
-  };
-  const moon = check(v.p('Moon').longitude);
-  const lagnaHit = check(v.lagnaLongitude);
-  const findings: Finding[] = [];
-  for (const [point, hit] of [
-    ['moon', moon],
-    ['lagna', lagnaHit],
-  ] as const) {
-    if (hit)
-      findings.push({
-        key: 'dosham.gandanta.hit',
-        nums: { minutes: hit.minutes },
-        terms: { point: `dosham.ref.${point}`, junction: `gandanta.${hit.junction}` },
-      });
-  }
-  if (findings.length === 0) return result('gandanta', 'absent', [{ key: 'dosham.gandanta.none' }]);
-  return result('gandanta', moon ? 'present' : 'partial', findings, [], { noCancellationTable: true });
-}
-
-// ---------- Affliction helper (Pitru, Sani) ----------
+// ---------- Affliction helper (Pitru) ----------
 
 /** Afflictions of a target rasi by the given planets: same rasi (joined) or aspect. */
 function afflictions(
@@ -450,37 +413,6 @@ function guruChandala(v: ChartView): DoshamResult {
     result('guruChandala', 'present', findings),
     isStrong(v, 'Jupiter') ? [{ key: 'dosham.lighter.strongGuru' }] : [],
   );
-}
-
-// ---------- Brahmahathi ----------
-
-function brahmahathi(v: ChartView): DoshamResult {
-  const jup = v.p('Jupiter');
-  const sat = v.p('Saturn');
-  const extra = { noCancellationTable: true };
-  if (brahmahathiRules.conjunction && jup.rasi === sat.rasi)
-    return result(
-      'brahmahathi',
-      'present',
-      [{ key: 'dosham.brahmahathi.joined', terms: { rasi: rasiTerm(jup.rasi) } }],
-      [],
-      extra,
-    );
-  if (brahmahathiRules.mutualAspect && v.aspects('Jupiter', sat.rasi) && v.aspects('Saturn', jup.rasi))
-    return result('brahmahathi', 'partial', [{ key: 'dosham.brahmahathi.mutual' }], [], extra);
-  return result('brahmahathi', 'absent', [{ key: 'dosham.brahmahathi.none' }], [], extra);
-}
-
-// ---------- Sani ----------
-
-function sani(v: ChartView): DoshamResult {
-  const targets: Record<string, { term: string; rasi: number }> = {
-    lagna: { term: 'dosham.target.lagna', rasi: v.lagnaRasi },
-    seventhHouse: { term: 'dosham.target.seventhHouse', rasi: nthRasiFrom(v.lagnaRasi, 7) },
-    moon: { term: 'dosham.target.moon', rasi: v.p('Moon').rasi },
-  };
-  const list = saniRules.targets.map((t) => afflictions(v, targets[t], ['Saturn'], saniRules.countAspects));
-  return fromAfflictions('sani', list, 'dosham.sani.none');
 }
 
 // ---------- Kalathra ----------
@@ -660,12 +592,9 @@ export const DOSHAM_IDS: DoshamId[] = [
   'rahuKetu',
   'kalaSarpa',
   'nakshatra',
-  'gandanta',
   'pitru',
   'grahana',
   'guruChandala',
-  'brahmahathi',
-  'sani',
   'kalathra',
   'punarphoo',
   'mangalya',
@@ -681,12 +610,9 @@ export function computeDoshams(chart: DoshamChart): DoshamResult[] {
     rahuKetu,
     kalaSarpa,
     nakshatra,
-    gandanta,
     pitru,
     grahana,
     guruChandala,
-    brahmahathi,
-    sani,
     kalathra,
     punarphoo,
     mangalya,

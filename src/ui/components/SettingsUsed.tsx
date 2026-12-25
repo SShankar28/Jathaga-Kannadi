@@ -27,7 +27,6 @@ export function SettingsUsed({ chart }: { chart: Chart }) {
       }),
     ],
     [t('form.method'), t(`method.${s.panchangamMethod}`)],
-    [t('form.system'), t(`system.${s.system}`)],
     [t('form.node'), t(`node.${s.nodeType}`)],
     [
       t('settings.zone'),

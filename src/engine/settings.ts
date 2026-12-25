@@ -1,8 +1,7 @@
 /**
- * settings.ts – default calculation settings.
- *
- * Every default here is an owner/astrologer decision recorded in docs/DECISIONS.md and
- * docs/REVIEW_CHECKLIST.md. Changing a setting in the UI recalculates the chart.
+ * settings.ts – the calculation settings, fixed as the guide gives them ("Settings used
+ * throughout"): Thirukanitham, Lahiri ayanamsa, whole-sign houses, mean Rahu and Ketu always
+ * retrograde, Vimshottari with a 365.25-day year. Recorded in docs/DECISIONS.md.
  */
 import { AYANAMSA } from './ayanamsa';
 import type { Settings } from './types';
@@ -10,22 +9,10 @@ import type { Settings } from './types';
 export const DEFAULT_SETTINGS: Settings = {
   ayanamsa: AYANAMSA.lahiri,
   panchangamMethod: 'thirukanitha',
-  system: 'parashari',
   nodeType: 'mean', // pending astrologer confirmation
   rahuKetuAlwaysRetrograde: true, // tradition; pending
   rahuKetuSpecialAspects: false,
   sunriseMode: 'discCentreNoRefraction', // "Hindu rising"; pending
   tamilMonthDayOneRule: 'beforeSunset', // pending
   dasaYearDays: 365.25, // owner's guidebook (Dec 2026), Part 3
-  showOuterPlanets: false,
 };
-
-/** Switching to KP also switches the ayanamsa to Krishnamurti (the user can change it back). */
-export function withSystem(settings: Settings, system: Settings['system']): Settings {
-  if (system === settings.system) return settings;
-  return {
-    ...settings,
-    system,
-    ayanamsa: system === 'kp' ? AYANAMSA.krishnamurti : AYANAMSA.lahiri,
-  };
-}

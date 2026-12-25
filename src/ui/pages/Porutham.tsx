@@ -14,15 +14,13 @@ type Step = 'bride' | 'groom' | 'result';
 
 interface Props {
   settings: Settings;
-  onSettingsChange: (s: Settings) => void;
-  ayanamsaNames: Record<number, string>;
   eph: Ephemeris | null;
   /** Today, for the timing-fit check. */
   nowJd: number;
   onStartAgain: () => void;
 }
 
-export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, nowJd, onStartAgain }: Props) {
+export function Porutham({ settings, eph, nowJd, onStartAgain }: Props) {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>('bride');
   const [bride, setBride] = useState<BirthInput | null>(null);
@@ -67,9 +65,6 @@ export function Porutham({ settings, onSettingsChange, ayanamsaNames, eph, nowJd
         <JathagamForm
           key={step}
           initial={isBride ? bride : groom}
-          settings={settings}
-          onSettingsChange={onSettingsChange}
-          ayanamsaNames={ayanamsaNames}
           titleKey={isBride ? 'porutham.brideDetails' : 'porutham.groomDetails'}
           fixedGender={isBride ? 'female' : 'male'}
           confirmLabelKey={isBride ? 'porutham.next' : 'porutham.check'}

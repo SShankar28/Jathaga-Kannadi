@@ -6,11 +6,9 @@ import type { Chart, PlanetPosition } from '../../engine/types';
 import { formatDegree } from '../format';
 import { useI18n } from '../i18nContext';
 
-export function PlanetTable({ chart, showOuter }: { chart: Chart; showOuter: boolean }) {
+export function PlanetTable({ chart }: { chart: Chart }) {
   const { t } = useI18n();
-  const rows: PlanetPosition[] = chart.planets.filter(
-    (p) => showOuter || !['Uranus', 'Neptune', 'Pluto'].includes(p.id),
-  );
+  const rows: PlanetPosition[] = chart.planets.filter((p) => !['Uranus', 'Neptune', 'Pluto'].includes(p.id));
   const yesNo = (b: boolean) => (b ? t('common.yes') : '—');
   const L = chart.lagna;
   // Birth time unknown: nothing that depends on the lagna (its row, houses, aspects by house).

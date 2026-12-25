@@ -55,15 +55,24 @@ describe('Sevvai dosham', () => {
     expect(d.status).toBe('cancelled');
     expect(d.cancellations.find((c) => c.id === 'houseSign')!.applied).toBe(true);
   });
-  it('a general exception needs a strong 7th bhavam', () => {
-    // Lagna Mesham, Mars Thulam (7th); Jupiter in Mesham aspects it. Venus in Thulam makes the 7th strong.
-    const strong = get(chart(5, { Mars: 185, Jupiter: 10, Moon: 45, Venus: 190 }), 'sevvai');
-    expect(strong.status).toBe('cancelled');
-    expect(strong.cancellations.find((c) => c.id === 'beneficLink')!.applied).toBe(true);
-    // Same aspect, but Venus in Mithunam leaves the 7th only mixed: the exception is not used.
-    const mixed = get(chart(5, { Mars: 185, Jupiter: 10, Moon: 45, Venus: 60 }), 'sevvai');
-    expect(mixed.status).toBe('present');
-    expect(mixed.findings.some((f) => f.key === 'dosham.sevvai.generalBlocked')).toBe(true);
+  it('the four reductions lighten it but do not remove it', () => {
+    // Lagna Mesham, Mars in Thulam (7th). One reduction at a time; Chandran and Sukran are placed so
+    // that only the lagnam counts, except where the reduction itself needs them.
+    const reduced = (pos: Partial<Record<PlanetId, number>>, id: string) => {
+      const d = get(chart(5, { Mars: 185, Jupiter: 100, Moon: 45, Venus: 60, ...pos }), 'sevvai');
+      expect(d.status, id).toBe('partial');
+      expect(d.cancellations.find((c) => c.id === id)!.applied, id).toBe(true);
+    };
+    reduced({ Jupiter: 10 }, 'guruAspect'); // Guru in Mesham looks at the 7th; it is also in the lagnam
+    reduced({ Jupiter: 190 }, 'joined'); // Guru in Thulam with Sevvai
+    reduced({ Venus: 10 }, 'lagnaBenefic'); // Sukran in the lagnam
+    // Sevvai in Kumbam (8th from a Kadagam lagnam).
+    const kumbam = get(chart(95, { Mars: 310, Jupiter: 30, Moon: 45, Venus: 60 }), 'sevvai');
+    expect(kumbam.cancellations.find((c) => c.id === 'kadagamSimmamKumbam')!.applied).toBe(true);
+  });
+  it('Budhan joined with Sevvai does not reduce it: the guide says not to rely on that', () => {
+    const d = get(chart(5, { Mars: 185, Mercury: 190, Jupiter: 100, Moon: 45, Venus: 60 }), 'sevvai');
+    expect(d.status).toBe('present');
   });
   it('only from the Moon → partial; nowhere → absent', () => {
     // Lagna Mesham, Mars in Simmam (5th from lagna); Moon in Dhanusu → Mars 9th? use Moon in Kanni → Mars 12th.
@@ -122,12 +131,6 @@ describe('other doshams', () => {
     expect(get(chart(5, { Moon: 211 }), 'nakshatra').status).toBe('present'); // Visakam pada 4
     expect(get(chart(5, { Moon: 214 }), 'nakshatra').status).toBe('absent'); // Anusham
   });
-  it('Gandanta: Moon 1° after the Meenam–Mesham junction → present, 60′', () => {
-    const g = get(chart(45, { Moon: 1 }), 'gandanta');
-    expect(g.status).toBe('present');
-    expect(g.findings[0].nums!.minutes).toBe(60);
-    expect(get(chart(45, { Moon: 75 }), 'gandanta').status).toBe('absent');
-  });
   it('Grahana: Sun with Rahu → present with degree gap', () => {
     const g = get(chart(5, { Sun: 100, Rahu: 105 }), 'grahana');
     expect(g.status).toBe('present');
@@ -139,14 +142,6 @@ describe('other doshams', () => {
     expect(get(chart(5, { Jupiter: 100, Rahu: 105 }), 'guruChandala').status).toBe('partial');
     expect(get(chart(5, { Jupiter: 30, Rahu: 100 }), 'guruChandala').status).toBe('absent');
   });
-  it('Brahmahathi: Jupiter with Saturn → present', () => {
-    expect(get(chart(5, { Jupiter: 300, Saturn: 310 }), 'brahmahathi').status).toBe('present');
-  });
-  it('Sani: Saturn in the 7th → present; only aspecting → partial', () => {
-    expect(get(chart(5, { Saturn: 190, Moon: 75 }), 'sani').status).toBe('present');
-    // Saturn in Kumbam (11th from Mesham lagna) aspects Mesham (3rd from Kumbam) → partial.
-    expect(get(chart(5, { Saturn: 310, Moon: 130 }), 'sani').status).toBe('partial');
-  });
   it('Pitru: Saturn joining the Sun; lighter with Guru’s aspect or a strong 9th lord', () => {
     // Mesham lagna, 9th Dhanusu. Jupiter in Rishabam aspects neither the Sun (Kadagam) nor the 9th.
     const pos = { Sun: 100, Saturn: 110, Rahu: 200, Jupiter: 45 };
@@ -155,7 +150,7 @@ describe('other doshams', () => {
     expect(get(chart(5, { ...pos, Jupiter: 250 }), 'pitru').status).toBe('partial');
     expect(get(chart(5, { Sun: 15, Saturn: 50, Rahu: 100 }), 'pitru').status).toBe('absent');
   });
-  it('runs on a real computed chart and returns all sixteen', async () => {
+  it('runs on a real computed chart and returns all thirteen', async () => {
     const eph = await getEphemeris();
     const c = computeChart(
       {
@@ -167,7 +162,7 @@ describe('other doshams', () => {
       eph,
     );
     const all = computeDoshams(c);
-    expect(all.map((d) => d.id)).toHaveLength(16);
+    expect(all.map((d) => d.id)).toHaveLength(13);
     // Mars exalted in Magaram, 11th from Meenam lagna, 5th from Kanni Moon, with Venus: no Sevvai.
     expect(all.find((d) => d.id === 'sevvai')!.status).toBe('absent');
   });

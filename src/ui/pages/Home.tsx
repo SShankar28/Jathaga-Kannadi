@@ -1,15 +1,13 @@
-/** Home.tsx – app name, one-line intro and the main actions (jathagam, porutham, rasi palan, good days). */
+/** Home.tsx – app name, one-line intro and the main actions (jathagam, porutham, good days). */
 import { useI18n } from '../i18nContext';
 
 export function Home({
   onJathagam,
   onPorutham,
-  onPalan,
   onGoodDays,
 }: {
   onJathagam: () => void;
   onPorutham: () => void;
-  onPalan: () => void;
   onGoodDays: () => void;
 }) {
   const { t } = useI18n();
@@ -23,9 +21,6 @@ export function Home({
         </button>
         <button type="button" className="secondary big" onClick={onPorutham}>
           {t('home.checkPorutham')}
-        </button>
-        <button type="button" className="secondary big" onClick={onPalan}>
-          {t('home.rasiPalan')}
         </button>
         <button type="button" className="secondary big" onClick={onGoodDays}>
           {t('home.goodDays')}

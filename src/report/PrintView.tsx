@@ -51,7 +51,6 @@ export function JathagamPrint({
   chart,
   nowJd,
   cover,
-  kp,
   strength,
   predictions,
   gochara,
@@ -59,8 +58,6 @@ export function JathagamPrint({
   chart: Chart;
   nowJd: number;
   cover: ReactNode;
-  /** The KP section (needs the ephemeris, so the report page renders it). */
-  kp?: ReactNode;
   /** Ashtakavarga and bhava chart (needs the ephemeris too). */
   strength?: ReactNode;
   /** "Your story" (needs the ephemeris for transits). */
@@ -102,7 +99,7 @@ export function JathagamPrint({
           </div>
         )}
         <h3>{t('report.tab.planets')}</h3>
-        <PlanetTable chart={chart} showOuter={false} />
+        <PlanetTable chart={chart} />
       </section>
 
       {!timeUnknown && (
@@ -139,13 +136,6 @@ export function JathagamPrint({
         <section className="print-section">
           <h2>{t('report.group.story')}</h2>
           {predictions}
-        </section>
-      )}
-
-      {kp && (
-        <section className="print-section">
-          <h2>{t('report.tab.kp')}</h2>
-          {kp}
         </section>
       )}
 

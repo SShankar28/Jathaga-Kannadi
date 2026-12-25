@@ -26,7 +26,7 @@ export interface BasePlanet {
 
 /** The parts of a computed Chart that the rules need (a full Chart fits this shape). */
 export interface RuleChart<P extends BasePlanet = BasePlanet> {
-  input: { gender: Gender };
+  input: { gender: Gender; timeSource?: string };
   settings: Pick<Settings, 'rahuKetuSpecialAspects'>;
   lagna: { longitude: number; rasi: number };
   planets: P[];
