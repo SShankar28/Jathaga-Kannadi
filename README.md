@@ -3,9 +3,19 @@
 A free, open-source Tamil astrology web app. It computes a complete jathagam in the browser using Swiss Ephemeris
 and the historical time-zone database. Birth details never leave the device.
 
-**Status: Phase 1** – birth form, Rasi and Navamsa charts (South Indian style), planet table, birth panchangam
-(Thirukanitha), Vimshottari dasa to antharam, Tamil / English / Tanglish. Porutham, doshams, predictions, PDF and
-KP come in later phases.
+The site follows the owner's "Tamil Jathagam and Porutham Complete Guide" (the guide itself is not part
+of this repository) and is arranged in its three sections:
+
+- **One jathagam** – panchangam, rasi and divisional charts, grahas, bhavam and yogam, dasa and peyarchi,
+  dosham and pariharam, and a plain-words life story.
+- **Marriage match** – the ten poruthams, the extra checks, both charts compared, one of three answers,
+  and wedding dates.
+- **Examples, forms and tables** – the guide's reference tables, star-match lookup, worked examples, blank
+  forms and glossary.
+
+Calculations: Thirukanitham, Lahiri ayanamsa, whole-sign houses, mean Rahu and Ketu, Vimshottari dasa.
+Tamil, English and Tanglish. PDF through the browser's print dialog. What still needs an astrologer's
+review is listed in [docs/REVIEW_CHECKLIST.md](docs/REVIEW_CHECKLIST.md).
 
 > For guidance only. Not scientifically proven. Consult an experienced astrologer for important decisions.
 
@@ -42,6 +52,7 @@ for the step-by-step fill-in instructions. Until expected values are entered, th
 ```
 src/engine/   pure calculation code (no React, no clock, no logging)
 src/data/     astrology tables as JSON, each with reviewStatus
+src/rules/    doshams, yogams, judgement, porutham, muhurtham, transits and the reading
 src/i18n/     ta.json, en.json, tanglish.json, glossary.json, t()
 src/ui/       React pages and components
 scripts/      build-places.ts (GeoNames → public/places/places.json)

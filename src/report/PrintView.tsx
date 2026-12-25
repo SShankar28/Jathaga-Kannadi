@@ -58,7 +58,7 @@ export function JathagamPrint({
   chart: Chart;
   nowJd: number;
   cover: ReactNode;
-  /** Ashtakavarga and bhava chart (needs the ephemeris too). */
+  /** Bhavam judgement and ashtakavargam. */
   strength?: ReactNode;
   /** "Your story" (needs the ephemeris for transits). */
   predictions?: ReactNode;
@@ -117,7 +117,7 @@ export function JathagamPrint({
       )}
 
       <section className="print-section">
-        <h2>{t('report.tab.dasa')}</h2>
+        <h2>{t('report.tab.timing')}</h2>
         <PrintDasa chart={chart} nowJd={nowJd} />
       </section>
 
@@ -141,7 +141,7 @@ export function JathagamPrint({
 
       {gochara && (
         <section className="print-section">
-          <h2>{t('report.tab.gochara')}</h2>
+          <h2>{t('gochara.title')}</h2>
           {gochara}
         </section>
       )}

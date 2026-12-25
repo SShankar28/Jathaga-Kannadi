@@ -1,8 +1,8 @@
 /**
- * JathagamReport.tsx – the on-screen jathagam: summary card, three views (Your story · Chart ·
- * Astrologer view, as the guidebook keeps the technical detail apart from what the person reads),
- * boundary warning, "Settings used", disclaimer, Start again.
- * Changing a setting here recalculates instantly; changing language only re-renders.
+ * JathagamReport.tsx – the on-screen jathagam in the guide's three layers: Your story (Part 7, what
+ * the person reads), Chart sheet (panchangam, rasi and divisional charts, grahas: Parts 1 to 3) and
+ * Astrologer view (bhavam and yogam, dasa and peyarchi, dosham and pariharam: Parts 4 to 6). Then
+ * the warnings about the birth time, "Settings used", the disclaimer and Start again.
  */
 import { useMemo, useState } from 'react';
 import { computeChart } from '../../engine/chart';
@@ -31,14 +31,14 @@ import { formatLocalInput } from '../format';
 import { useI18n } from '../i18nContext';
 import { placeLabel } from '../places';
 
-type Tab = 'charts' | 'panchangam' | 'planets' | 'strength' | 'dasa' | 'doshams' | 'story' | 'gochara';
+type Tab = 'story' | 'panchangam' | 'charts' | 'planets' | 'strength' | 'timing' | 'doshams';
 /** Tabs that need only the Moon, shown when the birth time is unknown. */
-const MOON_TABS: Tab[] = ['planets', 'dasa', 'gochara'];
+const MOON_TABS: Tab[] = ['planets', 'timing'];
 type Group = 'story' | 'chart' | 'astrologer';
 const GROUPS: { id: Group; tabs: Tab[] }[] = [
   { id: 'story', tabs: ['story'] },
-  { id: 'chart', tabs: ['charts', 'panchangam'] },
-  { id: 'astrologer', tabs: ['planets', 'strength', 'dasa', 'doshams', 'gochara'] },
+  { id: 'chart', tabs: ['panchangam', 'charts', 'planets'] },
+  { id: 'astrologer', tabs: ['strength', 'timing', 'doshams'] },
 ];
 /** The guide reads the nine grahas only. */
 const OUTER: PlanetId[] = ['Uranus', 'Neptune', 'Pluto'];
@@ -206,20 +206,29 @@ export function JathagamReport({ input, settings, eph, nowJd, onStartAgain }: Pr
             <PlanetTable chart={chart} />
           </>
         )}
-        {shown === 'strength' && <StrengthView chart={chart} />}
-        {shown === 'dasa' && <DasaTable chart={chart} nowJd={nowJd} />}
-        {shown === 'doshams' && (
+        {shown === 'strength' && (
           <>
-            <p className="note">{t('dosham.intro')}</p>
-            <DoshamList results={computeDoshams(chart)} idPrefix="native" />
-            <PariharamTable />
+            <StrengthView chart={chart} />
             <h3>{t('yogam.title')}</h3>
             <p className="note">{t('yogam.intro')}</p>
             <YogamList results={computeYogams(chart)} idPrefix="native" />
           </>
         )}
+        {shown === 'timing' && (
+          <>
+            <DasaTable chart={chart} nowJd={nowJd} />
+            <h3>{t('gochara.title')}</h3>
+            <GocharaView chart={chart} eph={eph} nowJd={nowJd} />
+          </>
+        )}
+        {shown === 'doshams' && (
+          <>
+            <p className="note">{t('dosham.intro')}</p>
+            <DoshamList results={computeDoshams(chart)} idPrefix="native" />
+            <PariharamTable />
+          </>
+        )}
         {shown === 'story' && <StoryView chart={chart} eph={eph} nowJd={nowJd} />}
-        {shown === 'gochara' && <GocharaView chart={chart} eph={eph} nowJd={nowJd} />}
       </section>
 
       <SettingsUsed chart={chart} />

@@ -3,7 +3,8 @@
  *
  * State lives only in memory: refreshing clears everything. Birth data is never put in the URL,
  * localStorage, cookies or the console. Only the language preference may be stored (config.ts).
- * The public good-days page (no personal data) can be opened directly with the #good-days link.
+ * The public good-days and tables pages (no personal data) can be opened directly with the #good-days
+ * and #tables links.
  */
 import { useState } from 'react';
 import { DEFAULT_SETTINGS } from '../engine/settings';
@@ -18,31 +19,34 @@ import { JathagamForm } from './pages/JathagamForm';
 import { JathagamReport } from './pages/JathagamReport';
 import { Porutham } from './pages/Porutham';
 import { GoodDays } from './pages/GoodDays';
+import { Reference } from './pages/Reference';
 import { useEphemeris } from './useEphemeris';
 
-type Page = 'home' | 'form' | 'report' | 'porutham' | 'about' | 'goodDays';
-const GOOD_DAYS_HASH = '#good-days';
-const PUBLIC_HASH: Partial<Record<Page, string>> = { goodDays: GOOD_DAYS_HASH };
+type Page = 'home' | 'form' | 'report' | 'porutham' | 'about' | 'goodDays' | 'reference';
+const PUBLIC_HASH: Partial<Record<Page, string>> = { goodDays: '#good-days', reference: '#tables' };
 
 export function App() {
   const { t, lang, setLang } = useI18n();
   const { eph, failed } = useEphemeris();
-  const [page, setPage] = useState<Page>(() =>
-    window.location.hash === GOOD_DAYS_HASH ? 'goodDays' : 'home',
+  const [page, setPage] = useState<Page>(
+    () => (Object.keys(PUBLIC_HASH) as Page[]).find((p) => PUBLIC_HASH[p] === window.location.hash) ?? 'home',
   );
+  /** An example couple from the guide, opened from the tables page. */
+  const [example, setExample] = useState<{ bride: BirthInput; groom: BirthInput } | null>(null);
   const [input, setInput] = useState<BirthInput | null>(null);
   // The injected clock: read once per report so "running dasa" is stable while viewing.
   const [nowJd, setNowJd] = useState(() => jdFromEpochMs(Date.now()));
 
   const go = (p: Page) => {
     setPage(p);
-    // Only the public good-days page gets a link of its own; no other state ever goes in the URL.
+    // Only the public pages get a link of their own; no other state ever goes in the URL.
     const url = window.location.pathname + window.location.search + (PUBLIC_HASH[p] ?? '');
     window.history.replaceState(null, '', url);
     window.scrollTo(0, 0);
   };
   const startAgain = () => {
     setInput(null);
+    setExample(null);
     go('home');
   };
 
@@ -77,11 +81,24 @@ export function App() {
         {page === 'home' && (
           <Home
             onJathagam={() => go('form')}
-            onPorutham={() => go('porutham')}
+            onPorutham={() => {
+              setExample(null);
+              go('porutham');
+            }}
+            onReference={() => go('reference')}
             onGoodDays={() => go('goodDays')}
           />
         )}
         {page === 'goodDays' && <GoodDays eph={eph} nowJd={nowJd} onHome={() => go('home')} />}
+        {page === 'reference' && (
+          <Reference
+            onExample={(bride, groom) => {
+              setExample({ bride, groom });
+              go('porutham');
+            }}
+            onHome={() => go('home')}
+          />
+        )}
         {page === 'form' && (
           <JathagamForm
             initial={input}
@@ -103,7 +120,13 @@ export function App() {
           />
         )}
         {page === 'porutham' && (
-          <Porutham settings={DEFAULT_SETTINGS} eph={eph} nowJd={nowJd} onStartAgain={startAgain} />
+          <Porutham
+            example={example}
+            settings={DEFAULT_SETTINGS}
+            eph={eph}
+            nowJd={nowJd}
+            onStartAgain={startAgain}
+          />
         )}
         {page === 'about' && <About />}
       </main>

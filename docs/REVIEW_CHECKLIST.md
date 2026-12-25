@@ -205,3 +205,11 @@ These replace the earlier porutham items about pass rules and verdict bands.
 - [ ] Panchangam: Mandhi, soonya rasi, naming letters, Gowri and horai against a printed panchangam
 - [ ] `src/rules/muhurtham/goodDays.json` – the good-day checks
 - [ ] Native Tamil review of the `story.*` texts, the rewritten `pred.*` paragraphs and the new panchangam labels
+
+## The Complete Guide (25 Dec 2026) – astrologer
+
+Items above about removed features no longer apply.
+
+- [ ] Confirm our readings G7–G10 in `docs/DECISIONS.md`
+- [ ] `src/rules/reading/reading.json` – topic places and dasa scoring
+- [ ] Native Tamil review of the `reading.*`, `ref.*`, `home.*`, `story.*` and `pariharam.*` wording

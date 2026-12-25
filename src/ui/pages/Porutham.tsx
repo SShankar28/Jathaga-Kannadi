@@ -5,7 +5,6 @@
 import { useState } from 'react';
 import type { Ephemeris } from '../../engine/ephemeris';
 import type { BirthInput, Settings } from '../../engine/types';
-import { StarLookup } from '../components/StarLookup';
 import { useI18n } from '../i18nContext';
 import { JathagamForm } from './JathagamForm';
 import { PoruthamReport } from './PoruthamReport';
@@ -13,6 +12,8 @@ import { PoruthamReport } from './PoruthamReport';
 type Step = 'bride' | 'groom' | 'result';
 
 interface Props {
+  /** An invented couple from the guide, shown straight as a result. */
+  example?: { bride: BirthInput; groom: BirthInput } | null;
   settings: Settings;
   eph: Ephemeris | null;
   /** Today, for the timing-fit check. */
@@ -20,11 +21,11 @@ interface Props {
   onStartAgain: () => void;
 }
 
-export function Porutham({ settings, eph, nowJd, onStartAgain }: Props) {
+export function Porutham({ example, settings, eph, nowJd, onStartAgain }: Props) {
   const { t } = useI18n();
-  const [step, setStep] = useState<Step>('bride');
-  const [bride, setBride] = useState<BirthInput | null>(null);
-  const [groom, setGroom] = useState<BirthInput | null>(null);
+  const [step, setStep] = useState<Step>(example ? 'result' : 'bride');
+  const [bride, setBride] = useState<BirthInput | null>(example?.bride ?? null);
+  const [groom, setGroom] = useState<BirthInput | null>(example?.groom ?? null);
   // Owner's methodology document: the other person must know and agree to their details being used.
   const [consent, setConsent] = useState(false);
   const go = (s: Step) => {
@@ -54,7 +55,6 @@ export function Porutham({ settings, eph, nowJd, onStartAgain }: Props) {
       <section className="porutham-intro">
         <h2>{t('porutham.title')}</h2>
         <p>{t('porutham.intro')}</p>
-        {isBride && <StarLookup />}
         <p className="note">{t('porutham.step', { n: isBride ? 1 : 2 })}</p>
         <label className="check">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />{' '}

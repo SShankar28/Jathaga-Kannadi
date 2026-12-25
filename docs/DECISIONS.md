@@ -356,3 +356,31 @@ Our reading where the books are not exact (PENDING review):
 Kept although neither book has them, until the owner says otherwise: KP, Yogini, Ashtottari and Chara
 dasas, "Beyond the star match", and the Guidance tab of the methodology document (now under
 Astrologer view).
+
+## The Complete Guide (25 Dec 2026) – the single source
+
+The owner gave the merged "Tamil Jathagam and Porutham Complete Guide" and asked for the site to be
+rebuilt purely from it. Asked about what the guide does not cover, they chose to remove it. Sections
+above that concern KP, other dasa systems, the rule engine, rasi palan, the methodology document or the
+two earlier guidebooks are history.
+
+- G1 Removed: KP, Yogini, Ashtottari and Chara dasas, divisional charts beyond D2, D3, D4, D7, D9, D10,
+  D12 and D30, rasi palan, matching beyond the star match, the Guidance tab, the Brahmahathi, Gandanta
+  and Sani doshams, the settings panel, the bhava chart, the review sheet and the old rule engine.
+- G2 The astronomy (Swiss Ephemeris) is kept: the guide relies on it and does not describe it.
+- G3 The guide's text is not copied into this repository; all wording on the site is our own.
+- G4 The site follows the guide's three sections. Report tabs follow Part 7 (Your story), Parts 1–3
+  (Chart sheet) and Parts 4–6 (Astrologer view).
+- G5 Sevvai follows Part 6 for one jathagam and for a match alike: the rasi table removes it; own or
+  exalted rasi, Kadagam, Simmam or Kumbam, Guru or Chandran with it, Guru's paarvai, or Guru or
+  Sukran in the lagnam reduce it.
+- G6 The star-match lists agree with the guide's Tables A and B entry for entry (359 and 357).
+
+Our reading where the guide is not exact (PENDING review):
+
+- G7 Topic verdicts add up the four-sided judgement of the places Part 7 lists (rules/reading).
+- G8 Dasa and bhukti scores from Part 5's five points (rules/reading/reading.json).
+- G9 Paragraph wording is ours; the guide gives rules and a few sample sentences. The looks table
+  (planetTraits.json) is not in the guide, which names what to look at but gives no traits.
+- G10 The family topic is not in Part 7's table; it covers the family bhavams of Part 4 and was asked
+  for by the owner earlier.

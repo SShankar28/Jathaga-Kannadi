@@ -1088,3 +1088,24 @@ details.dosham > summary {
 .wedding-day ul {
   margin-top: 0.2rem;
 }
+
+/* The home page's three parts, and the tables page. */
+.home-part {
+  text-align: left;
+}
+.home-part ol {
+  padding-left: 1.25rem;
+}
+.reference details > summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.reference dd {
+  margin: 0 0 0.6rem;
+}
+@media print {
+  .print-root .blank-form td {
+    min-width: 8rem;
+    height: 1.9rem;
+  }
+}
