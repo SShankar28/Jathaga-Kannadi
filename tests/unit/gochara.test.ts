@@ -23,6 +23,14 @@ describe('transit sign changes (Lahiri)', () => {
     ['Jupiter', 2023, 4, 22, 0], // into Mesham
     ['Jupiter', 2024, 5, 1, 1], // into Rishabam
     ['Jupiter', 2025, 5, 14, 2], // into Mithunam
+    // The dates the guide's Part 5 prints.
+    ['Saturn', 2027, 6, 3, 0], // into Mesham
+    ['Saturn', 2028, 2, 23, 0], // into Mesham again, after turning back
+    ['Jupiter', 2026, 10, 31, 4], // into Simmam
+    ['Jupiter', 2027, 11, 26, 5], // into Kanni
+    ['Jupiter', 2028, 12, 26, 6], // into Thulam
+    ['Rahu', 2026, 12, 5, 9], // into Magaram
+    ['Rahu', 2028, 6, 24, 8], // into Dhanusu
   ];
   it.each(cases)('%s enters rasi %#', async (id, y, m, d, to) => {
     const eph = await getEphemeris();

@@ -12,8 +12,9 @@ import { jdFromUtc } from '../../src/engine/time';
 import type { BirthInput } from '../../src/engine/types';
 import glossary from '../../src/i18n/glossary.json';
 import type { Lang } from '../../src/i18n/t';
-import { computeTimeline } from '../../src/rules/predictions/lifeTimeline';
-import { mainTheme, mergeSpans, pastChecks } from '../../src/rules/predictions/story';
+import { mainTheme, mergeSpans, pastChecks } from '../../src/rules/reading/story';
+import { computeTimeline, marriagePeriods } from '../../src/rules/reading/timeline';
+import { TOPICS, topicVerdict, weakestGraha, type TopicId } from '../../src/rules/reading/topics';
 import { StoryView } from '../../src/ui/components/StoryView';
 import { I18nProvider } from '../../src/ui/i18nContext';
 import { getEphemeris } from './helpers';
@@ -85,6 +86,37 @@ describe('Your story', { timeout: 180_000 }, () => {
     expect(young).toContain('Studies');
   });
 
+  it('judges every topic and finds a weakest graham for every chart', async () => {
+    const eph = await getEphemeris();
+    const seen = new Set<string>();
+    for (const input of births) {
+      const chart = computeChart(input, DEFAULT_SETTINGS, eph);
+      for (const id of Object.keys(TOPICS) as TopicId[]) {
+        expect(TOPICS[id].houses.every((h) => h >= 1 && h <= 12)).toBe(true);
+        seen.add(topicVerdict(chart, id));
+      }
+      expect(['Rahu', 'Ketu']).not.toContain(weakestGraha(chart));
+    }
+    expect([...seen].sort()).toEqual(['good', 'hard', 'mixed']);
+  });
+
+  it('offers marriage times ahead only, inside the ages looked at', async () => {
+    const eph = await getEphemeris();
+    let found = 0;
+    for (const input of births) {
+      const chart = computeChart(input, DEFAULT_SETTINGS, eph);
+      const windows = marriagePeriods(chart, eph, computeTimeline(chart, NOW));
+      expect(windows.length).toBeLessThanOrEqual(3);
+      for (const w of windows) {
+        expect(w.endJdUt).toBeGreaterThan(NOW);
+        expect(w.startAge).toBeLessThan(40);
+        expect(w.endAge).toBeGreaterThan(18);
+        found++;
+      }
+    }
+    expect(found).toBeGreaterThan(0);
+  });
+
   it('joins periods that touch or overlap', () => {
     const p = (startJdUt: number, endJdUt: number) => ({ startJdUt, endJdUt });
     expect(mergeSpans([p(30, 40), p(10, 20), p(15, 18), p(20, 25)])).toEqual([p(10, 25), p(30, 40)]);
@@ -94,7 +126,7 @@ describe('Your story', { timeout: 180_000 }, () => {
     const eph = await getEphemeris();
     for (const input of births) {
       const chart = computeChart(input, DEFAULT_SETTINGS, eph);
-      const past = pastChecks(chart, NOW);
+      const past = pastChecks(computeTimeline(chart, NOW));
       expect(past.length).toBeLessThanOrEqual(3);
       for (let i = 0; i < past.length; i++) {
         expect(past[i].endJdUt).toBeLessThanOrEqual(NOW);

@@ -1,35 +1,53 @@
 /**
- * StoryView.tsx – "Your story": the reading as the guidebook's Part 9 gives it. It opens with the main
- * theme of the life, then takes the topics in the book's order, in full sentences that say what the
+ * StoryView.tsx – "Your story": the reading as the guide's Part 7 gives it. It opens with the main
+ * theme of the life, then takes the topics in the guide's order, in full sentences that say what the
  * person is like, how it shows, where it can go wrong and what to do. No graham, house, yogam or dasa
  * names; time is told in ages and years; it ends with past periods to confirm. Those names and the
- * reasons stay in the Astrologer view and the review sheet.
+ * reasons stay in the Astrologer view.
  *
  * Under 18 the business timeline, love life, partner, marriage and children topics are left out.
+ * The family topic is not in the guide's table; it covers the family bhavams of Part 4.
  */
 import { useMemo, type ReactNode } from 'react';
 import type { Ephemeris } from '../../engine/ephemeris';
-import type { Chart } from '../../engine/types';
+import type { Chart, GrahaId } from '../../engine/types';
 import { computeDoshams } from '../../rules/doshams/detect';
-import type { DimensionResult, ValueTotal } from '../../rules/engine/evaluator';
-import * as G from '../../rules/predictions/guidance';
-import { AREAS, computeLife, type AreaId, type FieldReading } from '../../rules/predictions/life';
-import { computeTimeline, periodsForArea, type TimelinePeriod } from '../../rules/predictions/lifeTimeline';
-import { computeMarriageTiming } from '../../rules/predictions/marriageTiming';
-import { ageBand, inSentence, phaseName, uniqueFirst } from '../../rules/predictions/narrative';
-import { computePredictions } from '../../rules/predictions/predict';
-import { mainTheme, mergeSpans, pastChecks } from '../../rules/predictions/story';
-import quality from '../../rules/predictions/tables/dasaQuality.json';
-import { computeTemperament } from '../../rules/predictions/temperament';
+import { ageBand, inSentence, phaseName } from '../../rules/reading/narrative';
+import cfg from '../../rules/reading/reading.json';
+import { mainTheme, mergeSpans, pastChecks } from '../../rules/reading/story';
+import {
+  businessTimeline,
+  computeTimeline,
+  marriagePeriods,
+  periodsOf,
+  type TimelinePeriod,
+} from '../../rules/reading/timeline';
+import * as R from '../../rules/reading/topics';
 import { formatJdDate } from '../format';
 import { useI18n } from '../i18nContext';
 
-const LOOK_ORDER = ['complexion', 'build', 'height'];
 const ELEMENTS = ['fire', 'earth', 'air', 'water'];
-/** Areas whose timing is worth telling; for health and relatives it would only worry or puzzle. */
-const TIMED: AreaId[] = ['education', 'career', 'wealth', 'property', 'children', 'foreign', 'spiritual'];
-/** No times are offered for periods that start after this age. */
-const LAST_AGE = 70;
+/** Topics whose timing is worth telling, with the house whose lord's periods bring them forward. */
+const TIMED: Partial<Record<R.TopicId, { house: number; maxStartAge: number }>> = {
+  education: { house: 4, maxStartAge: 30 },
+  career: { house: 10, maxStartAge: 65 },
+  wealth: { house: 11, maxStartAge: 70 },
+  property: { house: 4, maxStartAge: 70 },
+  foreign: { house: 12, maxStartAge: 70 },
+  children: { house: 5, maxStartAge: 45 },
+  spiritual: { house: 9, maxStartAge: 80 },
+};
+/** Which of the guide's signs are told under each topic. */
+const TOPIC_SIGNS: Partial<Record<R.TopicId, R.Sign[]>> = {
+  education: ['studyStrong', 'studyCare'],
+  career: ['careerLinked', 'careerChange'],
+  wealth: ['wealthLinked', 'wealthSpend'],
+  property: ['propertyStrong', 'propertyCare'],
+  foreign: ['foreignLikely', 'foreignHome'],
+  health: ['healthCare'],
+  marriage: ['marriageSupport', 'marriageCare', 'marriageDelay'],
+  children: ['childrenSupport', 'childrenDelay'],
+};
 
 export function StoryView({
   chart,
@@ -45,43 +63,37 @@ export function StoryView({
 }) {
   const { t } = useI18n();
   const d = useMemo(() => {
-    const doshams = computeDoshams(chart);
-    const timing = computeMarriageTiming(chart, eph, doshams);
-    const story = computeTimeline(chart, nowJd);
+    const timeline = computeTimeline(chart, nowJd);
     return {
-      pred: computePredictions(chart),
-      life: computeLife(chart),
-      temper: computeTemperament(chart),
-      story,
-      theme: mainTheme(story),
-      past: pastChecks(chart, nowJd),
-      timing,
-      sevvai: doshams.some((x) => x.id === 'sevvai' && x.status === 'present'),
-      dislikes: G.dislikes(chart),
-      watch: G.watchOuts(chart),
-      health: G.healthZones(chart),
-      job: G.jobPath(chart, nowJd),
-      biz: G.business(chart, eph, nowJd),
-      own: G.partnerOrOwner(chart),
-      wealth: G.wealth(chart, eph, nowJd),
-      meet: G.howYouMayMeet(chart),
-      love: G.love(chart, timing.windows),
-      child: G.children(chart),
+      timeline,
+      theme: mainTheme(timeline),
+      past: pastChecks(timeline),
+      nature: R.nature(chart),
+      looks: R.looks(chart),
+      signs: R.topicSigns(chart),
+      partner: R.partner(chart),
+      partnership: R.partnership(chart),
+      weakest: R.weakestGraha(chart),
+      careerFields: R.professions(chart, [10]),
+      businessFields: R.professions(chart, [10, 11]),
+      business: businessTimeline(chart, timeline),
+      marriage: marriagePeriods(chart, eph, timeline),
+      sevvai: computeDoshams(chart).some((x) => x.id === 'sevvai' && x.status === 'present'),
+      lordOf: R.reader(chart).lord,
     };
   }, [chart, eph, nowJd]);
-  const { pred, life, story } = d;
+  const { timeline, nature } = d;
 
   const year = (jd: number) => formatJdDate(jd, chart.time).slice(-4);
   const age = (jd: number) => Math.max(0, Math.floor((jd - chart.time.jdUt) / chart.settings.dasaYearDays));
-  const adult = age(nowJd) >= quality.story.adultAge;
+  const adult = age(nowJd) >= cfg.story.adultAge;
   const span = (p: { startJdUt: number; endJdUt: number }) => {
     const [from, to] = [year(p.startJdUt), year(p.endJdUt)];
     const [a, b] = [age(p.startJdUt), age(p.endJdUt)];
     return from === to ? t('story.year', { from, a }) : t('story.years', { from, to, a, b });
   };
   /** Year ranges, oldest first, overlapping ones joined. */
-  const spans = (ps: { startJdUt: number; endJdUt: number }[], max = 4) =>
-    mergeSpans(ps).slice(0, max).map(span).join('; ');
+  const spans = (ps: { startJdUt: number; endJdUt: number }[]) => mergeSpans(ps).map(span).join('; ');
   const themes = (houses: number[]) =>
     houses
       .slice(0, 3)
@@ -94,6 +106,7 @@ export function StoryView({
       .slice(0, 2)
       .map((h) => t(`life.advice.${h}`))
       .join(' ');
+  const jobs = (ids: GrahaId[]) => ids.map((id) => t(`reading.profession.${id}`)).join('; ');
 
   const topic = (id: string, title: string, body: ReactNode) => (
     <section aria-labelledby={`story-${id}`}>
@@ -105,23 +118,22 @@ export function StoryView({
     const text = parts.filter(Boolean).join(' ');
     return text && <p className="pred-detail">{text}</p>;
   };
+  const signs = (id: R.TopicId) =>
+    (TOPIC_SIGNS[id] ?? []).filter((s) => d.signs.has(s)).map((s) => t(`reading.sign.${s}`));
 
-  /** A life area: what helps and what goes wrong as its grade has them, then what to do, then when. */
-  const area = (id: AreaId) => {
-    const a = life.areas.find((x) => x.id === id)!;
-    const good = ['strongGood', 'good', 'slightGood'].includes(a.verdict);
-    const hard = ['slightChallenging', 'challenging', 'strongChallenging'].includes(a.verdict);
-    const cfg = AREAS[id];
-    const coming = TIMED.includes(id)
-      ? periodsForArea(story, cfg.houses, cfg.karakas, cfg.ages)
-          .filter((p) => p.status !== 'past' && p.startAge < LAST_AGE)
-          .slice(0, 2)
+  /** What helps and what goes wrong as the judgement has them, the topic's signs, what to do, when. */
+  const area = (id: R.TopicId) => {
+    const verdict = R.topicVerdict(chart, id);
+    const timed = TIMED[id];
+    const coming = timed
+      ? periodsOf(timeline, [d.lordOf(timed.house)], { maxStartAge: timed.maxStartAge })
       : [];
     return (
       <>
         {para(
-          !hard && t(`pred.area.${id}.good`),
-          !good && t(`pred.area.${id}.hard`),
+          verdict !== 'hard' && t(`pred.area.${id}.good`),
+          verdict !== 'good' && t(`pred.area.${id}.hard`),
+          ...signs(id),
           t(`pred.area.${id}.do`),
         )}
         {coming.length > 0 && para(t('story.when', { list: spans(coming) }))}
@@ -129,67 +141,12 @@ export function StoryView({
     );
   };
 
-  const fields = (f: FieldReading, kind: 'study' | 'career') => {
-    const list = uniqueFirst(
-      f.planets.flatMap((p) => p.fields),
-      6,
-    );
-    return (
-      list.length > 0 &&
-      para(t(`life.fields.sentence.${kind}`, { list: list.map((x) => t(`pred.field.${x}`)).join(', ') }))
-    );
-  };
-
-  // Nature.
-  const dim = (name: string) => pred.personality.dimensions.find((x) => x.dimension === name);
-  const texts = (r: DimensionResult | undefined, key: (v: ValueTotal) => string | null) =>
-    (r?.values ?? []).map(key).filter((k): k is string => k !== null);
-  const sign = (v: ValueTotal) => v.value.replace(/^\D+/, '');
-  const outer = [
-    ...texts(dim('lagna'), (v) => `pred.lagnaDetail.${sign(v)}`),
-    ...texts(dim('planets'), (v) =>
-      v.matches.some((m) => m.rule.id.startsWith('PERS-IN1-')) ? `pred.planetInLagnaDetail.${v.value}` : null,
-    ),
-  ];
-  const inner = [
-    ...texts(dim('mind'), (v) => `pred.moonDetail.${sign(v)}`),
-    ...texts(dim('star'), (v) => `pred.starDetail.${sign(v)}`),
-    ...texts(dim('lagnaLord'), (v) => `pred.lagnaLordDetail.${v.value}`),
-  ];
-  const paragraphs = (keys: string[]) =>
-    keys.map((k) => (
-      <p key={k} className="pred-detail">
-        {t(k)}
-      </p>
-    ));
-
-  const lookList = (dims: DimensionResult[]) =>
-    LOOK_ORDER.map((name) => dims.find((x) => x.dimension === name))
-      .filter((x): x is DimensionResult => !!x?.leading && x.grade !== 'mixed')
-      .map((x) => t(`pred.look.${x.dimension}.${x.leading!.value}`));
-  const featureList = (dims: DimensionResult[]) =>
-    (dims.find((x) => x.dimension === 'features')?.values ?? [])
-      .filter((v) => v.net >= 2)
-      .slice(0, 3)
-      .map((v) => t(`pred.trait.${v.value}`));
-  const selfLooks = lookList(pred.self.look.dimensions);
-  const selfFeatures = featureList(pred.self.look.dimensions);
-  const spouseLooks = lookList(pred.spouse.look.dimensions);
-  const spouseTraits = uniqueFirst(
-    pred.spouse.character.flatMap((c) => c.traits),
-    6,
-  ).map((x) => t(`pred.trait.${x}`));
-
-  const { job, biz, own, wealth, meet, love, child, health } = d;
-  const bestModel = own.models.find((m) => m.fit === 'good') ?? own.models[0];
-  const signElement = (house: number) => ELEMENTS[(chart.lagna.rasi + house - 1) % 4];
-  const venusElement = ELEMENTS[chart.planets.find((p) => p.id === 'Venus')!.rasi % 4];
-  const ages = pred.spouse.ageGap;
-  const ageGap = t(`pred.age.range.${ages.value ?? 'unclear'}`, { from: ages.range[0], to: ages.range[1] });
-  const windows = d.timing.windows.filter((w) => w.endJdUt > nowJd);
-
-  const current = story.current?.bhukti ?? story.current?.dasa;
-  const next = story.next;
+  const looks = d.looks.traits.map((x) => t(`pred.look.${x.trait}.${x.value}`));
+  const features = d.looks.features.map((x) => t(`pred.trait.${x}`));
+  const element = (rasi: number) => ELEMENTS[rasi % 4];
+  const venusElement = element(chart.planets.find((p) => p.id === 'Venus')!.rasi);
+  const current = timeline.current;
+  const next = timeline.next;
 
   return (
     <div className="predictions story">
@@ -220,7 +177,7 @@ export function StoryView({
         'stages',
         t('story.stages.title'),
         <>
-          {story.mahadasas.map((m) => (
+          {timeline.mahadasas.map((m) => (
             <div key={m.startJdUt} className={`life-chapter life-${m.status} life-q-${m.quality}`}>
               <h4>
                 {t('life.phase.head', {
@@ -252,11 +209,11 @@ export function StoryView({
               example(next),
               advice(next),
             )}
-          {story.goodPeriods.length > 0 && (
+          {timeline.goodPeriods.length > 0 && (
             <>
               <h4>{t('life.good.title')}</h4>
               <ul className="life-goodlist">
-                {story.goodPeriods.map((g) => (
+                {timeline.goodPeriods.map((g) => (
                   <li key={g.startJdUt}>
                     {t('story.good.item', {
                       from: year(g.startJdUt),
@@ -274,17 +231,25 @@ export function StoryView({
         </>,
       )}
 
-      {topic('outer', t('story.outer.title'), paragraphs(outer))}
+      {topic(
+        'outer',
+        t('story.outer.title'),
+        <>
+          {para(t(`pred.lagnaDetail.${nature.lagnaRasi}`))}
+          {nature.inFirst.map((id) => (
+            <p key={id} className="pred-detail">
+              {t(`pred.planetInLagnaDetail.${id}`)}
+            </p>
+          ))}
+        </>,
+      )}
       {topic(
         'inner',
         t('story.inner.title'),
         <>
-          {paragraphs(inner)}
-          {d.temper.element.lead.slice(0, 1).map((v) => (
-            <p key={v} className="pred-detail">
-              {t(`temp.detail.${v}`)}
-            </p>
-          ))}
+          {para(t(`pred.moonDetail.${nature.moonRasi}`))}
+          {para(t(`pred.starDetail.${nature.star}`))}
+          {para(t(`pred.lagnaLordDetail.${nature.lordGroup}`))}
         </>,
       )}
 
@@ -292,10 +257,8 @@ export function StoryView({
         'look',
         t('story.look.title'),
         para(
-          selfLooks.length
-            ? t('pred.self.lookList', { list: selfLooks.join('; ') })
-            : t('pred.self.lookUnclear'),
-          selfFeatures.length > 0 && t('pred.self.featureList', { list: selfFeatures.join('; ') }),
+          looks.length ? t('pred.self.lookList', { list: looks.join('; ') }) : t('pred.self.lookUnclear'),
+          features.length > 0 && t('pred.self.featureList', { list: features.join('; ') }),
           t('pred.self.caveat'),
         ),
       )}
@@ -304,29 +267,23 @@ export function StoryView({
         'dislikes',
         t('story.dislikes.title'),
         para(
-          t('guide.dislikes.para', { list: d.dislikes.map((x) => inSentence(t(x.key))).join('; ') }),
+          t('guide.dislikes.para', {
+            list: [...new Set([nature.lagnaRasi, nature.moonRasi])]
+              .map((r) => inSentence(t(`guide.dislike.sign.${r}`)))
+              .join('; '),
+          }),
           t('guide.dislikes.intro'),
         ),
       )}
 
-      {topic(
-        'studies',
-        t('story.studies.title'),
-        <>
-          {area('education')}
-          {fields(life.studyFields, 'study')}
-        </>,
-      )}
+      {topic('studies', t('story.studies.title'), area('education'))}
 
       {topic(
         'career',
         t('story.career.title'),
         <>
-          {para(job.main ? t(`guide.job.explain.${job.main}`) : t('guide.job.tie'))}
-          {fields(life.careerFields, 'career')}
+          {para(t('reading.career.fields', { list: jobs(d.careerFields) }))}
           {area('career')}
-          {job.businessDasas.length > 0 &&
-            para(t('story.career.businessWhen', { list: spans(job.businessDasas) }))}
         </>,
       )}
 
@@ -335,27 +292,13 @@ export function StoryView({
         t('story.business.title'),
         <>
           {para(
-            t('guide.own.best', { model: t(`guide.own.model.${bestModel.model}`) }),
-            own.partnershipWorks.length > 0 && t('guide.own.para.works'),
-            own.disputes.length > 0 && t('guide.own.para.disputes'),
-            own.independent.length > 0 && t('guide.own.para.independent'),
-            own.spouse.length > 0 && adult && t('guide.own.para.spouse'),
+            t(`reading.business.${R.topicVerdict(chart, 'business')}`),
+            t('reading.business.fields', { list: jobs(d.businessFields) }),
           )}
-          <p>{t('guide.biz.optionsIntro')}</p>
-          <ol>
-            {biz.options.map((o) => (
-              <li key={o.key}>{t(`guide.biz.opt.${o.key}`)}</li>
-            ))}
-          </ol>
-          {biz.avoid.length > 0 && (
-            <>
-              <h4>{t('guide.biz.avoid')}</h4>
-              <ul>
-                {biz.avoid.map((a) => (
-                  <li key={a.id}>{t(`guide.biz.avoid.${a.id}`)}</li>
-                ))}
-              </ul>
-            </>
+          {para(
+            t(`reading.partners.${d.partnership.partners}`),
+            d.partnership.speculation && t('reading.speculation'),
+            t('guide.biz.advice'),
           )}
         </>,
       )}
@@ -364,42 +307,18 @@ export function StoryView({
         topic(
           'bizTime',
           t('story.bizTime.title'),
-          <>
-            <ul>
-              {(
-                [
-                  ['startSmall', biz.startSmall],
-                  ['launch', biz.launch],
-                  ['expand', biz.expand],
-                  ['protect', biz.protect],
-                ] as const
-              )
-                .filter(([, ps]) => ps.length > 0)
-                .map(([k, ps]) => (
-                  <li key={k}>
-                    <strong>{t(`story.biz.${k}`)}</strong> {spans(ps)}
-                  </li>
-                ))}
-            </ul>
-            <p className="note">{t('guide.biz.advice')}</p>
-          </>,
+          <ul>
+            {(['learn', 'test', 'expand', 'hold'] as const)
+              .filter((k) => d.business[k].length > 0)
+              .map((k) => (
+                <li key={k}>
+                  <strong>{t(`reading.bizTime.${k}`)}</strong> {spans(d.business[k])}
+                </li>
+              ))}
+          </ul>,
         )}
 
-      {topic(
-        'wealth',
-        t('story.wealth.title'),
-        <>
-          {para(
-            t(`guide.wealth.line.${wealth.line}`),
-            wealth.dhana && t('guide.wealth.para.dhana'),
-            wealth.raja && t('guide.wealth.para.raja'),
-            wealth.saturnWealthLord && t('guide.wealth.para.slow'),
-            wealth.afflictions.length > 0 && t('guide.wealth.para.drain'),
-          )}
-          {area('wealth')}
-        </>,
-      )}
-
+      {topic('wealth', t('story.wealth.title'), area('wealth'))}
       {topic('property', t('story.property.title'), area('property'))}
 
       {topic(
@@ -419,7 +338,7 @@ export function StoryView({
         t('story.health.title'),
         <>
           {area('health')}
-          {para(t('story.health.zone', { zone: t(`guide.zone.${health.lagnaRasi}`) }))}
+          {para(t('story.health.zone', { zone: t(`guide.zone.${nature.lagnaRasi}`) }))}
           <p className="note">{t('guide.health.disclaimer')}</p>
         </>,
       )}
@@ -431,40 +350,32 @@ export function StoryView({
           {topic(
             'love',
             t('story.love.title'),
-            para(t(`story.love.${venusElement}`), love.marsNote && t('story.love.private')),
+            para(
+              t(`story.love.${venusElement}`),
+              R.topicVerdict(chart, 'love') === 'hard' && t('story.love.private'),
+            ),
           )}
           {topic(
             'meet',
             t('story.meet.title'),
-            para(t('story.meet.para', { where: t(`story.meet.h${meet.house}`) })),
+            para(t('story.meet.para', { where: t(`story.meet.h${d.partner.meetHouse}`) })),
           )}
           {topic(
             'marriage',
             t('story.marriage.title'),
             <>
+              {para(t('reading.partner', { nature: inSentence(t(`pred.rasiNature.${d.partner.rasi}`)) }))}
               {para(
-                spouseTraits.length > 0 && t('pred.spouse.traits', { list: spouseTraits.join(', ') }),
-                spouseLooks.length > 0 && t('pred.spouse.look', { list: spouseLooks.join('; ') }),
-                ageGap.endsWith('.') ? ageGap : `${ageGap}.`,
-              )}
-              {para(
-                t(`story.marriage.${signElement(7)}`),
+                t(`story.marriage.${element(d.partner.rasi)}`),
+                ...signs('marriage'),
                 d.sevvai && t('story.marriage.anger'),
-                d.timing.delays.length > 0 && t('pred.timing.delayPara'),
               )}
-              {windows.length > 0 && (
+              {d.marriage.length > 0 && (
                 <>
                   <p>{t('story.marriage.windows')}</p>
                   <ul>
-                    {windows.map((w) => (
-                      <li key={w.startJdUt}>
-                        {t('story.marriage.window', {
-                          a: Math.floor(w.startAge),
-                          b: Math.ceil(w.endAge),
-                          from: year(w.startJdUt),
-                          to: year(w.endJdUt),
-                        })}
-                      </li>
+                    {d.marriage.map((w) => (
+                      <li key={w.startJdUt}>{span(w)}</li>
                     ))}
                   </ul>
                 </>
@@ -475,10 +386,6 @@ export function StoryView({
             'children',
             t('story.children.title'),
             <>
-              {para(
-                t(`guide.child.promise.${child.promise}`),
-                child.delay.length > 0 && child.promise === 'promised' && t('guide.child.delayPara'),
-              )}
               {area('children')}
               {para(t('story.children.both'))}
             </>,
@@ -488,17 +395,7 @@ export function StoryView({
 
       {topic('spirit', t('story.spirit.title'), area('spiritual'))}
 
-      {d.watch.length > 0 &&
-        topic(
-          'watch',
-          t('story.watch.title'),
-          d.watch.map((id) => (
-            <p key={id} className="pred-detail">
-              <strong>{t(`guide.watch.${id}.risk`)}.</strong>{' '}
-              {t('guide.watch.para', { habit: inSentence(t(`guide.watch.${id}.habit`)) })}
-            </p>
-          )),
-        )}
+      {topic('watch', t('story.watch.title'), para(t(`reading.watch.${d.weakest}`)))}
 
       {d.past.length > 0 &&
         topic(

@@ -1,0 +1,51 @@
+{
+  "_about": "What the reading looks at for each topic (houses 1-12, karakans), and the settings for judging periods. The topic table is the guide's Part 7, 'Order of the reading and where to look'; judging is Part 4 (four sides) and Part 5 (judging a dasa).",
+  "reviewStatus": "pending",
+  "source": "Owner's Complete Guide (25 Dec 2026), Parts 4, 5 and 7. The scores and cut-offs are our working method.",
+  "topics": {
+    "education": { "houses": [2, 4, 5, 9], "karakas": ["Mercury", "Jupiter"] },
+    "career": { "houses": [10], "karakas": ["Saturn", "Sun"] },
+    "business": { "houses": [7, 10, 11], "karakas": ["Mercury"] },
+    "wealth": { "houses": [2, 5, 9, 11], "karakas": ["Jupiter"] },
+    "property": { "houses": [4], "karakas": ["Mars", "Venus"] },
+    "health": { "houses": [1, 6, 8], "karakas": ["Moon"] },
+    "foreign": { "houses": [3, 7, 9, 12], "karakas": ["Rahu"] },
+    "love": { "houses": [5], "karakas": ["Venus", "Moon"] },
+    "marriage": { "houses": [7], "karakas": ["Venus"] },
+    "children": { "houses": [5], "karakas": ["Jupiter"] },
+    "spiritual": { "houses": [9, 12], "karakas": ["Jupiter", "Ketu"] },
+    "family": { "houses": [2], "karakas": ["Jupiter"] },
+    "mother": { "houses": [4], "karakas": ["Moon"] },
+    "father": { "houses": [9], "karakas": ["Sun"] },
+    "youngerSiblings": { "houses": [3], "karakas": ["Mars"] },
+    "elderSiblings": { "houses": [11], "karakas": ["Jupiter"] }
+  },
+  "_dasa": "A dasa or bhukti lord: yogakarakan and lordship benefics help, difficult lords hold back; its own strength counts; so does the lord of the star it is in. A bhukti lord in a kendram or trikonam from the dasa lord flows, 6, 8 or 12 from it brings friction.",
+  "dasa": {
+    "yogakaraka": 3,
+    "benefic": 1.5,
+    "difficult": -1.5,
+    "strong": 1,
+    "weak": -1,
+    "starLord": 0.5,
+    "bhuktiFlows": 0.5,
+    "bhuktiFriction": -0.5,
+    "favourable": 1.5,
+    "challenging": -1
+  },
+  "goodPeriods": { "minScore": 2, "years": 25, "max": 6 },
+  "maxAge": 90,
+  "_story": "The years before splitAge are compared with those up to endAge; a difference of at least gap names the main theme. Past periods to confirm start after minAge and lie apartYears apart. Under adultAge the family topics are left out. Marriage periods are looked for between marriageFrom and marriageTo.",
+  "story": {
+    "splitAge": 32,
+    "endAge": 70,
+    "gap": 0.75,
+    "minAge": 6,
+    "apartYears": 3,
+    "checks": 3,
+    "adultAge": 18,
+    "marriageFrom": 18,
+    "marriageTo": 40,
+    "marriageWindows": 3
+  }
+}

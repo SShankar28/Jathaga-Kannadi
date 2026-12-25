@@ -3,7 +3,7 @@
  * for real-life examples, de-duplication and in-sentence casing.
  */
 import { describe, expect, it } from 'vitest';
-import { ageBand, inSentence, phaseName, uniqueFirst } from '../../src/rules/predictions/narrative';
+import { ageBand, inSentence, phaseName, uniqueFirst } from '../../src/rules/reading/narrative';
 
 describe('narrative helpers', () => {
   it('names a life chapter from the age in its middle', () => {

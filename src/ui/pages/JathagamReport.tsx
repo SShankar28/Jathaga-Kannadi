@@ -22,6 +22,7 @@ import { StoryView } from '../components/StoryView';
 import { YogamList } from '../components/YogamList';
 import { Disclaimer } from '../components/Disclaimer';
 import { PanchangamTable } from '../components/PanchangamTable';
+import { PariharamTable } from '../components/PariharamTable';
 import { PlanetTable } from '../components/PlanetTable';
 import { SettingsUsed } from '../components/SettingsUsed';
 import { SouthIndianChart } from '../components/SouthIndianChart';
@@ -211,6 +212,7 @@ export function JathagamReport({ input, settings, eph, nowJd, onStartAgain }: Pr
           <>
             <p className="note">{t('dosham.intro')}</p>
             <DoshamList results={computeDoshams(chart)} idPrefix="native" />
+            <PariharamTable />
             <h3>{t('yogam.title')}</h3>
             <p className="note">{t('yogam.intro')}</p>
             <YogamList results={computeYogams(chart)} idPrefix="native" />

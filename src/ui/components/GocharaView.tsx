@@ -64,6 +64,11 @@ export function GocharaView({
 
   const sat = byId('Saturn');
   const satNow = periods.find((p) => partAt(p));
+  // Which of the life's Ezharai Sanis this is: the first, the second or the third and later.
+  const satRound =
+    satNow?.kind === 'ezharai'
+      ? Math.min(2, periods.filter((p) => p.kind === 'ezharai' && p.startJdUt < satNow.startJdUt).length)
+      : -1;
   const satPart = satNow && partAt(satNow);
   // The next Saturn phase to begin, counting returns into a period already under way.
   const nextStarts = periods
@@ -146,6 +151,7 @@ export function GocharaView({
           </strong>
         </p>
         <p>{effect('Saturn', sat.fromMoon)}</p>
+        {satRound >= 0 && <p>{t(`gochara.sani.round.${satRound}`)}</p>}
         {satNow && satNow.parts.length > 1 && (
           <p className="muted">
             {t('gochara.sani.whole', {
