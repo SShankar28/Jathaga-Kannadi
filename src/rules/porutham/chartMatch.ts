@@ -395,12 +395,7 @@ export function matchCharts(bride: Chart, groom: Chart, stars: PoruthamResult, n
     if (score('dinam') === 0) warn('dinam', 'light');
     if (score('ganam') === 0) warn('ganam', 'light');
   }
-  const rasiRow = stars.rows.find((r) => r.id === 'rasi')!;
-  if (
-    settings.rasiCountsWithUnfriendlyLords.includes(rasiRow.count!) &&
-    lordBond(planet(bride, 'Moon').rasi, planet(groom, 'Moon').rasi) === 'enemies'
-  )
-    warn('rasiLords', 'moderate');
+  if (score('rasi') === 0) warn('rasiLords', 'moderate');
   const lagna = links(bride, groom);
   const fromBride = lagna.lagnaCount?.fromBride;
   if (fromBride && settings.lagnaWatch.moderate.includes(fromBride)) warn('lagna68', 'moderate');

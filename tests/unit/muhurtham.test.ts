@@ -45,7 +45,7 @@ describe('wedding panchangam checks', () => {
       { weekday: 0 }, // Sunday not included
       { thithi: 8 }, // Ashtami
       { thithi: 16 }, // theipirai Prathamai
-      { thithi: 25 }, // close to Amavasai
+      { thithi: 26 }, // Theipirai Ekadasi: from here to Amavasai is avoided
       { weekday: 6 }, // Saturday not included
       { star: 0 },
       { star: 9, pada: 1 }, // first padam of Magam
@@ -133,7 +133,7 @@ describe('date search', () => {
     expect(days.length).toBeGreaterThan(0);
     for (const d of days) {
       expect([2, 6]).not.toContain(d.weekday);
-      expect([2, 3, 5, 7, 10, 11, 13, 17, 18, 20, 22]).toContain(d.thithi);
+      expect([2, 3, 5, 7, 10, 11, 13, 17, 18, 20, 22, 25]).toContain(d.thithi);
       expect(d.theipirai).toBe(d.thithi > 15);
       for (const w of d.windows) {
         expect(w.endJdUt).toBeGreaterThan(w.startJdUt);
