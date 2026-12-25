@@ -1109,3 +1109,20 @@ details.dosham > summary {
     height: 1.9rem;
   }
 }
+
+/* The reasons under the porutham answer. */
+.answer-why {
+  text-align: left;
+  margin: 0.75rem 0;
+}
+.answer-why h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+.answer-why p {
+  margin: 0 0 0.35rem;
+}
+.answer-why ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}

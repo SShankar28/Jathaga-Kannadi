@@ -112,6 +112,8 @@ export interface ChartMatch {
   bothHealthy: boolean;
   warnings: Warning[];
   answer: Answer;
+  /** The condition that decided the answer. */
+  answerRule: AnswerRule;
 }
 
 const YEAR = 365.25;
@@ -302,18 +304,34 @@ function links(bride: Chart, groom: Chart): Links {
  * moderate ones: not advised. One reduced serious warning with both charts healthy, or two or three
  * moderate: with caution. Light warnings never change the answer.
  */
-export function answerOf(warnings: Warning[], bothHealthy: boolean): Answer {
+/** Which of the guide's Part 13 conditions settled the answer. */
+export type AnswerRule =
+  | 'vedhai'
+  | 'unreduced'
+  | 'manySerious'
+  | 'manyModerate'
+  | 'unhealthy'
+  | 'reducedSerious'
+  | 'moderate'
+  | 'clear';
+
+/** The answer together with the condition that decided it, so the result can say why. */
+export function decide(warnings: Warning[], bothHealthy: boolean): { answer: Answer; rule: AnswerRule } {
   const serious = warnings.filter((w) => w.level === 'serious');
   const moderate = warnings.filter((w) => w.level === 'moderate').length;
-  if (
-    serious.some((w) => w.id === 'vedhai' || !w.reduced) ||
-    serious.length >= 2 ||
-    moderate >= settings.moderateForNotAdvised
-  )
-    return 'notAdvised';
-  if (serious.length) return bothHealthy ? 'caution' : 'notAdvised';
-  return moderate >= settings.moderateForCaution ? 'caution' : 'suitable';
+  const no = (rule: AnswerRule) => ({ answer: 'notAdvised' as const, rule });
+  if (serious.some((w) => w.id === 'vedhai')) return no('vedhai');
+  if (serious.some((w) => !w.reduced)) return no('unreduced');
+  if (serious.length >= 2) return no('manySerious');
+  if (moderate >= settings.moderateForNotAdvised) return no('manyModerate');
+  if (serious.length) return bothHealthy ? { answer: 'caution', rule: 'reducedSerious' } : no('unhealthy');
+  return moderate >= settings.moderateForCaution
+    ? { answer: 'caution', rule: 'moderate' }
+    : { answer: 'suitable', rule: 'clear' };
 }
+
+export const answerOf = (warnings: Warning[], bothHealthy: boolean): Answer =>
+  decide(warnings, bothHealthy).answer;
 
 function person(chart: Chart): PersonMatch {
   return {
@@ -428,6 +446,7 @@ export function matchCharts(bride: Chart, groom: Chart, stars: PoruthamResult, n
     sameDasaYears: sameYears,
     bothHealthy,
     warnings,
-    answer: answerOf(warnings, bothHealthy),
+    answer: decide(warnings, bothHealthy).answer,
+    answerRule: decide(warnings, bothHealthy).rule,
   };
 }

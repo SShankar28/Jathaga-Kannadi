@@ -4,12 +4,16 @@
  * each rule of Parts 6 and 7.
  */
 import { describe, expect, it } from 'vitest';
+import en from '../../src/i18n/en.json';
+import ta from '../../src/i18n/ta.json';
+import tanglish from '../../src/i18n/tanglish.json';
 import { computeChart } from '../../src/engine/chart';
 import { DEFAULT_SETTINGS } from '../../src/engine/settings';
 import { localDateTimeOf } from '../../src/engine/time';
 import type { BirthInput, Chart } from '../../src/engine/types';
 import {
   answerOf,
+  decide,
   matchCharts,
   papaBalanced,
   rahuKetuResult,
@@ -174,5 +178,57 @@ describe('small rules', () => {
       'weak',
     ]);
     expect(healthOf(0, 0)).toBe('mixed');
+  });
+});
+
+describe('why the answer is what it is', () => {
+  const w = (id: WarningId, level: Level, reduced?: boolean): Warning => ({ id, level, reduced });
+  const mod = (n: number) =>
+    (['yoni', 'papa', 'lagna68', 'lowScore'] as const).slice(0, n).map((id) => w(id, 'moderate'));
+  const cases: [Warning[], boolean, string, string][] = [
+    [[w('vedhai', 'serious')], true, 'notAdvised', 'vedhai'],
+    [[w('rajju', 'serious')], true, 'notAdvised', 'unreduced'],
+    [[w('rajju', 'serious', true), w('sandhiEarly', 'serious', true)], true, 'notAdvised', 'manySerious'],
+    [mod(4), true, 'notAdvised', 'manyModerate'],
+    [[w('rajju', 'serious', true)], false, 'notAdvised', 'unhealthy'],
+    [[w('rajju', 'serious', true)], true, 'caution', 'reducedSerious'],
+    [mod(2), true, 'caution', 'moderate'],
+    [mod(1), true, 'suitable', 'clear'],
+  ];
+  it.each(cases)('case %#', (warnings, healthy, answer, rule) => {
+    expect(decide(warnings, healthy)).toEqual({ answer, rule });
+    expect(answerOf(warnings, healthy)).toBe(answer);
+  });
+
+  it('has wording in all three languages for every rule and every warning that can decide', () => {
+    const deciding = [
+      'vedhai',
+      'rajju',
+      'house7Both',
+      'sevvai',
+      'sandhiEarly',
+      'yoni',
+      'weakHouse',
+      'rahuKetu',
+      'papa',
+      'sandhiLater',
+      'sameDasa',
+      'dinamGanam',
+      'rasiLords',
+      'lagna68',
+      'nadiPitham',
+      'lowScore',
+    ];
+    const keys = [
+      ...cases.map((c) => `porutham.why.rule.${c[3]}`),
+      ...deciding.map((id) => `porutham.why.${id}`),
+    ];
+    for (const d of [en, ta, tanglish] as Record<string, unknown>[])
+      for (const k of keys) expect(d[k], k).toBeTypeOf('string');
+  });
+
+  it('gives the guide’s Example 3 its reason', async () => {
+    const { match } = await couple(girl3, boy3);
+    expect([match.answer, match.answerRule]).toEqual(['notAdvised', 'unreduced']);
   });
 });

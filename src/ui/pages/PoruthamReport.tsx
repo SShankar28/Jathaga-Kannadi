@@ -174,6 +174,7 @@ function PoruthamBody({
         <span className="label">{t('porutham.answer.label')}</span>
         <p className="answer-word">{t(`porutham.answer.${match.answer}`)}</p>
         {match.provisional && <p className="warning soft">{t('porutham.answer.provisional')}</p>}
+        <Why computed={computed} />
         <p className="pred-detail">{t(`porutham.answer.${match.answer}.text`)}</p>
         {[computed.bride, computed.groom].some(starUncertain) && (
           <p className="warning serious">{t('porutham.answer.starUncertain')}</p>
@@ -263,6 +264,35 @@ function Good({ computed }: { computed: Done }) {
         </ul>
       )}
     </section>
+  );
+}
+
+/** Why the answer is what it is: the rule that decided it, and the serious and moderate warnings. */
+function Why({ computed }: { computed: Done }) {
+  const { t } = useI18n();
+  const { match, result, bride } = computed;
+  const deciding = match.warnings.filter((w) => w.level !== 'light');
+  const reason = (w: Warning) => {
+    const vars: Record<string, string> = {};
+    if (w.who) vars.who = t(`porutham.who.${w.who}`);
+    if (w.jd !== undefined) vars.date = formatJdDate(w.jd, bride.time);
+    return t(`porutham.why.${w.id}`, vars);
+  };
+  return (
+    <div className="answer-why">
+      <h3>{t('porutham.why.title')}</h3>
+      <p>{t(`porutham.why.rule.${match.answerRule}`, { n: deciding.length, score: result.total })}</p>
+      {deciding.length > 0 && (
+        <ul>
+          {deciding.map((w) => (
+            <li key={`${w.id}-${w.who}`}>
+              <strong>{t(`porutham.warn.level.${w.level}`)}:</strong> {reason(w)}
+              {w.reduced && ` (${t('porutham.why.reduced')})`}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
 
